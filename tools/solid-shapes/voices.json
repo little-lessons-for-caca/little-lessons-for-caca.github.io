@@ -1,0 +1,9 @@
+{
+  "narrator": {
+    "lang": "zh-HK",
+    "voice": "Microsoft Tracy",
+    "speed": 0.94,
+    "engine": "Windows.Media.SpeechSynthesis",
+    "build": "Use voice.cjs in this folder, then tools/build.py solid-shapes."
+  }
+}
