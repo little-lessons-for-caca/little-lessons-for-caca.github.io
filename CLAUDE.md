@@ -32,9 +32,12 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
   Teaching happens **inside** the episode, not before it: Tori watches along like a tutor. Short remarks and recall
   questions are spoken beside the running show, with its sound turned down. Only a word lesson stops the show: a shutter
   comes down over the picture, and the show goes on exactly where it was. (The owner rejected a shrinking player, slow
-  motion, and any visible YouTube button.) YouTube draws its buttons for 3 seconds after every pause or seek, so the
-  shutter stays down until the show has run that long behind it: see "The shutter" in the template. Never pause or seek without it.
-  No YouTube controls may show, only our own (pause, 10 seconds back and forward, volume; OK and the arrows on a remote).
+  motion, and any visible YouTube button.) The player frame is twice as tall as the picture, so YouTube's title and
+  logo fall outside it, but a small icon stays in the middle for 4 seconds after every play or seek. So after a lesson the
+  shutter stays down until the show has run that long behind it: see "The shutter" in the template.
+  No YouTube controls may show. Our own bar lies over the picture and looks like YouTube's (the owner asked for that):
+  it shows for 3 seconds after the mouse or a key is used, and while paused. Pause is a plain pause, without the shutter.
+  On a remote: OK and the arrows. Some send a key and a click for one press, so `pause()` ignores a second within 0.35 s.
   The show starts behind Tori's greeting until YouTube's title is gone, and the mouse cannot reach the player.
   It starts by itself after 8 seconds. Browsers refuse sound before the first press, so it may start silently with Tori's
   words written out; any press adds the sound. An episode stays locked until the phone game of the one before is passed; the
