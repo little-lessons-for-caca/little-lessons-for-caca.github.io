@@ -6,9 +6,8 @@
    3. Add an entry to EPISODES. `heard` is when a word is said. `cues` is what Tori, the tutor, does and when:
       {t: seconds, line, word}      teach a word: a shutter comes down over the picture, the show waits, and goes on exactly
                                     where it was. t is just before the word is said
-      {t, line}                     a short remark while the show goes on with its sound turned down, starting at t
-      {t, line, ask}                ask for a word met before (this episode or an earlier one), leave time to think, then
-                                    say it. The show goes on; it takes about 8 s, so start it where nobody speaks for that long.
+      {t, line}                     a short remark about the story; the picture stands still meanwhile
+      {t, line, ask}                ask for a word met before (this episode or an earlier one), leave time to think, then say it.
                                     Space these out: the first a minute or more after teaching, later ones further apart
       Lines are in tools/korean/lines.json.
    4. Add the words' scenes to tools/korean-phone/template.html.
@@ -135,7 +134,7 @@ function pic(key, name) {
 const KO_CLIPS = document.currentScript.src.replace(/[^/]*$/, 'a/');
 let run = 0, current = null;
 const cache = {};
-const clip = k => cache[k] || (cache[k] = Object.assign(new Audio((k[0] === 'k' ? KO_CLIPS : 'a/') + k + '.mp3'), {preload:'auto'}));
+const clip = k => cache[k] || (cache[k] = Object.assign(new Audio((k[0] === 'k' ? KO_CLIPS : window.CLIPS || 'a/') + k + '.mp3'), {preload:'auto'}));
 let volume = 1; // 0 to 1, set by the TV page
 function hush() { run++; if (current) { current.pause(); current.done(); } return run; }
 function play(k, rate = 1) {

@@ -35,5 +35,10 @@
   "n_r3": "Quick, quick! What's this in Korean?",
   "n_quiz": "Quiz time! Listen, and point to the right picture!",
   "n_magic": "Now, magic words! When you want something in Korean, just say this!",
-  "n_try": "Let's try it! Say it with me!"
+  "n_try": "Let's try it! Say it with me!",
+  "n_say": "Your turn! Say it to open the shop!",
+  "n_loud": "I can't hear you! Say it nice and loud!",
+  "n_close": "So close! Listen, and say it one more time!",
+  "n_got1": "Yay! You said it! Let's keep watching!",
+  "n_got2": "Wow! Perfect Korean! Here we go!"
 }

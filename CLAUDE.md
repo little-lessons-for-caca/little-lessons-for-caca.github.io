@@ -29,12 +29,13 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
 - `korean/` is for a TV or computer. The child must never need to tap, click or answer:
   one press by a grown-up starts an episode and the rest runs by itself. Keep it working
   with a TV remote and old TV browsers. It embeds YouTube (the exception to "no external requests").
-  Teaching happens **inside** the episode, not before it: Tori watches along like a tutor. Short remarks and recall
-  questions are spoken beside the running show, with its sound turned down. Only a word lesson stops the show: a shutter
-  comes down over the picture, and the show goes on exactly where it was. (The owner rejected a shrinking player, slow
-  motion, and any visible YouTube button.) The player frame is twice as tall as the picture, so YouTube's title and
-  logo fall outside it, but a small icon stays in the middle for 4 seconds after every play or seek. So after a lesson the
-  shutter stays down until the show has run that long behind it: see "The shutter" in the template.
+  Teaching happens **inside** the episode, not before it: Tori watches along like a tutor. **Whenever Tori talks, the show
+  stands still** (the owner asked for that): for a remark or a recall question the picture freezes and Tori talks beside
+  it; for a word lesson a shutter comes down over it. Then the show goes on exactly where it was. (The owner rejected a
+  shrinking player, slow motion, talking over the show, and any visible YouTube button.) A paused player is clean, but a
+  button sits in the middle for 4 seconds after every play or seek. So there are two players, one behind the other: the
+  back one runs up silently to the same moment and they change places. See "Stopping the show" in the template. The
+  player frame is twice as tall as the picture, so YouTube's title and logo fall outside it.
   No YouTube controls may show. Our own bar lies over the picture and looks like YouTube's (the owner asked for that):
   it shows for 3 seconds after the mouse or a key is used, and while paused. Pause is a plain pause, without the shutter.
   On a remote: OK and the arrows. Some send a key and a click for one press, so `pause()` ignores a second within 0.35 s.
@@ -51,8 +52,13 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
   How a word is taught on the TV: hear it slowly (its blocks light up), say it together, "Your turn!" with a silent gap,
   hear it at normal speed, and Tori acts it out. Later a recall cue (`ask`) shows only the picture and waits before
   telling; some recall words from the episode before. After the episode: a quiz that answers itself, then one
-  reusable phrase (`주세요`). Recall cues must start a gap of about 8 seconds without dialogue.
+  reusable phrase (`주세요`).
   Clips: `k_` slow word, `kf_` normal speed, `ks_<word>_<n>` one block, `kp_` the phrase with the word, `n_` Tori.
+- `korean-mic/` is the same page with a microphone: a word lesson only ends when the child has said the word. It is built
+  from `tools/korean/` by `build.py korean` (`window.MIC`); never edit it. The browser does the listening (Web Speech API,
+  on the device if it can); `close()` and `ALSO` in the template judge kindly. After adding words, check that each new word
+  is accepted and the other words are not. A grown-up can go past a word with the right arrow. Headless Chromium's small build crashes on
+  `SpeechRecognition.available()`; test with the full one (`channel: 'chromium'`).
 - `korean-phone/` is where the child plays. Passing an episode unlocks the next one. Four kinds of round: pick the
   picture, who says it right, build the word from its blocks, give what was asked for. A missed round comes back until
   it is right first time. "Today" is spaced review (1, 2, 4, 7, 15, 30 days, kept in localStorage). "My words" is the

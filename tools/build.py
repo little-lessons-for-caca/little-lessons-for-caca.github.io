@@ -14,3 +14,10 @@ out = root / lesson / "index.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(html, encoding="utf-8")
 print("wrote", out.relative_to(root), len(lines), "lines")
+
+if lesson == "korean":  # the microphone version is the same page with one switch on
+    assert html.count("window.MIC = 0") == 1
+    out = root / "korean-mic" / "index.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(html.replace("window.MIC = 0", "window.MIC = 1"), encoding="utf-8")
+    print("wrote", out.relative_to(root))

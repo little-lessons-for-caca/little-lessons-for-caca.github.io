@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Korean Cookie Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* 1rem = 1% of the width of the largest 16:9 box that fits (set in the script), so TV, laptop and phone all match */
+html,body{height:100%;margin:0;overflow:hidden}
+body{color:#4b2431;font-family:Jua,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:2.2rem;line-height:1.25;background-color:#d3f1e6;background-image:linear-gradient(#bfe8d9 .3rem,transparent .3rem),linear-gradient(90deg,#bfe8d9 .3rem,transparent .3rem);background-size:6.4rem 6.4rem}
+*{box-sizing:border-box}
+svg{display:block;width:100%;height:100%;overflow:visible}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+[hidden]{display:none!important}
+.awning{position:fixed;top:0;left:0;right:0;height:5rem;display:flex}
+.awning i{flex:1;border-radius:0 0 3rem 3rem;background:#fff;box-shadow:0 .4rem 0 rgba(75,36,49,.14)}
+.awning i:nth-child(odd){background:#cf1f5b}
+.screen{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:5rem 4rem 2rem}
+/* choose an episode */
+#home{flex-direction:column}
+h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
+#eps{display:flex}
+.ep{width:25rem;margin:0 1.8rem;padding:1.6rem 2rem 1.8rem;background:#fff;border-radius:3.4rem;font-size:3.2rem;box-shadow:0 .8rem 0 rgba(75,36,49,.16);outline:0;transition:transform .15s}
+.ep .c{display:block;height:17rem;margin-bottom:1rem}
+.ep:focus,.ep:hover{transform:scale(1.06);box-shadow:0 0 0 .9rem #cf1f5b,0 1.4rem 0 .6rem rgba(75,36,49,.2)}
+.ep.locked .c{opacity:.35}
+.ep{position:relative}
+.ep .lock{position:absolute;left:50%;top:6.5rem;width:8rem;height:8rem;margin-left:-4rem}
+.ep.no .lock{animation:no .4s}
+@keyframes no{25%{transform:translateX(-.8rem)}75%{transform:translateX(.8rem)}}
+.ep .bar{position:absolute;left:3rem;right:3rem;bottom:.7rem;height:.7rem;border-radius:1rem;overflow:hidden}
+.ep .bar i{display:block;height:100%;width:0;background:#cf1f5b;border-radius:1rem}
+.ep .bar.go i{width:100%;transition:width 8s linear!important}
+#any{position:fixed;left:50%;bottom:1.6rem;z-index:5;transform:translateX(-50%);display:flex;align-items:center;padding:1rem 2.6rem;background:#ffd257;border-radius:3rem;font-size:2.8rem;white-space:nowrap}
+#any svg{width:3.6rem;height:3.6rem;margin-right:1.2rem;color:#cf1f5b}
+/* Tori says hello while the show gets going behind the scenes, past YouTube's opening title */
+#hello{flex-direction:column}
+#hello .p{width:30rem;height:27rem}
+#hi{max-width:70rem;margin-bottom:2.5rem;padding:2rem 4rem;background:#fff;border-radius:3rem;font-size:3.4rem;text-align:center}
+/* quiz and magic words after the show */
+#quiz{flex-direction:column}
+#plates{display:flex;justify-content:center;margin-top:3rem}
+.plate{width:25rem;height:25rem;margin:0 2rem;padding:3.4rem;border-radius:50%;background:#fff;box-shadow:0 0 0 .8rem #fff,0 0 0 1.2rem #bfe8d9,0 1.2rem 0 .8rem rgba(75,36,49,.14);transition:transform .4s,opacity .4s}
+.plate.yes{transform:scale(1.14)}
+.plate.no{opacity:.2;transform:scale(.8)}
+#says{height:17rem;margin-top:3.4rem;text-align:center;font-size:3.6rem}
+#says b{display:block;font-weight:400;font-size:9rem;line-height:1.15;white-space:nowrap}
+i{font-style:normal} u{text-decoration:none}
+i.lit{color:#cf1f5b}
+.dots{display:inline-block;height:1.4em}
+.dots s{display:inline-block;width:.5em;height:.5em;margin:.45em .25em;border-radius:50%;background:#cf1f5b;animation:dot .9s ease-in-out infinite alternate}
+.dots s:nth-child(2){animation-delay:.3s} .dots s:nth-child(3){animation-delay:.6s}
+@keyframes dot{from{opacity:.2}}
+/* show: the video never moves or resizes. Tori sits beside it and talks in a bubble; words already met collect in the
+   row below. A word lesson pulls down the shop's shutter (#tale) in front of the picture, and the show waits behind it.
+   Kept rendered but hidden until needed, so the player is ready in time */
+#show{padding:0;background:#33264f}
+#night{position:absolute;left:0;top:0;width:100%;height:100%}
+#show.off{visibility:hidden}
+#stage{position:relative;width:98rem;height:54.25rem;flex:none}
+#tv{position:absolute;left:0;top:0;width:78rem;height:43.875rem;overflow:hidden;background:#000;border-radius:1.2rem}
+/* The player is twice as tall as the picture, so YouTube's title, logo and suggestions fall outside the part that shows.
+   No mouse gets to it: hovering would bring up YouTube's buttons */
+#tv iframe{position:absolute;left:0;top:-50%;width:100%;height:200%;border:0;pointer-events:none}
+#tv.stuck .front iframe{top:0;height:100%;pointer-events:auto} /* unless it does not move: perhaps an advert that has to be skipped */
+#tv.stuck #ui{display:none}
+.slot{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#000}
+.slot.front{z-index:1}
+#tale{z-index:2} #ui{z-index:3} #nope{z-index:4}
+#tale{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:3rem;background:#d3f1e6 linear-gradient(#bfe8d9 .3rem,transparent .3rem) 0 0/6.4rem 6.4rem;border-bottom:1.2rem solid #cf1f5b;transform:translateY(-103%);transition:transform .35s ease-in-out}
+#tale.on{transform:none}
+#tale .plate{width:22rem;height:22rem;padding:2.8rem;margin:0 0 2.6rem}
+#tale b{display:block;font-weight:400;font-size:7.6rem;line-height:1.15;white-space:nowrap}
+#tale em{font-style:normal;color:#cf1f5b}
+#tale p{margin:0;max-width:62rem;min-height:3.8rem}
+/* our own player bar, over the picture: there while the mouse or a key is used, and while paused */
+/* microphone version */
+.mic{display:inline-block;width:8rem;height:8rem;margin:.4rem 0;padding:1.7rem;border-radius:50%;background:#cf1f5b;color:#fff;animation:mic .8s ease-in-out infinite alternate}
+@keyframes mic{to{box-shadow:0 0 0 1.4rem rgba(207,31,91,.22)}}
+#tale.ear .plate{width:16rem;height:16rem;padding:2rem;margin-bottom:1.4rem}
+#bub .mic{width:6rem;height:6rem;padding:1.3rem} #bub .mic svg{height:100%;margin:0}
+#tale small,#note{font:2rem/1.5 system-ui,"PingFang HK","Microsoft JhengHei",sans-serif}
+#note{margin-top:2.6rem;max-width:70rem;text-align:center}
+#ui{position:absolute;left:0;top:0;width:100%;height:100%;cursor:none;color:#fff;font:1.5rem/1 Roboto,"YouTube Noto",Arial,sans-serif}
+#ui.awake{cursor:default}
+#bar{position:absolute;left:0;right:0;bottom:0;padding:5rem 1.4rem .3rem;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transition:opacity .2s;pointer-events:none}
+.awake #bar{opacity:1;pointer-events:auto}
+#line{position:relative;height:1.8rem;cursor:pointer}
+#line i{position:absolute;left:0;top:.7rem;height:.4rem;background:rgba(255,255,255,.3);transition:none}
+#line:hover i{top:.6rem;height:.6rem}
+#line #all{width:100%} #line #got{background:rgba(255,255,255,.4)} #line #gone{background:#f00}
+#line s{position:absolute;top:.25rem;width:1.3rem;height:1.3rem;margin-left:-.65rem;border-radius:50%;background:#f00}
+#row2{display:flex;align-items:center;height:4.6rem}
+#row2 button{width:4.6rem;height:4.6rem;padding:1rem;background:none;color:#fff;outline:0;flex:none}
+#sound{width:7rem;height:1.8rem;position:relative;cursor:pointer;margin:0 1.4rem 0 .2rem}
+#sound i{position:absolute;left:0;top:.7rem;height:.4rem;width:100%;background:rgba(255,255,255,.3)} #sound #lvl{background:#fff}
+#full{margin-left:auto}
+#flash{position:absolute;left:50%;top:50%;width:8rem;height:8rem;margin:-4rem 0 0 -4rem;padding:2.2rem;border-radius:50%;background:rgba(0,0,0,.5);opacity:0;pointer-events:none}
+#flash.go{animation:flash .6s ease-out}
+@keyframes flash{from{opacity:1;transform:scale(.8)}to{opacity:0;transform:scale(1.3)}}
+#cards{position:absolute;left:0;top:45rem;width:79rem;height:9.25rem}
+#cards div{float:left;width:14.800rem;height:9.25rem;margin-right:1rem;background:rgba(255,255,255,.1);border-radius:1.4rem;padding:.6rem 0;text-align:center;font-size:2rem;line-height:1.15;transition:background .3s}
+#cards svg{height:5.600rem}
+#cards .got{background:#fff}
+#cards .hit{background:#ffd257}
+#pal{position:absolute;right:.5rem;bottom:0;width:18rem;height:18rem}
+#bub{position:absolute;right:0;bottom:20.5rem;width:19rem;background:#fff;border-radius:2rem;padding:1.3rem 1.2rem;text-align:center;font-size:2.05rem;line-height:1.3;opacity:0}
+.talk #bub{opacity:1}
+#bub:after{content:"";position:absolute;left:50%;bottom:-1.6rem;margin-left:-1.4rem;border:1.4rem solid transparent;border-bottom:0;border-top:1.8rem solid #fff}
+#bub svg{height:10rem;margin-bottom:.6rem}
+#bub b{display:block;font-weight:400;font-size:4.2rem;line-height:1.2;white-space:nowrap}
+#bub b.long{font-size:3.3rem}
+#nope{position:absolute;top:0;left:0;right:0;bottom:0;background:#4b2431;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:2.6rem;padding:4rem}
+#nope a{color:#ffd257} #nope small{font-size:1.8rem;margin-top:1rem}
+/* goodbye */
+#bye{flex-direction:column}
+#row{display:flex;margin-bottom:3rem}
+#row div{width:15rem;margin:0 1rem;text-align:center;font-size:3.4rem}
+#row svg{height:15rem}
+#phone{display:flex;align-items:center;background:#fff;border-radius:2.400rem;padding:1.4rem 3rem 1.4rem 1.4rem;font-size:2.8rem}
+#qr{width:17rem;height:17rem;margin-right:2rem}
+#phone small{font-size:2rem;font-family:system-ui,"PingFang HK","Microsoft JhengHei",sans-serif}
+#adult{position:fixed;left:0;right:0;bottom:1rem;text-align:center;font:1.5rem/1.5 system-ui,"PingFang HK","Microsoft JhengHei",sans-serif}
+#adult a{color:inherit}
+.wave{transform-box:fill-box;transform-origin:0% 100%;animation:wave .5s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat .7s ease-in-out infinite alternate}
+@keyframes beat{to{transform:scale(1.12)}}
+.bob{transform-box:fill-box;transform-origin:50% 100%;animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:scale(1.02,.97)}}
+#cards *{animation:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<section class="screen" id="home">
+  <h1>Korean Cookie Shop</h1><div id="eps"></div><div id="note" hidden></div>
+  <div id="adult">給家長：「OK」暫停 · 「←」「→」後退／前進 10 秒 · 「↑」「↓」音量 · 按住上鎖的一集 4 秒可解鎖<br>私人製作，與 Teenieping 製作公司無關 · 語音：<a href="https://elevenlabs.io" tabindex="-1">elevenlabs.io</a><span id="micinfo"></span></div>
+</section>
+<section class="screen off" id="show"><svg id="night" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset=".6" stop-color="#553463"/><stop offset="1" stop-color="#8a4a69"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".3"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs>
+  <path d="M0 0H1600V900H0Z" fill="url(#dusk)"/>
+  <g transform="translate(-30 150)"><circle cx="1490" cy="96" r="150" fill="url(#glow)"/><path d="M1504 54A46 46 0 1 0 1536 122 38 38 0 0 1 1504 54Z" fill="#f3dfae" opacity=".75"/></g>
+  <g fill="#fff" opacity=".38"><circle cx="1330" cy="60" r="2.500"/><circle cx="1392" cy="150" r="2"/><circle cx="1352" cy="250" r="2.500"/><circle cx="1570" cy="210" r="2.500"/><circle cx="1440" cy="226" r="2"/><circle cx="1545" cy="330" r="2"/><circle cx="1318" cy="370" r="2"/><circle cx="1400" cy="40" r="1.800"/></g>
+  <g fill="#5d3a68"><path d="M1262 900V560l60-54 60 54v340Z"/><path d="M1376 900V620h86v280Z"/><path d="M1366 624q53-52 106 0Z"/><path d="M1456 900V530l74-66 74 66v370Z"/></g>
+  <g fill="#f0c27e" opacity=".28"><rect x="1300" y="580" width="18" height="26" rx="9"/><rect x="1332" y="580" width="18" height="26" rx="9"/><rect x="1492" y="556" width="20" height="30" rx="10"/><rect x="1546" y="556" width="20" height="30" rx="10"/><rect x="1410" y="650" width="18" height="26" rx="9"/></g>
+  <path d="M0 800Q400 740 800 790T1600 760V900H0Z" fill="#6c3c60"/><path d="M0 850Q500 800 1000 846T1600 826V900H0Z" fill="#7d4565"/>
+  <ellipse cx="1444" cy="868" rx="130" ry="17" fill="#3d2547" opacity=".4"/>
+  </svg><div id="stage"><div id="tv"><div class="slot front"></div><div class="slot"></div><div id="tale"></div><div id="ui"><div id="flash"></div><div id="bar"><div id="line"><i id="all"></i><i id="got"></i><i id="gone"></i><s id="dot"></s></div><div id="row2"><button id="hold" aria-label="Pause or play"></button><button id="back" tabindex="-1" aria-label="Back 10 seconds"></button><button id="on" tabindex="-1" aria-label="Forward 10 seconds"></button><button id="spk" tabindex="-1" aria-label="Sound on or off"></button><div id="sound"><i></i><i id="lvl"></i></div><span id="time"></span><button id="full" tabindex="-1" aria-label="Full screen"></button></div></div></div><div id="nope" hidden></div></div><div id="cards"></div><div id="bub"></div><div id="pal"></div></div></section>
+<div id="any" hidden></div>
+<section class="screen" id="hello" hidden><div id="hi"></div><div class="p" id="hip"></div></section>
+<section class="screen" id="quiz" hidden><div id="plates"></div><div id="says"></div></section>
+<section class="screen" id="bye" hidden><div id="row"></div><div id="phone"><span id="qr"></span><span>Cookie shop game<br><small id="ask"></small></span></div></section>
+<script>window.MIC = 1; window.CLIPS = '../korean/a/';</script>
+<script src="../korean/shop.js?v=8"></script>
+<script>
+const LINES = {"n_hi1": "Hi hi! I'm Tori! Let's watch together! I'll help you with the story!", "n_hi2": "Hi hi! It's Tori again! Let's watch the next story together!", "n_1a": "Uh oh, Romi is late! She has to take the bread out on her bike!", "n_1c": "Ooh, someone's at the door! It's Maya! Listen, she says a polite hello!", "n_1d": "Who is this? It's Kikiping! Kikiping loves to play tricks!", "n_1f": "They're making a video about baking! Can you hear this word?", "n_1g": "Ooh, the flour is falling down, just like snow! Snow is...", "n_1h": "Uh oh, now Maya wants to play tricks! Something strange is coming! What's that?", "n_1i": "Cream all over Ian's face! Romi thinks a magic friend is hiding here!", "n_1j": "Wow! Romi is turning into a princess!", "n_1k": "Ian doesn't know it's Romi! She says she's looking for a cat!", "n_1l": "Ian was so angry. But look! Now Kikiping's magic got Ian too!", "n_1m": "The princess has a plan to catch Kikiping!", "n_1n": "Hooray! They caught Kikiping!", "n_1o": "Uh oh, the boss is back, and what a mess! What do you think she'll say?", "n_1p": "She tried the messy cookie, and she likes it! Phew!", "n_2a": "Ooh, Romi has two tickets for a concert! Someone gave them to her! They were a present!", "n_2b": "Yay! Ian said yes! They're going to the concert together!", "n_2c": "Romi is talking about Ian! This is what a girl calls a big brother, or an older boy!", "n_2d": "Who's that with the big bow? It's Aingping! Watch the magic!", "n_2e": "The magic makes people act super cute! Her friend said, hurry up!", "n_2g": "Oh my! Even the strict teacher is acting cute now!", "n_2h": "Oh no! The princess is stuck in the little wooden house, and Ian is waiting for her!", "n_2i": "Yum, cotton candy! The boy wants to taste it! He says, just one bite!", "n_2j": "Wow, a giant cotton candy! It's a trap for Aingping!", "n_2k": "They did it! They caught Aingping!", "n_2l": "Oh dear. Romi is late for the concert. She's all wet, and she feels so sad.", "n_2m": "Good news! The concert is tomorrow now, because of the rain!", "n_bye": "Great listening! Now play the cookie shop game on the phone! Win the ticket, and the next episode will open!", "n_next": "Hooray! You won the ticket! Here comes the next episode!", "n_bye2": "Great listening! Now play the cookie shop game on the phone! Bye bye!", "n_r1": "Psst! Do you remember this one? Say it!", "n_r2": "Ooh, I know this one! Do you? Say it!", "n_r3": "Quick, quick! What's this in Korean?", "n_quiz": "Quiz time! Listen, and point to the right picture!", "n_magic": "Now, magic words! When you want something in Korean, just say this!", "n_try": "Let's try it! Say it with me!", "n_say": "Your turn! Say it to open the shop!", "n_loud": "I can't hear you! Say it nice and loud!", "n_close": "So close! Listen, and say it one more time!", "n_got1": "Yay! You said it! Let's keep watching!", "n_got2": "Wow! Perfect Korean! Here we go!"};
+function fit() { document.documentElement.style.fontSize = Math.min(innerWidth, innerHeight * 16 / 9) / 100 + 'px'; }
+addEventListener('resize', fit); fit();
+function show(id) {
+  ['home', 'hello', 'quiz', 'bye'].forEach(s => { $(s).hidden = s !== id; });
+  $('show').classList.toggle('off', id !== 'show');
+  if (id === 'show') $('hold').focus(); // so that OK on a remote reaches it
+}
+const line = k => async () => { await play(k); await wait(250); };
+/* ---- One press starts an episode; everything after that runs by itself ---- */
+let player, ep = 0, stage = 'home', last = 0;
+const E = () => EPISODES[ep];
+const tell = f => function () { try { if (player && player[f]) return player[f].apply(player, arguments); } catch (e) {} };
+const vPlay = tell('playVideo'), vPause = tell('pauseVideo'), vTime = tell('getCurrentTime'), vSetVol = tell('setVolume'), vLong = tell('getDuration'), vState = tell('getPlayerState'), vGot = tell('getVideoLoadedFraction'), vRate = tell('setPlaybackRate'), vSeek = tell('seekTo');
+function look(mode, pose) { $('show').className = 'screen ' + mode; $('pal').innerHTML = pic(pose || 'idle'); }
+/* Browsers refuse sound until somebody has pressed something on the page, and a page cannot get round that. So nobody has
+   to press to START: the show then runs silently with Tori's words written out, and the first press of anything adds the sound. */
+let silent = false;
+function setSilent(on) { silent = on; $('any').hidden = !on; $('any').innerHTML = SPK + 'Press any button for sound'; }
+/* Our own volume, for the show and for Tori. duck: how much of it the show gets right now */
+let vol = get('korean-cookie-shop-volume') === undefined ? 100 : +get('korean-cookie-shop-volume'), duck = 1;
+function vVol(d) { duck = d; vSetVol(Math.round(vol * d)); tell(silent || !d ? 'mute' : 'unMute')(); }
+function setVol(v) {
+  vol = Math.max(0, Math.min(100, v)); put('korean-cookie-shop-volume', vol); volume = vol / 100; if (current) current.volume = volume;
+  vVol(duck); $('lvl').style.width = vol + '%'; $('spk').style.opacity = vol ? 1 : .4;
+}
+$('spk').innerHTML = SPK; let was = 100;
+$('spk').onclick = () => { if (vol) was = vol; setVol(vol ? 0 : was); }; setVol(vol);
+
+/* The show starts silently, in slow motion and out of sight while Tori says hello, because YouTube writes the title
+   over the first three seconds and nothing can switch that off. */
+let greeted = false, since = 0;
+function start(i, quietly) {
+  if (i > passed() || MIC && !micReady(i, quietly)) return;
+  setSilent(!!quietly); clearTimeout(soon); drop(); ep = i; stage = 'hello'; last = 0; greeted = false; since = 0; moved = [0, 0];
+  $('cards').innerHTML = EPISODES[i].words.map(k => `<div id="card_${k}" lang="ko"></div>`).join('');
+  E().cues.forEach(c => { clip(c.line); if (c.ask) clip('k_' + c.ask); }); E().words.forEach(k => { clip('k_' + k); clip('kf_' + k); }); if (MIC) ['n_say', 'n_loud', 'n_close', 'n_got1', 'n_got2'].forEach(clip);
+  look(''); show('hello'); $('hi').textContent = LINES[E().hello]; $('hip').innerHTML = pic('hi'); duck = 0;
+  loadVideo();
+  script([line(E().hello), () => { greeted = true; setTimeout(() => { if (ep === i) reveal(true); }, 9000); reveal(); }]);
+}
+function reveal(now) { // the show is on and its title is gone (now: do not wait any longer, perhaps there is an advert)
+  if (stage !== 'hello' || !(now || greeted && since && Date.now() - since > 4200)) return;
+  hush(); stage = 'show'; last = vTime() || 0; show('show'); setTimeout(() => { if (stage === 'show') makeSpare(); }, 1500); vRate(1); vVol(1); vPlay();
+}
+/* ---- Stopping the show while Tori talks ----
+   A paused player shows a clean still picture, but for about 4 seconds after every play or seek YouTube draws a button in
+   the middle. So there are two players with the same episode, one behind the other. The front one is paused; meanwhile
+   the back one starts a little earlier, silently, and by the time it gets to the same picture its button is gone. Then
+   they change places. Nothing is missed or seen twice. Should the back one fail (a TV that can only play one video), a
+   lesson winds the front one back behind the shutter instead, and a remark simply goes on. */
+const RUN = 4.6, TURN = 1700, THINK = 2300, DOTS = '<span class="dots"><s></s><s></s><s></s></span>';
+let held = false, at = 0, rolling = 0, ran = 0, done = 0, paused = false, lesson = null, busy = false, asked = 0;
+let spare = null, spareReady = false, spareBad = 0, runner = null, still = false;
+const tale = html => { $('tale').innerHTML = html; }, ask = (p, f, a) => { try { return p[f](a, true); } catch (e) {} };
+function hold(c, shutter) { // stop here; the show will go on from this moment
+  lesson = c; busy = true; if (held) return;
+  held = true; still = !shutter; at = vTime() || c.t; rolling = 0; vVol(0);
+  if (shutter) { $('tale').className = 'on'; setTimeout(() => { if (held && !(rolling && runner === player)) vPause(); }, 350); } else vPause();
+}
+function roll(need) { // get ready to go on. need: seconds Tori still has to say
+  if (!held || paused) return;
+  runner = spareReady && spareBad < 2 ? spare : still ? null : player; rolling = asked = Date.now(); ran = done = 0;
+  if (runner) { ask(runner, 'mute'); ask(runner, 'seekTo', Math.max(0, at - Math.max(RUN, need || 0))); ask(runner, 'playVideo'); }
+}
+function lift() {
+  if (!rolling) return; const now = Date.now(), p = runner;
+  if (!p) { if (!busy) onwards(); return; }
+  if (!ran && ask(p, 'getPlayerState') === 1) ran = now;
+  if (!ran && now - asked > 1500) { asked = now; ask(p, 'playVideo'); } // it did not listen: ask again
+  if (busy) return;
+  done = done || now;
+  if (ran && now - ran > 4200 && ask(p, 'getCurrentTime') >= at) return onwards();
+  if (p === spare && now - done > (ran ? 7000 : 3000)) { spareBad++; ask(p, 'pauseVideo'); const d = spareReady; spareReady = false; roll(); spareReady = d; }
+  else if (now - done > 15000) { runner = null; onwards(); } // an advert, perhaps
+}
+function nearNext() { const t = vTime() || 0, c = E().cues.filter(x => x.t > t + 1)[0]; if (c) ask(spare, 'seekTo', Math.max(0, c.t - RUN - 1)); } // load the part needed next
+function onwards() {
+  if (runner && runner === spare) { spare = player; player = runner; [].forEach.call(document.querySelectorAll('.slot'), x => { x.classList.toggle('front'); }); }
+  const back = spareReady; runner = null; drop(); last = Math.max(at, vTime() || 0); if (back) nearNext(); vVol(1); if (vState() !== 1) vPlay(); look('');
+}
+function drop() {
+  if (runner && runner === spare) ask(spare, 'pauseVideo');
+  runner = null; held = paused = busy = false; rolling = 0; lesson = null; $('tale').className = ''; keys();
+}
+const tell1 = c => c.word ? teach(c) : remark(c);
+/* A word lesson: the shop's shutter comes down with a big picture on it */
+function teach(c) {
+  const k = c.word, w = WORDS[k]; hold(c, true); look('', c.pose || 'hi'); $('tale').className = 'on';
+  const card = (ko, below) => () => tale(`<div class="plate">${pic(k)}</div>${ko ? `<b lang="ko">${blocks(k)}</b>` : ''}<p>${below}</p>`), mean = w.en + ' · ' + w.zh;
+  const rest = (clip('kf_' + k).duration || 1.5) + .8;
+  script([card(0, LINES[c.line]), () => wait(350), line(c.line), () => { $('pal').innerHTML = pic(w.do); }, card(1, mean), spell('tale', k), card(1, '<em>Say it with me!</em>'), spell('tale', k, .9)].concat(
+    MIC ? [() => gate(k, card(1, mean)), () => roll(rest + cheering()), cheer] : [() => roll(TURN / 1000 + rest), card(1, '<em>Your turn!</em> ' + DOTS), () => wait(TURN)],
+    [card(1, mean), () => play('kf_' + k), () => wait(300), () => { addCard(k); busy = false; }]));
+}
+/* A remark about the story, or a word to remember: the picture stands still and Tori talks beside it */
+function remark(c) {
+  const k = c.ask; hold(c); look('talk', k ? 'what' : c.pose || 'hi'); $('bub').textContent = LINES[c.line];
+  const bub = (ko, below) => () => { $('pal').innerHTML = pic(ko ? WORDS[k].do : 'what'); $('bub').innerHTML = `${pic(k)}<b lang="ko" class="${WORDS[k].ko.length > 4 ? 'long' : ''}">${ko ? blocks(k) : '?'}</b><span>${below}</span>`; };
+  const answer = k ? secs('k_' + k) * 1.1 + .8 : 0, end = () => { busy = false; }; let ok;
+  if (!k) script([() => roll(secs(c.line) + .5), line(c.line), end]);
+  else script([MIC ? () => {} : () => roll(secs(c.line) + THINK / 1000 + answer + .5), line(c.line), bub(0, MIC ? MIKE : DOTS),
+    MIC ? async () => { ok = (await hear(k, 2, 6000)).ok; roll(answer + (ok ? cheering() : 0)); if (ok) await cheer(); } : () => wait(THINK),
+    bub(1, WORDS[k].en + ' · ' + WORDS[k].zh), spell('bub', k), () => wait(500), () => { addCard(k); end(); }]);
+}
+const secs = k => clip(k).duration || (k[0] === 'k' ? 1.5 : 4);
+
+/* ---- Microphone version (korean-mic/): the shutter only goes up when the word has been said ----
+   The browser does the listening (Web Speech API): on the device where it can, otherwise the browser's maker does it on
+   its servers. This page records nothing. Small children's Korean is judged kindly: see `close`. */
+const MIC = window.MIC, Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const MIKE = '<span class="mic"><svg viewBox="0 0 40 40"><rect x="14" y="3" width="12" height="21" rx="6" fill="currentColor"/><path d="M8 18a12 12 0 0 0 24 0M20 30v7M13 37h14" stroke="currentColor" stroke-width="3.500" fill="none" stroke-linecap="round"/></svg></span>';
+const TROUBLE = {'not-allowed':'請按網址列旁邊的圖示，允許使用咪高風', 'service-not-allowed':'這個瀏覽器不准辨認語音，請改用 Chrome', 'audio-capture':'找不到咪高風，請檢查有沒有接好', 'network':'辨認語音要上網，請檢查網絡', 'language-not-supported':'這個瀏覽器聽不懂韓文，請改用 Chrome'};
+let local = false, granted = false, cheers = 0;
+const note = t => { $('note').hidden = !t; $('note').innerHTML = t || ''; };
+function micReady(i, quietly) { // asks for the microphone once, before the episode, not in the middle of it
+  if (granted) return true;
+  if (!Rec || !navigator.mediaDevices) { clearTimeout(soon); note('這個瀏覽器不能辨認語音。請用電腦或手機的 Chrome 開啟，或者看<a href="../korean/">不用咪高風的版本</a>。'); return false; }
+  clearTimeout(soon); note('請按「允許」，讓 Tori 聽到小朋友說韓文。');
+  navigator.mediaDevices.getUserMedia({audio:true}).then(s => { s.getTracks().forEach(t => t.stop()); granted = true; note(''); if (stage === 'home') start(i, quietly); }, () => note(TROUBLE['not-allowed'] + '，然後重新整理這一頁。'));
+  const o = {langs:['ko-KR'], processLocally:true};
+  if (Rec.available) Rec.available(o).then(a => a === 'available' ? true : a === 'unavailable' ? false : Rec.install(o)).then(ok => { local = !!ok; }).catch(() => {});
+  return false;
+}
+/* Korean as plain sounds: what small children (and the listening computer) mix up counts as the same */
+const same = (from, to) => { const m = {}; from.split('').forEach((c, i) => { m[c] = to[i]; }); return c => m[c] || c; };
+const LEADS = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', VOWELS = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', TAILS = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+const s1 = same('ㄲㅋㄸㅌㅃㅍㅆㅉㅊ', 'ㄱㄱㄷㄷㅂㅂㅅㅈㅈ'), s2 = same('ㅐㅒㅖㅑㅕㅛㅠㅝㅗㅙㅚ', 'ㅔㅔㅔㅏㅓㅓㅜㅓㅓㅞㅞ'), s3 = same('ㄲㅋㅌㅅㅆㅈㅊㅍ', 'ㄱㄱㄷㄷㄷㄷㄷㅂ');
+const sounds = t => t.replace(/[^가-힣]/g, '').split('').map(c => { const n = c.charCodeAt(0) - 44032, l = LEADS[n / 588 | 0], e = TAILS[n % 28]; return (l === 'ㅇ' ? '-' : s1(l)) + s2(VOWELS[(n % 588) / 28 | 0]) + (e === ' ' ? '' : s3(e)); }).join('');
+function close(word, said) { // 0 to 1: how much of the word's sounds are somewhere in what was said
+  const a = sounds(word), b = sounds(said); if (!b) return 0;
+  let row = new Array(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
+  return 1 - Math.min.apply(null, row) / a.length;
+}
+const ALSO = {rain:/^(b|be|bee|p|pea|pee)$/i, cookie:/cookie|^(투키|두키|쿡)/i, hi:/안녕/, cat:/고양/, snow:/^(는|누|운|문|누운|noon)$/i, what:/^(무야|뭐|모|머|뭐요|뭐예요)[?]?$/, oppa:/^(옵바|업빠)/};
+// a short word has to be all there, a longer one two thirds; a little less after three tries
+const matches = (k, said, tries) => close(WORDS[k].ko, said) >= (sounds(WORDS[k].ko).length < 5 ? 1 : tries < 3 ? .66 : .6) || !!ALSO[k] && ALSO[k].test(said.trim());
+function hear(k, tries, ms) { // listen once. ok: the word was said. any: something was said. bad: why it cannot listen
+  const me = run;
+  return new Promise(res => {
+    const r = new Rec(), out = {ok:false, any:false, said:''}; let t, w;
+    const end = () => { clearTimeout(t); clearInterval(w); r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch (e) {} res(out); };
+    r.lang = 'ko-KR'; r.interimResults = true; r.maxAlternatives = 8;
+    if (local) { r.processLocally = true; try { r.phrases = [new SpeechRecognitionPhrase(WORDS[k].ko.replace('?', ''), 3)]; } catch (e) {} }
+    r.onresult = e => { for (let i = 0; i < e.results.length; i++) for (let j = 0; j < e.results[i].length; j++) { const said = e.results[i][j].transcript; if (!said.trim()) continue; out.any = true; if (!j) out.said = said; if (matches(k, said, tries)) { out.ok = true; out.said = said; return end(); } } };
+    r.onerror = e => { if (local && e.error !== 'no-speech' && e.error !== 'aborted') local = false; else if (TROUBLE[e.error]) out.bad = e.error; };
+    r.onend = end; t = setTimeout(end, ms || 9000); w = setInterval(() => { if (run !== me) end(); }, 100);
+    try { r.start(); } catch (e) { end(); }
+  });
+}
+const cheering = () => secs('n_got' + (1 + cheers % 2)) + .4;
+async function cheer() { await play('n_got' + (1 + cheers++ % 2)); }
+async function gate(k, mean) { // until it is said. A grown-up can go past it with the right arrow
+  const me = run, go = () => run === me, face = below => { $('tale').className = 'on ear'; tale(`<div class="plate">${pic(k)}</div><b lang="ko">${blocks(k)}</b><p>${below}</p>`); };
+  face('<em>Your turn!</em>'); await play('n_say');
+  for (let tries = 0; go(); tries++) {
+    face(MIKE); const h = await hear(k, tries); if (!go()) return;
+    if (h.ok) { $('tale').className = 'on'; mean(); blip(); return; }
+    if (h.bad) { face(`<small>${TROUBLE[h.bad]}<br>家長可按「→」略過</small>`); await wait(5000); continue; }
+    face(h.any ? '<em>So close!</em>' : '<em>Nice and loud!</em>'); await play(h.any ? 'n_close' : 'n_loud'); if (!go()) return; await spell('tale', k)();
+  }
+}
+if (MIC) { $('home').style.paddingBottom = '8rem'; document.title += ' · Microphone'; document.querySelector('h1').innerHTML = 'Korean Cookie Shop <span class="mic" style="width:6rem;height:6rem;padding:1.2rem;vertical-align:middle;animation:none">' + MIKE.slice(18, -7) + '</span>';
+  $('micinfo').innerHTML = '<br>要說對韓文才能繼續看。語音由瀏覽器辨認，Chrome 可能會把聲音傳送到 Google；這個網頁不會錄音'; }
+/* Our own player bar. Pause and play are plain pause and play: nothing is covered and nothing is sought */
+const clock = t => Math.floor(t / 60) + ':' + ('0' + Math.floor(t % 60)).slice(-2);
+const ICON = {pause:'<path d="M8 5h7v30H8ZM25 5h7v30h-7Z"/>', play:'<path d="M8 4l27 16L8 36Z"/>',
+  back:'<path d="M20 6L4 20l16 14ZM37 6L21 20l16 14Z"/>', on:'<path d="M3 6l16 14L3 34ZM20 6l16 14-16 14Z"/>', full:'<path d="M3 3h12v5H8v7H3ZM25 3h12v12h-5V8h-7ZM3 25h5v7h7v5H3ZM32 25h5v12H25v-5h7Z"/>'};
+const icon = k => `<svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor">${ICON[k]}</svg>`;
+function keys() { $('hold').innerHTML = icon(paused ? 'play' : 'pause'); }
+['back', 'on', 'full'].forEach(k => { $(k).innerHTML = icon(k); });
+let asleep, pressed = 0;
+function wake() { $('ui').className = 'awake'; clearTimeout(asleep); asleep = setTimeout(() => { if (!paused) $('ui').className = ''; }, 3000); paint(); }
+function paint() {
+  const all = vLong() || 0, t = held ? at : vTime() || 0, w = x => (all ? Math.min(100, x / all * 100) : 0) + '%';
+  $('gone').style.width = $('dot').style.left = w(t); $('got').style.width = (vGot() || 0) * 100 + '%'; $('time').textContent = clock(t) + ' / ' + clock(all);
+}
+function flash(k) { $('flash').innerHTML = icon(k); $('flash').className = ''; $('flash').offsetWidth; $('flash').className = 'go'; }
+function pause() {
+  if (stage !== 'show' || Date.now() - pressed < 350) return; // some remotes send a key and a click for one press of OK
+  pressed = Date.now(); paused = !paused; flash(paused ? 'pause' : 'play'); keys(); hush();
+  if (paused) { if (held) { busy = true; rolling = 0; if (runner === spare) ask(spare, 'pauseVideo'); } else look(''); vPause(); }
+  else if (held && lesson) tell1(lesson); // Tori begins again
+  else { vVol(1); vPlay(); }
+  wake();
+}
+function go(t) { // to another moment
+  if (stage !== 'show') return;
+  const still = paused, all = vLong() || 0; hush(); drop(); look(''); if (all > 60 && t > all - 5) return after();
+  last = t = Math.max(0, t); vVol(1); vSeek(t, true); paused = still; keys(); if (!still) vPlay(); wake();
+}
+function jump(d) { flash(d < 0 ? 'back' : 'on'); go((held ? at : vTime() || 0) + d); }
+const where = (e, el) => { const b = el.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)); };
+$('show').onclick = pause; $('show').onmousemove = wake;
+$('bar').onclick = e => { e.stopPropagation(); wake(); };
+$('hold').onclick = pause; $('back').onclick = () => jump(-10); $('on').onclick = () => jump(10);
+$('line').onclick = e => go(where(e, $('line')) * (vLong() || 0)); $('sound').onclick = e => setVol(Math.round(where(e, $('sound')) * 20) * 5);
+const page = document.documentElement, big = page.requestFullscreen || page.webkitRequestFullscreen; $('full').hidden = !big;
+$('full').onclick = () => { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else big.call(page); };
+keys();
+function addCard(k) { const c = $('card_' + k); if (!c) return; c.className = 'got'; c.innerHTML = pic(k) + WORDS[k].ko; }
+let moved = [0, 0];
+setInterval(() => {
+  reveal(); lift(); if ($('ui').className) paint();
+  const t = vTime(); if (t !== moved[0]) moved = [t, Date.now()];
+  $('tv').className = stage === 'show' && !held && !paused && Date.now() - moved[1] > 4000 ? 'stuck' : '';
+  // the show is meant to be on but stands still: ask again
+  if (stage === 'show' && !held && !paused && vState() === 2 && Date.now() - Math.max(asked, pressed) > 1000) { asked = Date.now(); vPlay(); }
+}, 100);
+setInterval(() => { // follow the show's clock
+  if (stage !== 'show' || held || paused) return;
+  const t = vTime(); if (!t) return;
+  if (vLong() > 60 && t > vLong() - .7) return after(); // before YouTube's end screen
+  const from = last; last = t;
+  if (t <= from || t - from > 2) return; // moved by hand: say nothing about what was skipped
+  const due = x => x > from && x <= t;
+  E().heard.forEach(h => { const c = $('card_' + h[1]); if (due(h[0]) && c.className) { c.className = 'hit'; setTimeout(() => { c.className = 'got'; }, 2500); } });
+  const c = E().cues.filter(x => due(x.t))[0];
+  if (c) tell1(c);
+}, 100);
+function after() { // point to what you hear, then one pattern that makes sentences; then goodbye
+  if (stage === 'after' || stage === 'bye') return;
+  stage = 'after'; drop(); vVol(1); vPause();
+  const ws = E().words, steps = [() => { show('quiz'); plates(ws.slice(0, 3)); $('says').innerHTML = ''; }, line('n_quiz')];
+  shuffle(ws).forEach(k => steps.push(
+    () => { plates(shuffle([k].concat(shuffle(ws.filter(x => x !== k)).slice(0, 2)))); $('says').innerHTML = DOTS; },
+    () => play('k_' + k), () => wait(600), () => play('k_' + k), () => wait(THINK),
+    () => { [].forEach.call($('plates').children, p => { p.className = 'plate ' + (p.getAttribute('data-k') === k ? 'yes' : 'no'); }); $('says').innerHTML = `<b lang="ko">${blocks(k)}</b>${WORDS[k].en} · ${WORDS[k].zh}`; blip(); },
+    () => wait(500), spell('says', k), () => wait(1100)));
+  const say = (ko, mean) => () => { $('says').innerHTML = `<b lang="ko">${ko}</b>${mean}`; };
+  steps.push(() => { $('plates').innerHTML = `<div class="plate">${pic('hi')}</div>`; $('says').innerHTML = ''; }, line('n_magic'), say(PLEASE, 'please give me · 請給我'), () => play('kp_please'), () => wait(900), () => play('kp_please'), () => wait(900));
+  E().please.forEach((k, n) => steps.push(() => plates([k]), say(`${WORDS[k].ko} <i class="lit">${PLEASE}</i>`, `${WORDS[k].en}, please · 請給我${WORDS[k].zh}`), n ? () => {} : line('n_try'), () => play('kp_' + k), () => wait(700), () => play('kp_' + k), () => wait(1900)));
+  steps.push(bye); script(steps);
+}
+const plates = ks => { $('plates').innerHTML = ks.map(k => `<div class="plate" data-k="${k}">${pic(k)}</div>`).join(''); };
+function bye() {
+  stage = 'bye'; show('bye'); const next = !!EPISODES[ep + 1];
+  $('row').innerHTML = E().words.map(k => `<div lang="ko">${pic(k)}${WORDS[k].ko}</div>`).join('');
+  $('ask').innerHTML = '用手機掃描，練習今集的詞' + (next ? '<br>過關後，這裏會自動播下一集' : '');
+  if (passed() > ep && next) onward(); else script([line(next ? 'n_bye' : 'n_bye2')]);
+}
+function onward() { script([line('n_next'), () => wait(1500), () => start(ep + 1)]); }
+
+/* ---- Choosing an episode: starts by itself after a while ---- */
+let soon, pick = 0;
+function home() {
+  stage = 'home'; setSilent(false); show('home'); const p = passed(); pick = p < EPISODES.length ? p : 0;
+  $('eps').innerHTML = EPISODES.map((e, i) => `<button class="ep${i > p ? ' locked' : ''}" aria-label="Episode ${i + 1}${i > p ? ', locked' : ''}"><span class="c">${pic(e.cover)}</span>${i > p ? `<span class="lock">${LOCK}</span>` : ''}Episode ${i + 1}<span class="bar"><i></i></span></button>`).join('');
+  tiles().forEach((b, i) => {
+    let held; const hold = () => { clearTimeout(held); if (i > passed()) held = setTimeout(() => { put(PASSED, i); home(); }, 4000); }, drop = () => clearTimeout(held);
+    b.onclick = () => { if (i <= passed()) start(i); else { b.className = 'ep locked'; b.offsetWidth; b.className = 'ep locked no'; } };
+    b.onpointerdown = hold; b.onpointerup = b.onpointerleave = b.onkeyup = b.onblur = drop;
+    b.onkeydown = e => { if ((e.key === 'Enter' || e.keyCode === 13) && !e.repeat) hold(); };
+    b.onfocus = () => { if (i <= passed()) pick = i; count(); };
+  });
+  tiles()[pick].focus(); count();
+}
+function count() { // 8 seconds, shown as a bar filling up
+  clearTimeout(soon);
+  tiles().forEach((b, i) => { const bar = b.querySelector('.bar'); bar.className = 'bar'; if (i === pick) { bar.offsetWidth; bar.className = 'bar go'; } });
+  soon = setTimeout(() => {
+    const a = clip(EPISODES[pick].hello); a.volume = Math.max(.05, volume); // silent would always be allowed
+    a.play().then(() => { a.pause(); if (stage === 'home') start(pick); }, () => { if (stage === 'home') start(pick, true); });
+  }, 8000);
+}
+const anyKey = e => { // sound, please. In the first minute begin again, so that the story makes sense
+  if (!silent) return; e.preventDefault(); e.stopPropagation();
+  if (stage === 'hello' || stage === 'show' && (vTime() || 0) < 60) start(ep); else { setSilent(false); vVol(duck); }
+};
+document.addEventListener('keydown', anyKey, true); document.addEventListener('click', anyKey, true);
+
+/* ---- The phone tells us which games are passed ---- */
+if (!/^kcs[a-z0-9]{10}$/.test(get(TV_ID))) { let id = 'kcs'; while (id.length < 13) id += (Math.random() * 36 | 0).toString(36); put(TV_ID, id); }
+function opened() { if (stage === 'home') home(); else if (stage === 'bye' && passed() > ep && EPISODES[ep + 1]) onward(); }
+addEventListener('storage', e => { if (e.key === PASSED) opened(); }); // the game, in another tab of this browser
+function listen() {
+  withPeer().then(Peer => {
+    const p = new Peer(get(TV_ID)); let again;
+    const retry = () => { clearTimeout(again); again = setTimeout(() => { if (p.destroyed) listen(); else if (p.disconnected) p.reconnect(); }, 15000); };
+    p.on('disconnected', retry); p.on('close', retry); p.on('error', retry);
+    p.on('connection', c => c.on('data', d => {
+      const n = d && d.passed; if (n !== (n | 0) || n < 1 || n > EPISODES.length) return;
+      const more = n > passed(); if (more) put(PASSED, n); c.send({ok:n}); if (more) opened();
+    }));
+  }).catch(() => {});
+}
+listen();
+/* QR code, version 4-L (up to 78 characters), for the game's address with this TV's id */
+function qr(text) {
+  const N = 33, bits = [], push = (v, n) => { while (n--) bits.push(v >> n & 1); }, m = [], fixed = [];
+  push(4, 4); push(text.length, 8); text.split('').forEach(c => push(c.charCodeAt(0), 8)); push(0, Math.min(4, 640 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let p = 236; bits.length < 640; p ^= 253) push(p, 8);
+  const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = a << 1 ^ (a > 127 ? 285 : 0); } return r; };
+  let g = [1], x = 1; for (let i = 0; i < 20; i++) { const n = g.concat(0); g.forEach((v, j) => { n[j + 1] ^= mul(v, x); }); g = n; x = mul(x, 2); }
+  const d = []; for (let i = 0; i < 80; i++) d.push(parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2));
+  const e = d.concat(new Array(20).fill(0)); for (let i = 0; i < 80; i++) { const f = e[i]; g.forEach((v, j) => { e[i + j] ^= mul(v, f); }); }
+  e.slice(80).forEach(v => push(v, 8));
+  for (let i = 0; i < N; i++) { m.push(new Array(N).fill(0)); fixed.push(new Array(N).fill(0)); }
+  const set = (r, c, v) => { if (r >= 0 && c >= 0 && r < N && c < N) { m[r][c] = v ? 1 : 0; fixed[r][c] = 1; } };
+  const ring = (r, c, n) => { for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { const k = Math.max(Math.abs(i), Math.abs(j)); set(r + i, c + j, n === 4 ? k !== 2 && k !== 4 : k !== 1); } };
+  for (let i = 0; i < N; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  ring(3, 3, 4); ring(3, N - 4, 4); ring(N - 4, 3, 4); ring(26, 26, 2);
+  '111011111000100'.split('').forEach((b, i) => { b = +b; // level L, mask 0
+    set(8, i < 6 ? i : i < 8 ? i + 1 : N - 15 + i, b); set(i < 7 ? N - 1 - i : i < 9 ? 15 - i : 14 - i, 8, b); });
+  set(8, N - 8, 1); set(N - 8, 8, 1);
+  let k = 0; for (let c = N - 1, up = true; c > 0; c -= 2, up = !up) { if (c === 6) c--; for (let i = 0; i < N; i++) { const r = up ? N - 1 - i : i; [c, c - 1].forEach(q => { if (!fixed[r][q]) m[r][q] = (bits[k++] || 0) ^ ((r + q) % 2 === 0 ? 1 : 0); }); } }
+  return `<svg viewBox="-3 -3 39 39" shape-rendering="crispEdges"><path fill="#000" d="${m.map((w, r) => w.map((v, c) => v ? `M${c} ${r}h1v1h-1z` : '').join('')).join('')}"/></svg>`;
+}
+$('qr').innerHTML = qr('https://little-lessons-for-caca.github.io/korean-phone/#tv=' + get(TV_ID));
+
+/* ---- YouTube ---- */
+let apiReady;
+function nope(why) {
+  reveal(true);
+  $('nope').hidden = false;
+  $('nope').innerHTML = `影片未能在這裏播放，請在 YouTube 開啟：<a href="https://www.youtube.com/watch?v=${EPISODES[ep].video}" target="_blank" rel="noopener">youtu.be/${EPISODES[ep].video}</a><small>看完後按「→」繼續。${why}</small>`;
+}
+function api() {
+  return apiReady || (apiReady = new Promise((ok, no) => {
+    window.onYouTubeIframeAPIReady = ok; setTimeout(no, 15000);
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = no; document.head.appendChild(s);
+  }));
+}
+function loadVideo() {
+  $('nope').hidden = true; spareReady = false; spareBad = 0; runner = null;
+  [player, spare].forEach(p => { if (p && p.destroy) p.destroy(); }); player = spare = null;
+  [].forEach.call(document.querySelectorAll('.slot'), (x, i) => { x.innerHTML = ''; x.className = i ? 'slot' : 'slot front'; });
+  const now = ep; api().then(() => { if (ep === now) player = makePlayer(true); }).catch(() => nope('（YouTube 未能載入）'));
+}
+function makeSpare() { if (!spare && player) spare = makePlayer(false); }
+function makePlayer(first) { // in the front or the back slot
+  const d = document.createElement('div'), slot = document.querySelector(first ? '.slot.front' : '.slot:not(.front)'); slot.innerHTML = ''; slot.appendChild(d);
+  const p = new YT.Player(d, {videoId:E().video, host:'https://www.youtube-nocookie.com', playerVars:{mute:silent || !first ? 1 : 0, rel:0, playsinline:1, fs:0, controls:0, disablekb:1, iv_load_policy:3, hl:'en', origin:location.origin},
+    events:{
+      onReady:() => { if (first) { vVol(duck); vPlay(); } else if (p === spare) { ask(p, 'mute'); nearNext(); ask(p, 'playVideo'); } },
+      onError:e => { if (p === player) nope(`（YouTube 代碼 ${e.data}）`); else spareBad = 9; },
+      onStateChange:e => {
+        if (e.data === 1) { ask(p, 'unloadModule', 'captions'); if (p === player && stage === 'hello') { vRate(.25); vVol(0); since = since || Date.now(); } }
+        if (e.data === 1 && p === spare && !spareReady) { spareReady = true; if (runner !== p) ask(p, 'pauseVideo'); }
+        if (e.data === 0 && p === player && stage === 'show' && !held) after();
+      },
+    }});
+  return p;
+}
+
+/* ---- Remote control and keyboard ---- */
+const tiles = () => [].slice.call(document.querySelectorAll('.ep'));
+const KEYS = {ArrowLeft:37, ArrowUp:38, ArrowRight:39, ArrowDown:40, Enter:13, ' ':32, MediaPlayPause:179, MediaPlay:415, MediaPause:19, MediaRewind:412, MediaFastForward:417};
+document.addEventListener('keydown', e => {
+  const k = KEYS[e.key] || e.keyCode, left = k === 37 || k === 412, right = k === 39 || k === 417;
+  if (k === 38 || k === 40) { e.preventDefault(); wake(); return setVol(vol + (k === 38 ? 10 : -10)); }
+  if (left || right) {
+    e.preventDefault();
+    if (stage === 'home') { const t = tiles(), i = t.indexOf(document.activeElement); t[Math.max(0, Math.min(t.length - 1, i + (right ? 1 : -1)))].focus(); }
+    else if (stage === 'show') { if (right && !$('nope').hidden) after(); else jump(right ? 10 : -10); }
+    else if (right && stage === 'hello') reveal(true);
+    else if (right && stage === 'after') bye();
+  } else if ([13, 32, 19, 415, 179, 10252].indexOf(k) >= 0 && stage !== 'home') { e.preventDefault(); if (!e.repeat && !(k === 415 && !paused) && !(k === 19 && paused)) pause(); }
+});
+home();
+</script>
+</body>
+</html>
