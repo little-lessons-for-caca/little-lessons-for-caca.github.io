@@ -24,9 +24,13 @@ Lessons so far: `day-night/` (why we have day and night), `seasons/` (why Hong K
 has four seasons). The lessons share the same cast (Mimi the cat lives in Hong Kong,
 Sam the bear lives on the far side, the Sun), the same voices and the same look.
 
-`korean/` (Korean Cookie Shop) is separate on purpose: the owner asked for it not to
-follow the other lessons' look, cast or play. It embeds YouTube, so it is the one
-exception to "no external requests". Use only original characters, never artwork from the show.
+`korean/` and `korean-phone/` are separate on purpose: the owner asked for them not to
+follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`.
+- `korean/` is for a TV or computer. The child must never need to tap, click or answer:
+  one press by a grown-up starts an episode and the rest runs by itself. Keep it working
+  with a TV remote and old TV browsers. It embeds YouTube (the exception to "no external requests").
+- `korean-phone/` is where the child plays. Passing an episode unlocks the next one.
+- Use only original characters, never artwork from the show.
 
 ## Changing a lesson
 
