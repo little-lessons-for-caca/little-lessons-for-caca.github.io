@@ -29,8 +29,9 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
 - `korean/` is for a TV or computer. The child must never need to tap, click or answer:
   one press by a grown-up starts an episode and the rest runs by itself. Keep it working
   with a TV remote and old TV browsers. It embeds YouTube (the exception to "no external requests").
-  Teaching happens **inside** the episode, not before it: Tori watches along like a tutor, pauses the
-  show for a few seconds to explain the story or teach a word just before it is said, then carries on.
+  Teaching happens **inside** the episode, not before it: Tori watches along like a tutor and slows
+  the show right down for a few seconds (never pause or seek: YouTube then draws its buttons over the
+  picture) to explain the story or teach a word just before it is said, then carries on.
   Keep it light: about one short comment a minute. Only teach words that are really said in the episode.
   Cue times are in `EPISODES` in `korean/shop.js`. The player must never move, resize
   or be covered while Tori talks (the owner rejected a shrinking player).

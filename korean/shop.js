@@ -3,10 +3,12 @@
    1. Watch it and note when each thing happens. Pick about five words that are clearly SAID in it.
    2. Add the words to WORDS, with a drawing for each in pic(), and clips korean/a/k_<word>.mp3 (ElevenLabs).
    3. Add an entry to EPISODES. `heard` is when a word is said. `cues` is what Tori, the tutor, does and when:
-      {t: seconds, line}            pause the show, explain, carry on
-      {t, line, word}               pause, explain and teach the word (best just before it is said)
-      {t, line, over: true}         talk over the show with its sound turned down, for moments without dialogue
-      Put t in a gap between sentences. Lines are in tools/korean/lines.json.
+      {t: seconds, line}            explain while the show creeps along silently in slow motion; t is when it is back to normal
+      {t, line, word}               the same, and teach the word: end just before it is said, or talk in the gap after it
+      {t, line, over: true}         talk over the show with its sound turned down, starting at t, for moments without dialogue
+      A talk uses up a quarter of its length of the show before t (about 1 s for a line, 3 s with a word), so
+      leave that much without dialogue. Slow motion, not pause: YouTube draws its title and buttons over
+      the picture for 3 seconds after every pause or seek, and nothing can switch that off. Lines are in tools/korean/lines.json.
    4. Add the words' scenes to tools/korean-phone/template.html.
    Smart-TV browsers can be years old: no optional chaining, no replaceAll, no CSS aspect-ratio. */
 const WORDS = {
@@ -26,39 +28,39 @@ const EPISODES = [
   {video:'pglnkdt-RSk', cover:'cookie', words:['hi', 'cookie', 'snow', 'cat', 'what'], hello:'n_hi1', // 1화 엉망진창 쿠키 만들기
     heard:[[154.9, 'hi'], [158.4, 'hi'], [266.5, 'hi'], [275.2, 'cookie'], [279.9, 'snow'], [301.3, 'what'], [429.2, 'cat'], [646.5, 'what']],
     cues:[
-      {t:42.6,  line:'n_1a', pose:'what'},
-      {t:81.0,  line:'n_1b', pose:'like'},
-      {t:153.8, line:'n_1c', word:'hi'},
+      {t:43.6,  line:'n_1a', pose:'what'},
+      {t:81.5,  line:'n_1b', pose:'like'},
+      {t:154.6, line:'n_1c', word:'hi'},
       {t:211.5, line:'n_1d', over:true},
       {t:250.5, line:'n_1e', over:true},
-      {t:265.2, line:'n_1f', word:'cookie'},
-      {t:283.6, line:'n_1g', word:'snow'},
-      {t:300.3, line:'n_1h', word:'what'},
-      {t:361.4, line:'n_1i', pose:'yum'},
+      {t:265.4, line:'n_1f', word:'cookie'},
+      {t:286.2, line:'n_1g', word:'snow'},
+      {t:300.9, line:'n_1h', word:'what'},
+      {t:362.8, line:'n_1i', pose:'yum'},
       {t:402.8, line:'n_1j', over:true},
-      {t:421.6, line:'n_1k', word:'cat'},
-      {t:476.0, line:'n_1l', pose:'what'},
+      {t:422.2, line:'n_1k', word:'cat'},
+      {t:477.2, line:'n_1l', pose:'what'},
       {t:582.0, line:'n_1m', over:true},
       {t:614.5, line:'n_1n', over:true},
-      {t:645.6, line:'n_1o', word:'what'},
-      {t:674.5, line:'n_1p', pose:'yum'},
+      {t:646.4, line:'n_1o', word:'what'},
+      {t:676.5, line:'n_1p', pose:'yum'},
     ]},
   {video:'nFl47Dx1qco', cover:'gift', words:['gift', 'oppa', 'hurry', 'bite', 'rain'], hello:'n_hi2', // 2화 아잉핑이 너무해!
     heard:[[39.1, 'gift'], [109.0, 'oppa'], [186.2, 'hurry'], [492.6, 'bite'], [675.6, 'rain']],
     cues:[
-      {t:36.2,  line:'n_2a', word:'gift'},
-      {t:72.2,  line:'n_2b', pose:'like'},
-      {t:107.4, line:'n_2c', word:'oppa'},
+      {t:36.7,  line:'n_2a', word:'gift'},
+      {t:73.1,  line:'n_2b', pose:'like'},
+      {t:114.6, line:'n_2c', word:'oppa'},
       {t:150.2, line:'n_2d', over:true},
-      {t:185.8, line:'n_2e', word:'hurry'},
+      {t:197.0, line:'n_2e', word:'hurry'},
       {t:248.5, line:'n_2f', over:true},
-      {t:320.4, line:'n_2g', pose:'yum'},
-      {t:429.3, line:'n_2h', pose:'sorry'},
-      {t:490.5, line:'n_2i', word:'bite'},
+      {t:321.3, line:'n_2g', pose:'yum'},
+      {t:431.6, line:'n_2h', pose:'sorry'},
+      {t:491.3, line:'n_2i', word:'bite'},
       {t:572.9, line:'n_2j', over:true},
       {t:624.6, line:'n_2k', over:true},
-      {t:636.0, line:'n_2l', pose:'sorry'},
-      {t:674.9, line:'n_2m', word:'rain'},
+      {t:638.3, line:'n_2l', pose:'sorry'},
+      {t:681.0, line:'n_2m', word:'rain'},
     ]},
 ];
 const $ = id => document.getElementById(id);
@@ -66,7 +68,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---- Drawings (all original) ---- */
 const INK = '#4b2431';
-const arm = (d, c) => `<path d="${d}" stroke="${INK}" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const limb = (d, c) => `<path d="${d}" stroke="${INK}" stroke-width="32" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+const mitt = (x, y, a, c) => `<ellipse transform="translate(${x} ${y}) rotate(${a})" rx="13" ry="10.500" fill="${c}" stroke="${INK}" stroke-width="5"/>`;
 const heart = (x, y, s, f = '#cf1f5b') => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 9C-26-9-13-28 0-14 13-28 26-9 0 9Z" fill="${f}" stroke="${INK}" stroke-width="${4 / s}" stroke-linejoin="round"/>`;
 const cookie = (x, y, s, bite) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="${bite ? 'M30-34C12-50-22-48-38-26-54 0-44 32-14 43 14 52 46 34 46 4 34 8 28-2 32-10 20-14 22-28 30-34Z' : 'M0-46C28-48 47-26 46 0 47 28 26 47 0 46-27 47-47 27-46 0-47-27-27-46 0-46Z'}" fill="#e3a25c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-30-10Q-24-32-4-34" stroke="#f6c98d" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="${INK}"><circle cx="-14" cy="-12" r="7"/><circle cx="10" cy="-20" r="6"/><circle cx="2" cy="10" r="7"/><circle cx="-24" cy="14" r="5"/><circle cx="20" cy="24" r="6"/></g></g>`;
 const gift = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="5" stroke-linejoin="round"><rect x="-30" y="-18" width="60" height="44" rx="5" fill="#8fc5e8"/><path d="M0-18V26" stroke="#fff" stroke-width="10"/><path d="M0-18C-30-20-30-48-12-44-2-42 0-28 0-18 0-28 2-42 12-44 30-48 30-20 0-18Z" fill="#ffd257"/></g>`;
@@ -81,18 +84,19 @@ function who(name, pose) {
   const open = `<g fill="${INK}"><ellipse cx="79" cy="102" rx="8" ry="10"/><ellipse cx="121" cy="102" rx="8" ry="10"/></g><g fill="#fff"><circle cx="82" cy="98" r="3"/><circle cx="124" cy="98" r="3"/></g>`;
   const smile = `<path d="M90 118q10 12 20 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   const laugh = `<path d="M86 116h28q-2 20-14 20t-14-20Z" fill="#cf1f5b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+  // back: limbs drawn behind the body. arms: drawn in front of it
+  const L = limb('M52 132L29 148', c), R = limb('M148 132L171 148', c);
   const P = {
-    idle:{face:open + smile, arms:arm('M46 132Q32 142 36 156', c) + arm('M154 132Q168 142 164 156', c)},
-    hi:{face:open + laugh, arms:arm('M46 132Q32 142 36 156', c) + `<g class="wave">${arm('M152 126Q176 110 176 74', c)}</g>`},
-    yum:{face:happy + `<path d="M84 115q16 14 32 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M102 121q1 17 11 15t3-20" fill="#ff7d9c" stroke="${INK}" stroke-width="4"/><g fill="#e3a25c" stroke="${INK}" stroke-width="2.5"><circle cx="76" cy="130" r="4"/><circle cx="127" cy="131" r="4"/><circle cx="86" cy="139" r="3"/></g>`, arms:arm('M46 138Q30 128 51 117', c) + `<g class="beat">${cookie(166, 128, .52, 1)}</g>` + arm('M150 148Q160 156 168 148', c)},
-    no:{face:`<g fill="${INK}"><circle cx="79" cy="104" r="8"/><circle cx="121" cy="104" r="8"/></g><path d="M66 87l24 8M134 87l-24 8" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><ellipse cx="100" cy="122" rx="8" ry="6" fill="#cf1f5b" stroke="${INK}" stroke-width="4"/>`, arms:`<g class="beat">${arm('M50 172Q70 168 132 128', c)}${arm('M150 172Q130 168 68 128', c)}</g>`},
-    like:{face:happy + laugh, arms:arm('M48 128Q18 104 42 66', c) + arm('M152 128Q182 104 158 66', c) + `<g class="beat">${heart(28, 44, .9)}${heart(172, 44, .9)}</g>`},
-    sorry:{face:`<path d="M66 92l20-7M134 92l-20-7" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><g fill="${INK}"><ellipse cx="79" cy="106" rx="8" ry="9"/><ellipse cx="121" cy="106" rx="8" ry="9"/></g><path d="M91 128q9-9 18 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M134 112q-11 17 0 19 11-2 0-19Z" fill="#6cc3f0" stroke="${INK}" stroke-width="3.5"/>`, arms:arm('M48 138Q62 166 94 156', c) + arm('M152 138Q138 166 106 156', c)},
-    what:{face:`<g fill="${INK}"><circle cx="79" cy="104" r="9"/><circle cx="121" cy="104" r="9"/></g><g fill="#fff"><circle cx="82" cy="100" r="3"/><circle cx="124" cy="100" r="3"/></g><path d="M68 84q10-8 20-3M134 78l-20 4" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="125" rx="7" ry="8" fill="#cf1f5b" stroke="${INK}" stroke-width="4"/>`, arms:arm('M48 138Q24 136 20 116', c) + arm('M152 138Q176 136 180 116', c), top:`<g class="beat"><path d="M168 42Q166 20 184 20T200 38Q200 50 186 56V66" stroke="${INK}" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M168 42Q166 20 184 20T200 38Q200 50 186 56V66" stroke="#ffd257" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="186" cy="88" r="8" fill="#ffd257" stroke="${INK}" stroke-width="4.5"/></g>`},
-    hurry:{face:open + laugh, arms:arm('M46 132Q24 138 20 116', c) + arm('M152 134Q178 140 182 118', c), under:`<path d="M-10 92h26M-22 122h30M-16 152h30" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><g fill="#6cc3f0" stroke="${INK}" stroke-width="3.5"><path d="M34 46q-15 3-12 14 11 4 12-14ZM22 74q-13 0-12 10 9 5 12-10Z"/></g>`},
-    bite:{face:happy + `<path d="M82 114h36q0 26-18 26t-18-26Z" fill="#cf1f5b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`, arms:arm('M48 138Q24 138 34 158', c) + `<path d="M176 176V112" stroke="#fff" stroke-width="9"/><path d="M171 176V112M181 176V112" stroke="${INK}" stroke-width="3.5"/><g class="beat"><path d="M150 108C130 104 132 80 148 78 148 58 176 52 186 66 208 62 218 86 204 98 202 116 170 120 150 108Z" fill="#ffb0cd" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>` + arm('M152 142Q166 158 176 148', c)},
+    idle:{face:open + smile, back:L + R},
+    hi:{face:open + laugh, back:L + `<g class="wave">${limb('M146 126L180 92', c)}</g>`},
+    yum:{face:happy + `<path d="M84 115q16 14 32 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M102 121q1 17 11 15t3-20" fill="#ff7d9c" stroke="${INK}" stroke-width="4"/><g fill="#e3a25c" stroke="${INK}" stroke-width="2.5"><circle cx="76" cy="130" r="4"/><circle cx="127" cy="131" r="4"/><circle cx="86" cy="139" r="3"/></g>`, back:L, arms:`<g class="beat">${cookie(168, 132, .52, 1)}</g>` + mitt(150, 146, -30, c)},
+    like:{face:happy + laugh, back:limb('M54 116L24 86', c) + limb('M146 116L176 86', c) + `<g class="beat">${heart(20, 50, .9)}${heart(180, 50, .9)}</g>`},
+    sorry:{face:`<path d="M66 92l20-7M134 92l-20-7" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><g fill="${INK}"><ellipse cx="79" cy="106" rx="8" ry="9"/><ellipse cx="121" cy="106" rx="8" ry="9"/></g><path d="M91 128q9-9 18 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M134 112q-11 17 0 19 11-2 0-19Z" fill="#6cc3f0" stroke="${INK}" stroke-width="3.5"/>`, arms:mitt(88, 158, 20, c) + mitt(112, 158, -20, c)},
+    what:{face:`<g fill="${INK}"><circle cx="79" cy="104" r="9"/><circle cx="121" cy="104" r="9"/></g><g fill="#fff"><circle cx="82" cy="100" r="3"/><circle cx="124" cy="100" r="3"/></g><path d="M68 84q10-8 20-3M134 78l-20 4" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="125" rx="7" ry="8" fill="#cf1f5b" stroke="${INK}" stroke-width="4"/>`, back:limb('M52 136L22 124', c) + limb('M148 136L178 124', c), top:`<g class="beat"><path d="M168 42Q166 20 184 20T200 38Q200 50 186 56V66" stroke="${INK}" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M168 42Q166 20 184 20T200 38Q200 50 186 56V66" stroke="#ffd257" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="186" cy="88" r="8" fill="#ffd257" stroke="${INK}" stroke-width="4.5"/></g>`},
+    hurry:{face:open + laugh, back:limb('M52 128L24 112', c) + limb('M148 134L176 150', c), under:`<path d="M-10 92h26M-22 122h30M-16 152h30" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><g fill="#6cc3f0" stroke="${INK}" stroke-width="3.5"><path d="M34 46q-15 3-12 14 11 4 12-14ZM22 74q-13 0-12 10 9 5 12-10Z"/></g>`},
+    bite:{face:happy + `<path d="M82 114h36q0 26-18 26t-18-26Z" fill="#cf1f5b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`, back:L, arms:`<path d="M176 176V112" stroke="#fff" stroke-width="9"/><path d="M171 176V112M181 176V112" stroke="${INK}" stroke-width="3.5"/><g class="beat"><path d="M150 108C130 104 132 80 148 78 148 58 176 52 186 66 208 62 218 86 204 98 202 116 170 120 150 108Z" fill="#ffb0cd" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>` + mitt(170, 150, -10, c)},
   }[pose];
-  return `${P.under || ''}<g class="bob"><path d="M76 184v8M124 184v8" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M100 44C146 44 166 82 164 124 163 166 138 186 100 186 62 186 37 166 36 124 34 82 54 44 100 44Z" fill="${w.body}" stroke="${INK}" stroke-width="5"/>${w.face ? `<path d="M100 72C136 70 148 92 146 116 144 140 126 150 100 150 74 150 56 140 54 116 52 92 64 70 100 72Z" fill="${w.face}"/>` : ''}${w.hat}<g fill="#ff8fa3" opacity=".75"><ellipse cx="62" cy="119" rx="9" ry="6"/><ellipse cx="138" cy="119" rx="9" ry="6"/></g>${P.face}${P.arms}${P.top || ''}</g>`;
+  return `${P.under || ''}<g class="bob">${P.back || ''}<path d="M76 184v8M124 184v8" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M100 44C146 44 166 82 164 124 163 166 138 186 100 186 62 186 37 166 36 124 34 82 54 44 100 44Z" fill="${w.body}" stroke="${INK}" stroke-width="5"/>${w.face ? `<path d="M100 72C136 70 148 92 146 116 144 140 126 150 100 150 74 150 56 140 54 116 52 92 64 70 100 72Z" fill="${w.face}"/>` : ''}${w.hat}<g fill="#ff8fa3" opacity=".75"><ellipse cx="62" cy="119" rx="9" ry="6"/><ellipse cx="138" cy="119" rx="9" ry="6"/></g>${P.face}${P.arms || ''}${P.top || ''}</g>`;
 }
 const SPK = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 10v8h5l7 6V4L8 10Z" fill="currentColor"/><path d="M19 9q4 5 0 10M22.500 5.500q7 8.500 0 17" stroke="currentColor" stroke-width="2.600" fill="none" stroke-linecap="round"/></svg>';
 
@@ -119,12 +123,13 @@ function hush() { run++; if (current) { current.pause(); current.done(); } retur
 function play(k, rate = 1) {
   if (current) { current.pause(); current.done(); }
   return new Promise(res => {
-    const a = clip(k); let t;
+    const a = clip(k); let t, again = true;
     a.done = () => { clearTimeout(t); a.onended = a.onerror = null; if (current === a) current = null; res(); };
-    a.onended = a.onerror = a.done;
-    t = setTimeout(a.done, 12000);
-    a.currentTime = 0; a.playbackRate = rate; a.preservesPitch = true; current = a;
-    a.play().catch(a.done);
+    a.onended = a.done;
+    a.onerror = () => { if (!again) return a.done(); again = false; a.load(); go(); }; // a dropped connection: fetch the clip once more
+    t = setTimeout(a.done, a.duration ? a.duration / rate * 1000 + 1500 : 12000); // in case the browser never says it ended
+    const go = () => { a.currentTime = 0; a.playbackRate = rate; a.preservesPitch = true; a.play().catch(() => { if (!a.error && again) a.done(); }); };
+    current = a; go();
   });
 }
 async function script(steps) { // runs steps in order until another scene starts
