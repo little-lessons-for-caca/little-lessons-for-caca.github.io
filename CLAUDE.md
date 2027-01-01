@@ -32,6 +32,13 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
   Teaching happens **inside** the episode, not before it: Tori watches along like a tutor and slows
   the show right down for a few seconds (never pause or seek: YouTube then draws its buttons over the
   picture) to explain the story or teach a word just before it is said, then carries on.
+  No YouTube controls may show, only our own volume control: the show starts behind Tori's greeting until YouTube's
+  title is gone, and the mouse cannot reach the player.
+  It starts by itself after 20 seconds. An episode stays locked until the phone game of the one before is passed; the
+  phone tells the TV through PeerJS (`korean/peerjs.min.js`, MIT, pairing by the QR code at the end of an episode).
+  Voices are ElevenLabs, not `gen_voice.py`: English "Cherry Twinkle" (eleven_v4, tagged [excited, playful, talking to a
+  little kid]), Korean "Yooni" (eleven_v4, asked to speak very slowly, then slowed to about 0.7 with rubberband).
+  Keep the Korean slow. A new word talk needs about 3 to 4 seconds without dialogue before its cue.
   Keep it light: about one short comment a minute. Only teach words that are really said in the episode.
   Cue times are in `EPISODES` in `korean/shop.js`. The player must never move, resize
   or be covered while Tori talks (the owner rejected a shrinking player).

@@ -6,7 +6,7 @@
       {t: seconds, line}            explain while the show creeps along silently in slow motion; t is when it is back to normal
       {t, line, word}               the same, and teach the word: end just before it is said, or talk in the gap after it
       {t, line, over: true}         talk over the show with its sound turned down, starting at t, for moments without dialogue
-      A talk uses up a quarter of its length of the show before t (about 1 s for a line, 3 s with a word), so
+      A talk uses up a quarter of its length of the show before t (about 1.5 s for a line, 3 to 4 s with a word), so
       leave that much without dialogue. Slow motion, not pause: YouTube draws its title and buttons over
       the picture for 3 seconds after every pause or seek, and nothing can switch that off. Lines are in tools/korean/lines.json.
    4. Add the words' scenes to tools/korean-phone/template.html.
@@ -119,6 +119,7 @@ const KO_CLIPS = document.currentScript.src.replace(/[^/]*$/, 'a/');
 let run = 0, current = null;
 const cache = {};
 const clip = k => cache[k] || (cache[k] = Object.assign(new Audio((k[0] === 'k' ? KO_CLIPS : 'a/') + k + '.mp3'), {preload:'auto'}));
+let volume = 1; // 0 to 1, set by the TV page
 function hush() { run++; if (current) { current.pause(); current.done(); } return run; }
 function play(k, rate = 1) {
   if (current) { current.pause(); current.done(); }
@@ -128,7 +129,7 @@ function play(k, rate = 1) {
     a.onended = a.done;
     a.onerror = () => { if (!again) return a.done(); again = false; a.load(); go(); }; // a dropped connection: fetch the clip once more
     t = setTimeout(a.done, a.duration ? a.duration / rate * 1000 + 1500 : 12000); // in case the browser never says it ended
-    const go = () => { a.currentTime = 0; a.playbackRate = rate; a.preservesPitch = true; a.play().catch(() => { if (!a.error && again) a.done(); }); };
+    const go = () => { a.currentTime = 0; a.volume = volume; a.playbackRate = rate; a.preservesPitch = true; a.play().catch(() => { if (!a.error && again) a.done(); }); };
     current = a; go();
   });
 }
@@ -137,6 +138,22 @@ async function script(steps) { // runs steps in order until another scene starts
   for (const s of steps) { if (run !== me) return; await s(); }
 }
 const ko = (k, rate) => async () => { await play('k_' + k, rate); await wait(400); };
+
+/* ---- Progress, and the link between the TV and the phone ----
+   Progress is the number of episodes whose game is passed; it opens the next episode. If game and TV page run in the
+   same browser they share it. Otherwise the phone scans the TV's QR code, which carries the TV's random id, and sends
+   the number straight to the TV page (WebRTC). PeerJS's free public server only introduces the two; no names, no
+   accounts. Both pages must be open at the same time; the phone tries again whenever its page is opened. */
+const PASSED = 'korean-cookie-shop-passed', TV_ID = 'korean-cookie-shop-tv', LINK = 'korean-cookie-shop-link', mem = {};
+const get = k => { try { return localStorage.getItem(k) || mem[k]; } catch (e) { return mem[k]; } };
+const put = (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} };
+const passed = () => Math.min(EPISODES.length, +get(PASSED) || 0);
+let peerLib;
+const withPeer = () => peerLib || (peerLib = new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = '../korean/peerjs.min.js';
+  s.onload = () => window.Peer ? ok(window.Peer) : no(); s.onerror = no; document.head.appendChild(s);
+}));
+const LOCK = `<svg viewBox="0 0 44 44"><path d="M13 20V14a9 9 0 0 1 18 0v6" stroke="${INK}" stroke-width="5" fill="none"/><rect x="7" y="19" width="30" height="21" rx="6" fill="${INK}"/><circle cx="22" cy="29" r="3.500" fill="#fff"/></svg>`;
 let actx;
 function blip(f = 660) {
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;

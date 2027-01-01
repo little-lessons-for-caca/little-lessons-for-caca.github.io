@@ -85,24 +85,37 @@ details button{min-height:44px;padding:8px 16px;border-radius:12px;background:#d
 <details>
   <summary>給家長</summary>
   <p><b>玩法：</b>在電視或電腦看完一集，再用手機玩同一集的遊戲。客人說韓文，她聽完選圖。選錯不會輸，那個詞稍後會再出現，直到一次選對。</p>
-  <p><b>過關：</b>集齊所有曲奇就得到下一集的票。電視不會知道手機的進度，所以由你看到票後為她開下一集。</p>
+  <p><b>過關：</b>集齊所有曲奇就得到下一集的票。第一次請用這部手機掃描電視在片尾顯示的 QR code，之後過關時，只要電視仍開着網頁，就會自動解鎖並播下一集。電視當時沒有開的話，下次兩邊都開着時會補傳。連不上的話，可以在電視選上鎖的那一集，按住「確定」或滑鼠 4 秒解鎖。</p>
   <p><b>跟着說：</b>網頁不會錄音，也不會評分。</p>
   <p><b>詞語的來源：</b>都是該集對白中出現的詞，按 YouTube 自動字幕核對，可能有少許誤差。</p>
-  <p>進度只存在這部手機。<br><button id="open">解鎖全部</button><button id="reset">重新開始</button></p>
-  <p>私人製作，與 Teenieping 及其製作公司無關。韓文語音：<a href="https://elevenlabs.io">ElevenLabs</a>。英文語音：Kokoro。</p>
+  <p>進度存在這部手機，連接電視時只會把「已過關的集數」直接傳給電視。<br><button id="open">解鎖全部</button><button id="reset">重新開始</button></p>
+  <p>私人製作，與 Teenieping 及其製作公司無關。語音：<a href="https://elevenlabs.io">ElevenLabs</a>。</p>
 </details>
-<script src="../korean/shop.js?v=4"></script>
+<script src="../korean/shop.js?v=5"></script>
 <script>
 const LINES = __LINES__;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-/* ---- Progress: how many episodes are passed, in order ---- */
-const KEY = 'korean-cookie-shop-passed';
-const passed = () => { try { return Math.min(EPISODES.length, +localStorage.getItem(KEY) || 0); } catch (e) { return mem; } };
-let mem = 0;
-const setPassed = n => { mem = n; try { localStorage.setItem(KEY, n); } catch (e) {} };
+/* ---- Progress goes to the TV whose QR code was scanned ---- */
+const setPassed = n => { put(PASSED, n); tellTv(); };
+const tag = /tv=(kcs[a-z0-9]{10})/.exec(location.hash);
+if (tag) { put(LINK, tag[1]); history.replaceState(null, '', location.pathname); }
+let peer, told = -1, tries = 0, onTold = () => {};
+function tellTv() {
+  const n = passed(), tv = get(LINK);
+  if (!tv || !n || told === n) return;
+  withPeer().then(Peer => {
+    if (!peer || peer.destroyed) { peer = new Peer(); peer.on('error', () => {}); peer.on('open', tellTv); return; }
+    if (!peer.open) { if (peer.disconnected) peer.reconnect(); return; }
+    const c = peer.connect(tv, {reliable:true});
+    c.on('open', () => c.send({passed:n}));
+    c.on('data', d => { if (d && d.ok === n) { told = n; onTold(); } setTimeout(() => c.close(), 500); });
+  }).catch(() => {});
+}
+setInterval(() => { if (!document.hidden && tries++ < 240) tellTv(); }, 8000);
+document.addEventListener('visibilitychange', () => { tries = 0; if (!document.hidden) tellTv(); });
+tellTv();
 
 function show(id) { ['home', 'play', 'pass'].forEach(s => { $(s).hidden = s !== id; }); }
-const LOCK = `<svg viewBox="0 0 44 44"><path d="M13 20V14a9 9 0 0 1 18 0v6" stroke="${INK}" stroke-width="5" fill="none"/><rect x="7" y="19" width="30" height="21" rx="6" fill="${INK}"/><circle cx="22" cy="29" r="3.500" fill="#fff"/></svg>`;
 const DONE = '<svg viewBox="0 0 44 44"><path d="M8 24l10 10 18-22" stroke="#2f9e6b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function home() {
   hush(); show('home'); const p = passed();
@@ -111,7 +124,7 @@ function home() {
 }
 
 /* ---- The game ---- */
-let ep, queue, now, goal, baked, tries, locked, good;
+let ep, queue, now, goal, baked, misses, locked, good;
 function startPlay(i) {
   ep = i; const own = EPISODES[i].words, old = [].concat(...EPISODES.slice(0, i).map(e => e.words));
   const quick = old.length ? shuffle(own).slice(0, 2).concat(shuffle(old).slice(0, 2)) : shuffle(own).slice(0, 3);
@@ -147,7 +160,7 @@ ${o.out || ''}
 }
 function tray() { let h = ''; for (let i = 0; i < goal; i++) h += `<span>${i < baked ? `<svg viewBox="0 0 100 100">${cookie(50, 50, 1)}</svg>` : ''}</span>`; $('tray').innerHTML = h; }
 function round(first) {
-  now = queue.shift(); tries = 0; locked = false; tray();
+  now = queue.shift(); misses = 0; locked = false; tray();
   const k = now.k, before = now.story ? BEFORE[k] : {};
   const known = [].concat(...EPISODES.slice(0, ep + 1).map(e => e.words)).filter(x => x !== k);
   scene(before);
@@ -159,22 +172,23 @@ function pick(b) {
   const k = now.k;
   if (locked || b.classList.contains('bad')) return;
   if (b.dataset.k !== k) {
-    b.classList.add('bad'); tries++;
-    if (tries > 1) $('picks').querySelector(`[data-k=${k}]`).classList.add('nudge');
-    script([say(tries > 1 ? 'n_no2' : 'n_no1'), ko(k)]); return;
+    b.classList.add('bad'); misses++;
+    if (misses > 1) $('picks').querySelector(`[data-k=${k}]`).classList.add('nudge');
+    script([say(misses > 1 ? 'n_no2' : 'n_no1'), ko(k)]); return;
   }
   locked = true; blip(); b.classList.remove('nudge'); b.classList.add('good');
-  if (tries) queue.push({k}); else { baked++; tray(); } // a missed word comes back once the others are done
+  if (misses) queue.push({k}); else { baked++; tray(); } // a missed word comes back once the others are done
   const after = Object.assign({}, AFTER[k], {bubble:WORDS[k].ko});
   scene(after);
-  const turn = now.story ? [say('n_turn'), ko(k, .8), () => scene(Object.assign({speak:true}, after)), () => wait(2000), () => scene(after)] : [];
+  const turn = now.story ? [say('n_turn'), ko(k, .9), () => scene(Object.assign({speak:true}, after)), () => wait(2000), () => scene(after)] : [];
   script([ko(k), say('n_yes' + (1 + good++ % 3)), ...turn, () => wait(400), () => { queue.length ? round() : finish(); }]);
 }
 function finish() {
   setPassed(Math.max(passed(), ep + 1)); const next = EPISODES[ep + 1]; show('pass');
   $('ticket').innerHTML = `<div class="t"><span class="n">${next ? ep + 2 : '★'}</span><span class="c">${pic(next ? next.cover : 'like')}</span></div>`;
   $('ticket').style.cssText = 'width:100%;display:flex;justify-content:center';
-  $('ptxt').textContent = next ? `Episode ${ep + 2} ticket! Show it to your grown-up.` : 'You passed every game!';
+  const won = () => { $('ptxt').textContent = !next ? 'You passed every game!' : told > ep ? `Episode ${ep + 2} is opening on the TV!` : `Episode ${ep + 2} ticket! Show it to your grown-up.`; };
+  onTold = won; won();
   script([say(next ? 'n_ticket' : 'n_last')]);
 }
 $('home2').onclick = home;

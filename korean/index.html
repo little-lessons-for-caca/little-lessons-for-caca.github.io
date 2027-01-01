@@ -26,10 +26,26 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 .ep{width:25rem;margin:0 1.8rem;padding:1.6rem 2rem 1.8rem;background:#fff;border-radius:3.4rem;font-size:3.2rem;box-shadow:0 .8rem 0 rgba(75,36,49,.16);outline:0;transition:transform .15s}
 .ep .c{display:block;height:17rem;margin-bottom:1rem}
 .ep:focus,.ep:hover{transform:scale(1.06);box-shadow:0 0 0 .9rem #cf1f5b,0 1.4rem 0 .6rem rgba(75,36,49,.2)}
+.ep.locked .c{opacity:.35}
+.ep{position:relative}
+.ep .lock{position:absolute;left:50%;top:6.5rem;width:8rem;height:8rem;margin-left:-4rem}
+.ep.no .lock{animation:no .4s}
+@keyframes no{25%{transform:translateX(-.8rem)}75%{transform:translateX(.8rem)}}
+.ep .bar{position:absolute;left:3rem;right:3rem;bottom:.7rem;height:.7rem;border-radius:1rem;overflow:hidden}
+.ep .bar i{display:block;height:100%;width:0;background:#cf1f5b;border-radius:1rem}
+.ep .bar.go i{width:100%;transition:width 20s linear!important}
+#any{height:4rem;margin-top:2.6rem;font-size:3rem;display:flex;align-items:center;visibility:hidden}
+#any svg{width:4rem;height:4rem;margin-right:1.2rem;color:#cf1f5b}
+#any.on{visibility:visible;animation:beat .7s ease-in-out infinite alternate}
+/* Tori says hello while the show gets going behind the scenes, past YouTube's opening title */
+#hello{flex-direction:column}
+#hello .p{width:30rem;height:27rem}
+#hi{max-width:70rem;margin-bottom:2.5rem;padding:2rem 4rem;background:#fff;border-radius:3rem;font-size:3.4rem;text-align:center}
 /* one word */
 .plate{width:38rem;height:38rem;border-radius:50%;background:#fff;padding:5rem;box-shadow:0 0 0 1rem #fff,0 0 0 1.4rem #bfe8d9,0 1.5rem 0 1rem rgba(75,36,49,.14);flex:none}
 .txt{width:44rem;text-align:center;margin-left:4rem}
 .ko{font-size:13.5rem;line-height:1.1}
+.ko.long{font-size:8.6rem;white-space:nowrap}
 .mean{font-size:3.6rem}
 #mouth{height:7rem;display:flex;align-items:center;justify-content:center;margin-top:1.5rem}
 #mouth i{width:2.4rem;height:2.4rem;border-radius:50%;background:#ffd257;box-shadow:0 0 0 .45rem #4b2431;opacity:0}
@@ -43,7 +59,13 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 #show.off{visibility:hidden}
 #stage{position:relative;width:98rem;height:54.25rem;flex:none}
 #tv{position:absolute;left:0;top:0;width:78rem;height:43.875rem;overflow:hidden;background:#000;border-radius:1.2rem}
-#tv iframe{display:block;width:100%;height:100%;border:0}
+#tv iframe{display:block;width:100%;height:100%;border:0;pointer-events:none} /* no mouse: hovering would bring up YouTube's buttons */
+#tv.stuck iframe{pointer-events:auto} /* unless it does not move: perhaps an advert that has to be skipped */
+#vol{position:absolute;right:.5rem;top:.3rem;width:18rem;height:3.6rem;display:flex;align-items:center;opacity:.75}
+#vol button{width:3.6rem;height:3.6rem;padding:0;background:none;color:#fff;font-size:3.4rem;line-height:3.2rem;outline:0}
+#vol span{width:2.6rem;height:2.6rem;color:#fff;margin-right:.3rem}
+#vol div{flex:1;height:.9rem;border-radius:1rem;background:rgba(255,255,255,.25);overflow:hidden}
+#vol i{display:block;height:100%;background:#ffe2a6;border-radius:1rem}
 #cards{position:absolute;left:0;top:45rem;width:79rem;height:9.25rem}
 #cards div{float:left;width:14.800rem;height:9.25rem;margin-right:1rem;background:rgba(255,255,255,.1);border-radius:1.4rem;padding:.6rem 0;text-align:center;font-size:2rem;line-height:1.15;transition:background .3s}
 #cards svg{height:5.600rem}
@@ -65,7 +87,7 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 #row div{width:15rem;margin:0 1rem;text-align:center;font-size:3.4rem}
 #row svg{height:15rem}
 #phone{display:flex;align-items:center;background:#fff;border-radius:2.400rem;padding:1.4rem 3rem 1.4rem 1.4rem;font-size:2.8rem}
-#phone img{width:14rem;height:14rem;margin-right:2rem}
+#qr{width:17rem;height:17rem;margin-right:2rem}
 #phone small{font-size:2rem;font-family:system-ui,"PingFang HK","Microsoft JhengHei",sans-serif}
 #adult{position:fixed;left:0;right:0;bottom:1rem;text-align:center;font:1.5rem/1.5 system-ui,"PingFang HK","Microsoft JhengHei",sans-serif}
 #adult a{color:inherit}
@@ -82,8 +104,8 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 <body>
 <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <section class="screen" id="home">
-  <h1>Korean Cookie Shop</h1><div id="eps"></div>
-  <div id="adult">給家長：選一集後會自動播完，Tori 會在途中停下來講解，孩子不用操作。按「→」可跳過講解或影片。<br>私人製作，與 Teenieping 製作公司無關。韓文語音：<a href="https://elevenlabs.io" tabindex="-1">elevenlabs.io</a></div>
+  <h1>Korean Cookie Shop</h1><div id="eps"></div><div id="any"></div>
+  <div id="adult">給家長：20 秒沒有按鍵就會自動播放。「↑」「↓」調校音量，「→」跳過講解或影片。手機遊戲過關才解鎖下一集，或按住上鎖的一集 4 秒。<br>私人製作，與 Teenieping 製作公司無關。語音：<a href="https://elevenlabs.io" tabindex="-1">elevenlabs.io</a></div>
 </section>
 <section class="screen off" id="show"><svg id="night" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
   <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset=".6" stop-color="#553463"/><stop offset="1" stop-color="#8a4a69"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".3"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs>
@@ -94,82 +116,174 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
   <g fill="#f0c27e" opacity=".28"><rect x="1300" y="580" width="18" height="26" rx="9"/><rect x="1332" y="580" width="18" height="26" rx="9"/><rect x="1492" y="556" width="20" height="30" rx="10"/><rect x="1546" y="556" width="20" height="30" rx="10"/><rect x="1410" y="650" width="18" height="26" rx="9"/></g>
   <path d="M0 800Q400 740 800 790T1600 760V900H0Z" fill="#6c3c60"/><path d="M0 850Q500 800 1000 846T1600 826V900H0Z" fill="#7d4565"/>
   <ellipse cx="1444" cy="868" rx="130" ry="17" fill="#3d2547" opacity=".4"/>
-  </svg><div id="stage"><div id="tv"><div id="yt"></div><div id="nope" hidden></div></div><div id="cards"></div><div id="bub"></div><div id="pal"></div></div></section>
+  </svg><div id="stage"><div id="tv"><div id="yt"></div><div id="nope" hidden></div></div><div id="cards"></div><div id="bub"></div><div id="pal"></div><div id="vol"><span id="spk"></span><button id="down" tabindex="-1" aria-label="Quieter">−</button><div><i id="lvl"></i></div><button id="up" tabindex="-1" aria-label="Louder">+</button></div></div></section>
+<section class="screen" id="hello" hidden><div id="hi"></div><div class="p" id="hip"></div></section>
 <section class="screen" id="word" hidden><div class="plate" id="wpic"></div><div class="txt"><div class="ko" id="wko" lang="ko"></div><div class="mean" id="wmean"></div><div id="mouth"><i></i></div></div></section>
-<section class="screen" id="bye" hidden><div id="row"></div><div id="phone"><img src="qr.svg" alt="little-lessons-for-caca.github.io/korean-phone"><span>Cookie shop game<br><small>用手機掃描，練習今集的詞</small></span></div></section>
-<script src="shop.js?v=4"></script>
+<section class="screen" id="bye" hidden><div id="row"></div><div id="phone"><span id="qr"></span><span>Cookie shop game<br><small id="ask"></small></span></div></section>
+<script src="shop.js?v=5"></script>
 <script>
-const LINES = {"n_hi1": "Hi! I'm Tori. Let's watch together! I'll help you with the story.", "n_hi2": "Hi! It's Tori again. Let's watch the next story together!", "n_1a": "Uh oh, Romi is late! She has to take the bread out on her bike.", "n_1b": "See the little pink one? That's Hachuping, Romi's best friend!", "n_1c": "Someone's at the door! It's Maya. Listen, she says a polite hello.", "n_1d": "Who is this? It's Kikiping! Kikiping loves to play tricks.", "n_1e": "Look! Kikiping is sneaking into the shop.", "n_1f": "They're making a video about baking. Can you hear this word?", "n_1g": "The flour is falling down, just like snow! Snow is...", "n_1h": "Uh oh, now Maya wants to play tricks! Something strange is coming. What's that?", "n_1i": "Ha ha! Cream all over Ian's face! Romi thinks a magic friend is hiding here.", "n_1j": "Wow! Romi is turning into a princess!", "n_1k": "Ian doesn't know it's Romi! She says she's looking for a cat.", "n_1l": "Ian was so angry. But look! Now Kikiping's magic got Ian too!", "n_1m": "The princess has a plan to catch Kikiping!", "n_1n": "Hooray! They caught Kikiping!", "n_1o": "Uh oh, the boss is back, and what a mess! What do you think she'll say?", "n_1p": "She tried the messy cookie, and she likes it! Phew!", "n_2a": "Romi has two tickets for a concert! Someone gave them to her. They were a present.", "n_2b": "Yay! Ian said yes. They're going to the concert together.", "n_2c": "Romi is talking about Ian. This is what a girl calls a big brother, or an older boy.", "n_2d": "Who's that with the big bow? It's Aingping! Watch the magic.", "n_2e": "Ha ha! The magic makes people act super cute. Her friend said, hurry up!", "n_2f": "Here comes the princess! Now, where is Aingping?", "n_2g": "Oh my! Even the strict teacher is acting cute now!", "n_2h": "Oh no! The princess is stuck in the little wooden house, and Ian is waiting for her.", "n_2i": "Yum, cotton candy! The boy wants to taste it. He says, just one bite!", "n_2j": "A giant cotton candy! It's a trap for Aingping.", "n_2k": "They did it! They caught Aingping!", "n_2l": "Oh dear. Romi is late for the concert. She's all wet, and she feels so sad.", "n_2m": "Good news! The concert is tomorrow now, because of the rain.", "n_recap": "That was fun! Let's say our new words together.", "n_bye": "Great listening! Next, you can play the cookie shop game on the phone. Bye bye!"};
+const LINES = {"n_hi1": "Hi hi! I'm Tori! Let's watch together! I'll help you with the story!", "n_hi2": "Hi hi! It's Tori again! Let's watch the next story together!", "n_1a": "Uh oh, Romi is late! She has to take the bread out on her bike!", "n_1b": "See the little pink one? That's Hachuping, Romi's best friend!", "n_1c": "Ooh, someone's at the door! It's Maya! Listen, she says a polite hello!", "n_1d": "Who is this? It's Kikiping! Kikiping loves to play tricks!", "n_1e": "Look! Kikiping is sneaking into the shop!", "n_1f": "They're making a video about baking! Can you hear this word?", "n_1g": "Ooh, the flour is falling down, just like snow! Snow is...", "n_1h": "Uh oh, now Maya wants to play tricks! Something strange is coming! What's that?", "n_1i": "Cream all over Ian's face! Romi thinks a magic friend is hiding here!", "n_1j": "Wow! Romi is turning into a princess!", "n_1k": "Ian doesn't know it's Romi! She says she's looking for a cat!", "n_1l": "Ian was so angry. But look! Now Kikiping's magic got Ian too!", "n_1m": "The princess has a plan to catch Kikiping!", "n_1n": "Hooray! They caught Kikiping!", "n_1o": "Uh oh, the boss is back, and what a mess! What do you think she'll say?", "n_1p": "She tried the messy cookie, and she likes it! Phew!", "n_2a": "Ooh, Romi has two tickets for a concert! Someone gave them to her! They were a present!", "n_2b": "Yay! Ian said yes! They're going to the concert together!", "n_2c": "Romi is talking about Ian! This is what a girl calls a big brother, or an older boy!", "n_2d": "Who's that with the big bow? It's Aingping! Watch the magic!", "n_2e": "The magic makes people act super cute! Her friend said, hurry up!", "n_2f": "Here comes the princess! Now, where is Aingping?", "n_2g": "Oh my! Even the strict teacher is acting cute now!", "n_2h": "Oh no! The princess is stuck in the little wooden house, and Ian is waiting for her!", "n_2i": "Yum, cotton candy! The boy wants to taste it! He says, just one bite!", "n_2j": "Wow, a giant cotton candy! It's a trap for Aingping!", "n_2k": "They did it! They caught Aingping!", "n_2l": "Oh dear. Romi is late for the concert. She's all wet, and she feels so sad.", "n_2m": "Good news! The concert is tomorrow now, because of the rain!", "n_recap": "That was so fun! Let's say our new words together!", "n_bye": "Great listening! Now play the cookie shop game on the phone! Win the ticket, and the next episode will open!", "n_next": "Hooray! You won the ticket! Here comes the next episode!", "n_bye2": "Great listening! Now play the cookie shop game on the phone! Bye bye!"};
 function fit() { document.documentElement.style.fontSize = Math.min(innerWidth, innerHeight * 16 / 9) / 100 + 'px'; }
 addEventListener('resize', fit); fit();
 function show(id) {
-  ['home', 'word', 'bye'].forEach(s => { $(s).hidden = s !== id; });
+  ['home', 'hello', 'word', 'bye'].forEach(s => { $(s).hidden = s !== id; });
   $('show').classList.toggle('off', id !== 'show');
 }
 const line = k => async () => { await play(k); await wait(250); };
 const lit = on => () => { $('mouth').className = on ? 'on' : ''; };
-function card(k) { const w = WORDS[k]; show('word'); $('wpic').innerHTML = pic(k); $('wko').textContent = w.ko; $('wmean').textContent = w.en + ' · ' + w.zh; lit(false)(); }
+function card(k) { const w = WORDS[k]; show('word'); $('wpic').innerHTML = pic(k); $('wko').textContent = w.ko; $('wko').className = w.ko.length > 4 ? 'ko long' : 'ko'; $('wmean').textContent = w.en + ' · ' + w.zh; lit(false)(); }
 
 /* ---- One press starts an episode; everything after that runs by itself ---- */
-let ep = 0, stage = 'home', talking = false, last = 0, vol = 100;
+let ep = 0, stage = 'home', talking = false, last = 0;
 const E = () => EPISODES[ep];
 const tell = f => function () { try { if (player && player[f]) return player[f].apply(player, arguments); } catch (e) {} };
-const vPlay = tell('playVideo'), vPause = tell('pauseVideo'), vTime = tell('getCurrentTime'), vVol = tell('setVolume'), vGetVol = tell('getVolume'), vRate = tell('setPlaybackRate'), vGetRate = tell('getPlaybackRate');
+const vPlay = tell('playVideo'), vPause = tell('pauseVideo'), vTime = tell('getCurrentTime'), vSetVol = tell('setVolume'), vLong = tell('getDuration'), vRate = tell('setPlaybackRate'), vGetRate = tell('getPlaybackRate');
 function look(mode, pose) { $('show').className = 'screen ' + mode; $('pal').innerHTML = pic(pose || 'idle'); }
+/* Our own volume, for the show and for Tori. duck: how much of it the show gets right now */
+let vol = get('korean-cookie-shop-volume') === undefined ? 100 : +get('korean-cookie-shop-volume'), duck = 1;
+function vVol(d) { duck = d; vSetVol(Math.round(vol * d)); }
+function setVol(v) {
+  vol = Math.max(0, Math.min(100, v)); put('korean-cookie-shop-volume', vol); volume = vol / 100; if (current) current.volume = volume;
+  vVol(duck); $('lvl').style.width = vol + '%'; $('spk').style.opacity = vol ? 1 : .35;
+}
+$('spk').innerHTML = SPK; $('up').onclick = () => setVol(vol + 10); $('down').onclick = () => setVol(vol - 10); setVol(vol);
+
+/* The show starts silently, in slow motion and out of sight while Tori says hello, because YouTube writes the title
+   over the first three seconds and nothing can switch that off. */
+let greeted = false, since = 0;
 function start(i) {
-  ep = i; stage = 'show'; last = 0; $('cards').innerHTML = EPISODES[i].words.map(k => `<div id="card_${k}" lang="ko"></div>`).join('');
+  if (i > passed()) return;
+  clearTimeout(soon); ep = i; stage = 'hello'; last = 0; greeted = false; since = 0; talking = false; moved = [0, 0];
+  $('cards').innerHTML = EPISODES[i].words.map(k => `<div id="card_${k}" lang="ko"></div>`).join('');
   E().cues.forEach(c => clip(c.line)); E().words.forEach(k => clip('k_' + k));
-  loadVideo(E().video); show('show');
-  talk({line:E().hello, pose:'hi'});
+  look(''); show('hello'); $('hi').textContent = LINES[E().hello]; $('hip').innerHTML = pic('hi'); duck = 0;
+  loadVideo(E().video);
+  script([line(E().hello), () => { greeted = true; setTimeout(() => { if (ep === i) reveal(true); }, 9000); reveal(); }]);
+}
+function reveal(now) { // the show is on and its title is gone (now: do not wait any longer, perhaps there is an advert)
+  if (stage !== 'hello' || !(now || greeted && since && Date.now() - since > 4200)) return;
+  hush(); stage = 'show'; last = vTime() || 0; show('show'); vRate(1); vVol(1); vPlay();
 }
 /* While Tori explains, the show creeps along silently at quarter speed. It is not paused, because YouTube
    draws its title, buttons and suggestions over the picture after every pause. */
-const SLOW = .25, SAY = 1300;
+const SLOW = .25, SAY = 1600;
 const secs = k => clip(k).duration || (k[0] === 'k' ? 1 : 4);
-const lead = c => c.over ? 0 : SLOW * (secs(c.line) + .3 + (c.word ? secs('k_' + c.word) * 2.25 + .8 + SAY / 1000 : 0));
+const lead = c => c.over ? 0 : SLOW * (secs(c.line) + .3 + (c.word ? secs('k_' + c.word) * 2.11 + 1.2 + SAY / 1000 : 0));
 function talk(c) {
   talking = true;
-  if (c.t) { // not for the greeting, when the show has not begun
-    const v = vGetVol(); vol = v > 20 ? v : vol; vVol(0); vRate(SLOW);
-    setTimeout(() => { if (talking && vGetRate() !== SLOW) vPause(); }, 400); // a browser that cannot do slow motion
-  }
+  vVol(0); vRate(SLOW);
+  setTimeout(() => { if (talking && vGetRate() !== SLOW) vPause(); }, 400); // a browser that cannot do slow motion
   look('talk', c.pose || 'hi'); $('bub').textContent = LINES[c.line];
   const w = c.word && WORDS[c.word], turn = on => () => { $('bub').innerHTML = `${pic(c.word)}<b lang="ko" class="${w.ko.length > 4 ? 'long' : ''}">${w.ko}</b><span class="${on ? 'say' : ''}">${on ? 'Say it with me!' : w.en + ' · ' + w.zh}</span>`; };
-  script([line(c.line)].concat(w ? [turn(false), ko(c.word), turn(true), ko(c.word, .8), () => wait(SAY), () => addCard(c.word)] : [], [resume]));
+  script([line(c.line)].concat(w ? [turn(false), ko(c.word), () => wait(400), turn(true), ko(c.word, .9), () => wait(SAY), () => addCard(c.word)] : [], [resume]));
 }
-function resume() { talking = false; look(''); vRate(1); vVol(vol); vPlay(); }
+function resume() { talking = false; look(''); vRate(1); vVol(1); vPlay(); }
 function talkOver(c) { // no pause: turn the show down, say one short thing, turn it back up
-  const v = vGetVol(); vol = v > 20 ? v : vol; vVol(15); look('talk', 'hi'); $('bub').textContent = LINES[c.line];
+  vVol(.15); look('talk', 'hi'); $('bub').textContent = LINES[c.line];
   script([line(c.line), quiet]);
 }
-function quiet() { vVol(vol); if (!talking) look(''); }
+function quiet() { vVol(1); if (!talking) look(''); }
 function addCard(k) { const c = $('card_' + k); c.className = 'got'; c.innerHTML = pic(k) + WORDS[k].ko; }
+let moved = [0, 0];
+setInterval(() => {
+  reveal();
+  const t = vTime(); if (t !== moved[0]) moved = [t, Date.now()];
+  $('tv').className = stage === 'show' && Date.now() - moved[1] > 4000 ? 'stuck' : '';
+}, 300);
 setInterval(() => { // follow the show's clock
   if (stage !== 'show' || talking) return;
   const t = vTime(); if (!t) return;
+  if (vLong() > 60 && t > vLong() - .7) return after(); // before YouTube's end screen
   const from = last; last = t;
   if (t <= from || t - from > 2) return; // moved by hand: say nothing about what was skipped
   const due = x => x > from && x <= t;
   E().heard.forEach(h => { const c = $('card_' + h[1]); if (due(h[0]) && c.className) { c.className = 'hit'; setTimeout(() => { c.className = 'got'; }, 2500); } });
   const c = E().cues.filter(x => due(x.t - lead(x)))[0];
-  if (c) { if (c.over) talkOver(c); else { vVol(vol); talk(c); } }
+  if (c) { if (c.over) talkOver(c); else talk(c); }
 }, 100);
 function after() { // the words again, then goodbye
   if (stage === 'after' || stage === 'bye') return;
-  stage = 'after'; talking = false; vRate(1); vVol(vol); vPause();
+  stage = 'after'; talking = false; vRate(1); vVol(1); vPause();
   const ws = E().words, steps = [() => card(ws[0]), line('n_recap')];
   ws.forEach(k => steps.push(() => card(k), ko(k), lit(true), () => wait(1800), lit(false), ko(k)));
   steps.push(bye); script(steps);
 }
 function bye() {
-  stage = 'bye'; show('bye');
+  stage = 'bye'; show('bye'); const next = !!EPISODES[ep + 1];
   $('row').innerHTML = E().words.map(k => `<div lang="ko">${pic(k)}${WORDS[k].ko}</div>`).join('');
-  script([line('n_bye')]);
+  $('ask').innerHTML = '用手機掃描，練習今集的詞' + (next ? '<br>過關後，這裏會自動播下一集' : '');
+  if (passed() > ep && next) onward(); else script([line(next ? 'n_bye' : 'n_bye2')]);
 }
+function onward() { script([line('n_next'), () => wait(1500), () => start(ep + 1)]); }
+
+/* ---- Choosing an episode: starts by itself after a while ---- */
+let soon, pick = 0;
+function home() {
+  stage = 'home'; show('home'); const p = passed(); pick = p < EPISODES.length ? p : 0;
+  $('eps').innerHTML = EPISODES.map((e, i) => `<button class="ep${i > p ? ' locked' : ''}" aria-label="Episode ${i + 1}${i > p ? ', locked' : ''}"><span class="c">${pic(e.cover)}</span>${i > p ? `<span class="lock">${LOCK}</span>` : ''}Episode ${i + 1}<span class="bar"><i></i></span></button>`).join('');
+  tiles().forEach((b, i) => {
+    let held; const hold = () => { clearTimeout(held); if (i > passed()) held = setTimeout(() => { put(PASSED, i); home(); }, 4000); }, drop = () => clearTimeout(held);
+    b.onclick = () => { if (i <= passed()) start(i); else { b.className = 'ep locked'; b.offsetWidth; b.className = 'ep locked no'; } };
+    b.onpointerdown = hold; b.onpointerup = b.onpointerleave = b.onkeyup = b.onblur = drop;
+    b.onkeydown = e => { if ((e.key === 'Enter' || e.keyCode === 13) && !e.repeat) hold(); };
+    b.onfocus = () => { if (i <= passed()) pick = i; count(); };
+  });
+  tiles()[pick].focus(); count();
+}
+function count() { // 20 seconds, shown as a bar filling up
+  clearTimeout(soon); $('any').className = '';
+  tiles().forEach((b, i) => { const bar = b.querySelector('.bar'); bar.className = 'bar'; if (i === pick) { bar.offsetWidth; bar.className = 'bar go'; } });
+  soon = setTimeout(() => { // browsers may refuse sound until somebody has pressed something: then any button will do
+    const a = clip(EPISODES[pick].hello); a.volume = Math.max(.05, volume); // silent would always be allowed
+    a.play().then(() => { a.pause(); if (stage === 'home') start(pick); }, () => { $('any').innerHTML = SPK + 'Press any button to start'; $('any').className = 'on'; });
+  }, 20000);
+}
+const anyKey = e => { if (stage === 'home' && $('any').className) { e.preventDefault(); e.stopPropagation(); start(pick); } };
+document.addEventListener('keydown', anyKey, true); document.addEventListener('click', anyKey, true);
+
+/* ---- The phone tells us which games are passed ---- */
+if (!/^kcs[a-z0-9]{10}$/.test(get(TV_ID))) { let id = 'kcs'; while (id.length < 13) id += (Math.random() * 36 | 0).toString(36); put(TV_ID, id); }
+function opened() { if (stage === 'home') home(); else if (stage === 'bye' && passed() > ep && EPISODES[ep + 1]) onward(); }
+addEventListener('storage', e => { if (e.key === PASSED) opened(); }); // the game, in another tab of this browser
+function listen() {
+  withPeer().then(Peer => {
+    const p = new Peer(get(TV_ID)); let again;
+    const retry = () => { clearTimeout(again); again = setTimeout(() => { if (p.destroyed) listen(); else if (p.disconnected) p.reconnect(); }, 15000); };
+    p.on('disconnected', retry); p.on('close', retry); p.on('error', retry);
+    p.on('connection', c => c.on('data', d => {
+      const n = d && d.passed; if (n !== (n | 0) || n < 1 || n > EPISODES.length) return;
+      const more = n > passed(); if (more) put(PASSED, n); c.send({ok:n}); if (more) opened();
+    }));
+  }).catch(() => {});
+}
+listen();
+/* QR code, version 4-L (up to 78 characters), for the game's address with this TV's id */
+function qr(text) {
+  const N = 33, bits = [], push = (v, n) => { while (n--) bits.push(v >> n & 1); }, m = [], fixed = [];
+  push(4, 4); push(text.length, 8); text.split('').forEach(c => push(c.charCodeAt(0), 8)); push(0, Math.min(4, 640 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let p = 236; bits.length < 640; p ^= 253) push(p, 8);
+  const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = a << 1 ^ (a > 127 ? 285 : 0); } return r; };
+  let g = [1], x = 1; for (let i = 0; i < 20; i++) { const n = g.concat(0); g.forEach((v, j) => { n[j + 1] ^= mul(v, x); }); g = n; x = mul(x, 2); }
+  const d = []; for (let i = 0; i < 80; i++) d.push(parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2));
+  const e = d.concat(new Array(20).fill(0)); for (let i = 0; i < 80; i++) { const f = e[i]; g.forEach((v, j) => { e[i + j] ^= mul(v, f); }); }
+  e.slice(80).forEach(v => push(v, 8));
+  for (let i = 0; i < N; i++) { m.push(new Array(N).fill(0)); fixed.push(new Array(N).fill(0)); }
+  const set = (r, c, v) => { if (r >= 0 && c >= 0 && r < N && c < N) { m[r][c] = v ? 1 : 0; fixed[r][c] = 1; } };
+  const ring = (r, c, n) => { for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { const k = Math.max(Math.abs(i), Math.abs(j)); set(r + i, c + j, n === 4 ? k !== 2 && k !== 4 : k !== 1); } };
+  for (let i = 0; i < N; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  ring(3, 3, 4); ring(3, N - 4, 4); ring(N - 4, 3, 4); ring(26, 26, 2);
+  '111011111000100'.split('').forEach((b, i) => { b = +b; // level L, mask 0
+    set(8, i < 6 ? i : i < 8 ? i + 1 : N - 15 + i, b); set(i < 7 ? N - 1 - i : i < 9 ? 15 - i : 14 - i, 8, b); });
+  set(8, N - 8, 1); set(N - 8, 8, 1);
+  let k = 0; for (let c = N - 1, up = true; c > 0; c -= 2, up = !up) { if (c === 6) c--; for (let i = 0; i < N; i++) { const r = up ? N - 1 - i : i; [c, c - 1].forEach(q => { if (!fixed[r][q]) m[r][q] = (bits[k++] || 0) ^ ((r + q) % 2 === 0 ? 1 : 0); }); } }
+  return `<svg viewBox="-3 -3 39 39" shape-rendering="crispEdges"><path fill="#000" d="${m.map((w, r) => w.map((v, c) => v ? `M${c} ${r}h1v1h-1z` : '').join('')).join('')}"/></svg>`;
+}
+$('qr').innerHTML = qr('https://little-lessons-for-caca.github.io/korean-phone/#tv=' + get(TV_ID));
 
 /* ---- YouTube ---- */
 let player, apiReady;
 function nope(why) {
+  reveal(true);
   $('nope').hidden = false;
   $('nope').innerHTML = `影片未能在這裏播放，請在 YouTube 開啟：<a href="https://www.youtube.com/watch?v=${EPISODES[ep].video}" target="_blank" rel="noopener">youtu.be/${EPISODES[ep].video}</a><small>看完後按「→」繼續。${why}</small>`;
 }
@@ -187,9 +301,9 @@ function loadVideo(id) {
   api().then(() => {
     player = new YT.Player('yt', {videoId:id, host:'https://www.youtube-nocookie.com', playerVars:{rel:0, playsinline:1, fs:0, controls:0, disablekb:1, iv_load_policy:3, hl:'en', origin:location.origin},
       events:{
-        onReady:() => { if (stage === 'show' && !talking) vPlay(); },
+        onReady:() => { vVol(duck); vPlay(); },
         onError:e => nope(`（YouTube 代碼 ${e.data}）`),
-        onStateChange:e => { if (e.data === 1 && talking && last === 0) vPause(); if (e.data === 1) tell('unloadModule')('captions'); if (e.data === 0 && stage === 'show') after(); },
+        onStateChange:e => { if (e.data === 1) { tell('unloadModule')('captions'); if (stage === 'hello') { vRate(SLOW); vVol(0); since = since || Date.now(); } } if (e.data === 0 && stage === 'show') after(); },
       }});
   }).catch(() => nope('（YouTube 未能載入）'));
 }
@@ -197,15 +311,14 @@ function loadVideo(id) {
 /* ---- Remote control and keyboard ---- */
 const tiles = () => [].slice.call(document.querySelectorAll('.ep'));
 document.addEventListener('keydown', e => {
-  const right = e.key === 'ArrowRight' || e.keyCode === 39, left = e.key === 'ArrowLeft' || e.keyCode === 37;
-  if (!right && !left) return;
+  const k = {ArrowLeft:37, ArrowUp:38, ArrowRight:39, ArrowDown:40}[e.key] || e.keyCode, right = k === 39;
+  if (k < 37 || k > 40) return;
   e.preventDefault();
+  if (k === 38 || k === 40) return setVol(vol + (k === 38 ? 10 : -10));
   if (stage === 'home') { const t = tiles(), i = t.indexOf(document.activeElement); t[Math.max(0, Math.min(t.length - 1, i + (right ? 1 : -1)))].focus(); }
-  else if (right) { if (stage === 'show' && talking) { hush(); resume(); } else if (stage === 'show') after(); else if (stage === 'after') bye(); }
+  else if (right) { if (stage === 'hello') reveal(true); else if (stage === 'show' && talking) { hush(); resume(); } else if (stage === 'show') after(); else if (stage === 'after') bye(); }
 });
-$('eps').innerHTML = EPISODES.map((e, i) => `<button class="ep"><span class="c">${pic(e.cover)}</span>Episode ${i + 1}</button>`).join('');
-tiles().forEach((b, i) => { b.onclick = () => start(i); });
-tiles()[0].focus();
+home();
 </script>
 </body>
 </html>
