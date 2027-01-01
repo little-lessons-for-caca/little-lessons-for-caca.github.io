@@ -35,28 +35,26 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 #mouth i{width:2.4rem;height:2.4rem;border-radius:50%;background:#ffd257;box-shadow:0 0 0 .45rem #4b2431;opacity:0}
 #mouth.on i{opacity:1;animation:talk .45s ease-in-out infinite alternate}
 @keyframes talk{to{transform:scale(2,1.5)}}
-/* show: the video with Tori beside it. While Tori talks, the video shrinks and Tori gets the room;
-   nothing ever covers the player. Kept rendered but hidden until needed, so the player is ready in time */
+/* show: the video never moves, resizes or gets covered. Tori sits beside it the whole time and talks in
+   a bubble above; words already met collect in the row below. Kept rendered but hidden until needed,
+   so the player is ready in time */
 #show{padding:0;background:#7a2f4d}
 #show.off{visibility:hidden}
-#tv{position:relative;width:86rem;height:48.375rem;overflow:hidden;background:#000;flex:none;border-radius:1.2rem}
+#stage{position:relative;width:98rem;height:54.25rem;flex:none}
+#tv{position:absolute;left:0;top:0;width:78rem;height:43.875rem;overflow:hidden;background:#000;border-radius:1.2rem}
 #tv iframe{display:block;width:100%;height:100%;border:0}
-#side{width:11rem;height:48.375rem;margin-left:1rem;position:relative;flex:none}
-#cards{position:absolute;top:0;left:0;right:0}
-#cards div{height:6.9rem;margin-bottom:.45rem;background:#fff;border-radius:1.2rem;padding:.4rem 0;text-align:center;font-size:1.5rem;line-height:1.1}
-#cards svg{height:4.300rem}
-#cards .hit{background:#ffd257;transform:scale(1.08)}
-#pal{position:absolute;bottom:0;left:0;right:0;height:11rem}
-#bub{display:none}
-#show.over #pal{transform:scale(1.15);transform-origin:50% 100%}
-#show.talk #tv{width:56rem;height:31.5rem}
-#show.talk #side{width:36rem;margin-left:3rem}
-#show.talk #cards{display:none}
-#show.talk #pal{height:22rem;left:7rem;right:7rem}
-#show.talk #bub{display:block;position:absolute;left:0;right:0;bottom:24.5rem;background:#fff;border-radius:2.4rem;padding:1.6rem 2rem;text-align:center;font-size:2.3rem;line-height:1.3}
-#bub:after{content:"";position:absolute;left:50%;bottom:-1.8rem;margin-left:-1.6rem;border:1.6rem solid transparent;border-bottom:0;border-top:2rem solid #fff}
-#bub svg{height:10rem;margin-bottom:.6rem}
-#bub b{display:block;font-weight:400;font-size:5.4rem;line-height:1.15}
+#cards{position:absolute;left:0;top:45rem;width:79rem;height:9.25rem}
+#cards div{float:left;width:14.800rem;height:9.25rem;margin-right:1rem;background:rgba(255,255,255,.12);border-radius:1.4rem;padding:.6rem 0;text-align:center;font-size:2rem;line-height:1.15;transition:background .3s}
+#cards svg{height:5.600rem}
+#cards .got{background:#fff}
+#cards .hit{background:#ffd257}
+#pal{position:absolute;right:.5rem;bottom:0;width:18rem;height:18rem}
+#bub{position:absolute;right:0;bottom:20.5rem;width:19rem;background:#fff;border-radius:2rem;padding:1.3rem 1.2rem;text-align:center;font-size:2.05rem;line-height:1.3;opacity:0}
+.talk #bub{opacity:1}
+#bub:after{content:"";position:absolute;left:50%;bottom:-1.6rem;margin-left:-1.4rem;border:1.4rem solid transparent;border-bottom:0;border-top:1.8rem solid #fff}
+#bub svg{height:12rem;margin-bottom:.6rem}
+#bub b{display:block;font-weight:400;font-size:4.2rem;line-height:1.2;white-space:nowrap}
+#bub b.long{font-size:3.3rem}
 #bub .say{color:#cf1f5b}
 #nope{position:absolute;top:0;left:0;right:0;bottom:0;background:#4b2431;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:2.6rem;padding:4rem}
 #nope a{color:#ffd257} #nope small{font-size:1.8rem;margin-top:1rem}
@@ -86,7 +84,7 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
   <h1>Korean Cookie Shop</h1><div id="eps"></div>
   <div id="adult">給家長：選一集後會自動播完，Tori 會在途中停下來講解，孩子不用操作。按「→」可跳過講解或影片。<br>私人製作，與 Teenieping 製作公司無關。韓文語音：<a href="https://elevenlabs.io" tabindex="-1">elevenlabs.io</a></div>
 </section>
-<section class="screen off" id="show"><div id="tv"><div id="yt"></div><div id="nope" hidden></div></div><div id="side"><div id="cards"></div><div id="bub"></div><div id="pal"></div></div></section>
+<section class="screen off" id="show"><div id="stage"><div id="tv"><div id="yt"></div><div id="nope" hidden></div></div><div id="cards"></div><div id="bub"></div><div id="pal"></div></div></section>
 <section class="screen" id="word" hidden><div class="plate" id="wpic"></div><div class="txt"><div class="ko" id="wko" lang="ko"></div><div class="mean" id="wmean"></div><div id="mouth"><i></i></div></div></section>
 <section class="screen" id="bye" hidden><div id="row"></div><div id="phone"><img src="qr.svg" alt="little-lessons-for-caca.github.io/korean-phone"><span>Cookie shop game<br><small>用手機掃描，練習今集的詞</small></span></div></section>
 <script src="shop.js?v=3"></script>
@@ -109,7 +107,7 @@ const tell = f => function () { try { if (player && player[f]) return player[f].
 const vPlay = tell('playVideo'), vPause = tell('pauseVideo'), vTime = tell('getCurrentTime'), vVol = tell('setVolume'), vGetVol = tell('getVolume');
 function look(mode, pose) { $('show').className = 'screen ' + mode; $('pal').innerHTML = pic(pose || 'idle'); }
 function start(i) {
-  ep = i; stage = 'show'; last = 0; $('cards').innerHTML = '';
+  ep = i; stage = 'show'; last = 0; $('cards').innerHTML = EPISODES[i].words.map(k => `<div id="card_${k}" lang="ko"></div>`).join('');
   E().cues.forEach(c => clip(c.line)); E().words.forEach(k => clip('k_' + k));
   loadVideo(E().video); show('show');
   talk({line:E().hello, pose:'hi'});
@@ -117,23 +115,23 @@ function start(i) {
 function talk(c) { // the show waits while Tori explains
   talking = true; vPause();
   look('talk', c.pose || 'hi'); $('bub').textContent = LINES[c.line];
-  const w = c.word && WORDS[c.word], turn = on => () => { if (w) $('bub').innerHTML = `${pic(c.word)}<b lang="ko">${w.ko}</b><span class="${on ? 'say' : ''}">${on ? 'Say it with me!' : w.en + ' · ' + w.zh}</span>`; };
+  const w = c.word && WORDS[c.word], turn = on => () => { if (w) $('bub').innerHTML = `${pic(c.word)}<b lang="ko" class="${w.ko.length > 4 ? 'long' : ''}">${w.ko}</b><span class="${on ? 'say' : ''}">${on ? 'Say it with me!' : w.en + ' · ' + w.zh}</span>`; };
   script([line(c.line)].concat(w ? [turn(false), ko(c.word), turn(true), ko(c.word, .8), () => wait(1300), () => addCard(c.word)] : [], [resume]));
 }
 function resume() { talking = false; look(''); vPlay(); }
 function talkOver(c) { // no pause: turn the show down, say one short thing, turn it back up
-  const v = vGetVol(); vol = v > 20 ? v : vol; vVol(15); look('over', 'hi');
+  const v = vGetVol(); vol = v > 20 ? v : vol; vVol(15); look('talk', 'hi'); $('bub').textContent = LINES[c.line];
   script([line(c.line), quiet]);
 }
 function quiet() { vVol(vol); if (!talking) look(''); }
-function addCard(k) { if (!$('card_' + k)) $('cards').insertAdjacentHTML('beforeend', `<div id="card_${k}" lang="ko">${pic(k)}${WORDS[k].ko}</div>`); }
+function addCard(k) { const c = $('card_' + k); c.className = 'got'; c.innerHTML = pic(k) + WORDS[k].ko; }
 setInterval(() => { // follow the show's clock
   if (stage !== 'show' || talking) return;
   const t = vTime(); if (!t) return;
   const from = last; last = t;
   if (t <= from || t - from > 2) return; // moved by hand: say nothing about what was skipped
   const due = x => x > from && x <= t;
-  E().heard.forEach(h => { const c = $('card_' + h[1]); if (due(h[0]) && c) { c.className = 'hit'; setTimeout(() => { c.className = ''; }, 2500); } });
+  E().heard.forEach(h => { const c = $('card_' + h[1]); if (due(h[0]) && c.className) { c.className = 'hit'; setTimeout(() => { c.className = 'got'; }, 2500); } });
   const c = E().cues.filter(x => due(x.t))[0];
   if (c) { if (c.over) talkOver(c); else { vVol(vol); talk(c); } }
 }, 100);
