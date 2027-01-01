@@ -41,16 +41,20 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 #hello{flex-direction:column}
 #hello .p{width:30rem;height:27rem}
 #hi{max-width:70rem;margin-bottom:2.5rem;padding:2rem 4rem;background:#fff;border-radius:3rem;font-size:3.4rem;text-align:center}
-/* one word */
-.plate{width:38rem;height:38rem;border-radius:50%;background:#fff;padding:5rem;box-shadow:0 0 0 1rem #fff,0 0 0 1.4rem #bfe8d9,0 1.5rem 0 1rem rgba(75,36,49,.14);flex:none}
-.txt{width:44rem;text-align:center;margin-left:4rem}
-.ko{font-size:13.5rem;line-height:1.1}
-.ko.long{font-size:8.6rem;white-space:nowrap}
-.mean{font-size:3.6rem}
-#mouth{height:7rem;display:flex;align-items:center;justify-content:center;margin-top:1.5rem}
-#mouth i{width:2.4rem;height:2.4rem;border-radius:50%;background:#ffd257;box-shadow:0 0 0 .45rem #4b2431;opacity:0}
-#mouth.on i{opacity:1;animation:talk .45s ease-in-out infinite alternate}
-@keyframes talk{to{transform:scale(2,1.5)}}
+/* quiz and magic words after the show */
+#quiz{flex-direction:column}
+#plates{display:flex;justify-content:center;margin-top:3rem}
+.plate{width:25rem;height:25rem;margin:0 2rem;padding:3.4rem;border-radius:50%;background:#fff;box-shadow:0 0 0 .8rem #fff,0 0 0 1.2rem #bfe8d9,0 1.2rem 0 .8rem rgba(75,36,49,.14);transition:transform .4s,opacity .4s}
+.plate.yes{transform:scale(1.14)}
+.plate.no{opacity:.2;transform:scale(.8)}
+#says{height:17rem;margin-top:3.4rem;text-align:center;font-size:3.6rem}
+#says b{display:block;font-weight:400;font-size:9rem;line-height:1.15;white-space:nowrap}
+i{font-style:normal} u{text-decoration:none}
+i.lit{color:#cf1f5b}
+.dots{display:inline-block;height:1.4em}
+.dots s{display:inline-block;width:.5em;height:.5em;margin:.45em .25em;border-radius:50%;background:#cf1f5b;animation:dot .9s ease-in-out infinite alternate}
+.dots s:nth-child(2){animation-delay:.3s} .dots s:nth-child(3){animation-delay:.6s}
+@keyframes dot{from{opacity:.2}}
 /* show: the video never moves, resizes or gets covered. Tori sits beside it the whole time and talks in
    a bubble above; words already met collect in the row below. Kept rendered but hidden until needed,
    so the player is ready in time */
@@ -78,7 +82,7 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 #bub svg{height:12rem;margin-bottom:.6rem}
 #bub b{display:block;font-weight:400;font-size:4.2rem;line-height:1.2;white-space:nowrap}
 #bub b.long{font-size:3.3rem}
-#bub .say{color:#cf1f5b}
+#bub em{font-style:normal;color:#cf1f5b}
 #nope{position:absolute;top:0;left:0;right:0;bottom:0;background:#4b2431;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:2.6rem;padding:4rem}
 #nope a{color:#ffd257} #nope small{font-size:1.8rem;margin-top:1rem}
 /* goodbye */
@@ -105,7 +109,7 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <section class="screen" id="home">
   <h1>Korean Cookie Shop</h1><div id="eps"></div><div id="any"></div>
-  <div id="adult">給家長：20 秒沒有按鍵就會自動播放。「↑」「↓」調校音量，「→」跳過講解或影片。手機遊戲過關才解鎖下一集，或按住上鎖的一集 4 秒。<br>私人製作，與 Teenieping 製作公司無關。語音：<a href="https://elevenlabs.io" tabindex="-1">elevenlabs.io</a></div>
+  <div id="adult">給家長：「↑」「↓」音量 · 「→」跳過 · 按住上鎖的一集 4 秒可解鎖<br>私人製作，與 Teenieping 製作公司無關 · 語音：<a href="https://elevenlabs.io" tabindex="-1">elevenlabs.io</a></div>
 </section>
 <section class="screen off" id="show"><svg id="night" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
   <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset=".6" stop-color="#553463"/><stop offset="1" stop-color="#8a4a69"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".3"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs>
@@ -118,21 +122,18 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
   <ellipse cx="1444" cy="868" rx="130" ry="17" fill="#3d2547" opacity=".4"/>
   </svg><div id="stage"><div id="tv"><div id="yt"></div><div id="nope" hidden></div></div><div id="cards"></div><div id="bub"></div><div id="pal"></div><div id="vol"><span id="spk"></span><button id="down" tabindex="-1" aria-label="Quieter">−</button><div><i id="lvl"></i></div><button id="up" tabindex="-1" aria-label="Louder">+</button></div></div></section>
 <section class="screen" id="hello" hidden><div id="hi"></div><div class="p" id="hip"></div></section>
-<section class="screen" id="word" hidden><div class="plate" id="wpic"></div><div class="txt"><div class="ko" id="wko" lang="ko"></div><div class="mean" id="wmean"></div><div id="mouth"><i></i></div></div></section>
+<section class="screen" id="quiz" hidden><div id="plates"></div><div id="says"></div></section>
 <section class="screen" id="bye" hidden><div id="row"></div><div id="phone"><span id="qr"></span><span>Cookie shop game<br><small id="ask"></small></span></div></section>
-<script src="shop.js?v=5"></script>
+<script src="shop.js?v=6"></script>
 <script>
-const LINES = {"n_hi1": "Hi hi! I'm Tori! Let's watch together! I'll help you with the story!", "n_hi2": "Hi hi! It's Tori again! Let's watch the next story together!", "n_1a": "Uh oh, Romi is late! She has to take the bread out on her bike!", "n_1b": "See the little pink one? That's Hachuping, Romi's best friend!", "n_1c": "Ooh, someone's at the door! It's Maya! Listen, she says a polite hello!", "n_1d": "Who is this? It's Kikiping! Kikiping loves to play tricks!", "n_1e": "Look! Kikiping is sneaking into the shop!", "n_1f": "They're making a video about baking! Can you hear this word?", "n_1g": "Ooh, the flour is falling down, just like snow! Snow is...", "n_1h": "Uh oh, now Maya wants to play tricks! Something strange is coming! What's that?", "n_1i": "Cream all over Ian's face! Romi thinks a magic friend is hiding here!", "n_1j": "Wow! Romi is turning into a princess!", "n_1k": "Ian doesn't know it's Romi! She says she's looking for a cat!", "n_1l": "Ian was so angry. But look! Now Kikiping's magic got Ian too!", "n_1m": "The princess has a plan to catch Kikiping!", "n_1n": "Hooray! They caught Kikiping!", "n_1o": "Uh oh, the boss is back, and what a mess! What do you think she'll say?", "n_1p": "She tried the messy cookie, and she likes it! Phew!", "n_2a": "Ooh, Romi has two tickets for a concert! Someone gave them to her! They were a present!", "n_2b": "Yay! Ian said yes! They're going to the concert together!", "n_2c": "Romi is talking about Ian! This is what a girl calls a big brother, or an older boy!", "n_2d": "Who's that with the big bow? It's Aingping! Watch the magic!", "n_2e": "The magic makes people act super cute! Her friend said, hurry up!", "n_2f": "Here comes the princess! Now, where is Aingping?", "n_2g": "Oh my! Even the strict teacher is acting cute now!", "n_2h": "Oh no! The princess is stuck in the little wooden house, and Ian is waiting for her!", "n_2i": "Yum, cotton candy! The boy wants to taste it! He says, just one bite!", "n_2j": "Wow, a giant cotton candy! It's a trap for Aingping!", "n_2k": "They did it! They caught Aingping!", "n_2l": "Oh dear. Romi is late for the concert. She's all wet, and she feels so sad.", "n_2m": "Good news! The concert is tomorrow now, because of the rain!", "n_recap": "That was so fun! Let's say our new words together!", "n_bye": "Great listening! Now play the cookie shop game on the phone! Win the ticket, and the next episode will open!", "n_next": "Hooray! You won the ticket! Here comes the next episode!", "n_bye2": "Great listening! Now play the cookie shop game on the phone! Bye bye!"};
+const LINES = {"n_hi1": "Hi hi! I'm Tori! Let's watch together! I'll help you with the story!", "n_hi2": "Hi hi! It's Tori again! Let's watch the next story together!", "n_1a": "Uh oh, Romi is late! She has to take the bread out on her bike!", "n_1c": "Ooh, someone's at the door! It's Maya! Listen, she says a polite hello!", "n_1d": "Who is this? It's Kikiping! Kikiping loves to play tricks!", "n_1f": "They're making a video about baking! Can you hear this word?", "n_1g": "Ooh, the flour is falling down, just like snow! Snow is...", "n_1h": "Uh oh, now Maya wants to play tricks! Something strange is coming! What's that?", "n_1i": "Cream all over Ian's face! Romi thinks a magic friend is hiding here!", "n_1j": "Wow! Romi is turning into a princess!", "n_1k": "Ian doesn't know it's Romi! She says she's looking for a cat!", "n_1l": "Ian was so angry. But look! Now Kikiping's magic got Ian too!", "n_1m": "The princess has a plan to catch Kikiping!", "n_1n": "Hooray! They caught Kikiping!", "n_1o": "Uh oh, the boss is back, and what a mess! What do you think she'll say?", "n_1p": "She tried the messy cookie, and she likes it! Phew!", "n_2a": "Ooh, Romi has two tickets for a concert! Someone gave them to her! They were a present!", "n_2b": "Yay! Ian said yes! They're going to the concert together!", "n_2c": "Romi is talking about Ian! This is what a girl calls a big brother, or an older boy!", "n_2d": "Who's that with the big bow? It's Aingping! Watch the magic!", "n_2e": "The magic makes people act super cute! Her friend said, hurry up!", "n_2g": "Oh my! Even the strict teacher is acting cute now!", "n_2h": "Oh no! The princess is stuck in the little wooden house, and Ian is waiting for her!", "n_2i": "Yum, cotton candy! The boy wants to taste it! He says, just one bite!", "n_2j": "Wow, a giant cotton candy! It's a trap for Aingping!", "n_2k": "They did it! They caught Aingping!", "n_2l": "Oh dear. Romi is late for the concert. She's all wet, and she feels so sad.", "n_2m": "Good news! The concert is tomorrow now, because of the rain!", "n_bye": "Great listening! Now play the cookie shop game on the phone! Win the ticket, and the next episode will open!", "n_next": "Hooray! You won the ticket! Here comes the next episode!", "n_bye2": "Great listening! Now play the cookie shop game on the phone! Bye bye!", "n_r1": "Psst! Do you remember this one? Say it!", "n_r2": "Ooh, I know this one! Do you? Say it!", "n_r3": "Quick, quick! What's this in Korean?", "n_quiz": "Quiz time! Listen, and point to the right picture!", "n_magic": "Now, magic words! When you want something in Korean, just say this!", "n_try": "Let's try it! Say it with me!"};
 function fit() { document.documentElement.style.fontSize = Math.min(innerWidth, innerHeight * 16 / 9) / 100 + 'px'; }
 addEventListener('resize', fit); fit();
 function show(id) {
-  ['home', 'hello', 'word', 'bye'].forEach(s => { $(s).hidden = s !== id; });
+  ['home', 'hello', 'quiz', 'bye'].forEach(s => { $(s).hidden = s !== id; });
   $('show').classList.toggle('off', id !== 'show');
 }
 const line = k => async () => { await play(k); await wait(250); };
-const lit = on => () => { $('mouth').className = on ? 'on' : ''; };
-function card(k) { const w = WORDS[k]; show('word'); $('wpic').innerHTML = pic(k); $('wko').textContent = w.ko; $('wko').className = w.ko.length > 4 ? 'ko long' : 'ko'; $('wmean').textContent = w.en + ' · ' + w.zh; lit(false)(); }
-
 /* ---- One press starts an episode; everything after that runs by itself ---- */
 let ep = 0, stage = 'home', talking = false, last = 0;
 const E = () => EPISODES[ep];
@@ -155,7 +156,7 @@ function start(i) {
   if (i > passed()) return;
   clearTimeout(soon); ep = i; stage = 'hello'; last = 0; greeted = false; since = 0; talking = false; moved = [0, 0];
   $('cards').innerHTML = EPISODES[i].words.map(k => `<div id="card_${k}" lang="ko"></div>`).join('');
-  E().cues.forEach(c => clip(c.line)); E().words.forEach(k => clip('k_' + k));
+  E().cues.forEach(c => { clip(c.line); if (c.ask) clip('k_' + c.ask); }); E().words.forEach(k => { clip('k_' + k); clip('kf_' + k); });
   look(''); show('hello'); $('hi').textContent = LINES[E().hello]; $('hip').innerHTML = pic('hi'); duck = 0;
   loadVideo(E().video);
   script([line(E().hello), () => { greeted = true; setTimeout(() => { if (ep === i) reveal(true); }, 9000); reveal(); }]);
@@ -166,16 +167,21 @@ function reveal(now) { // the show is on and its title is gone (now: do not wait
 }
 /* While Tori explains, the show creeps along silently at quarter speed. It is not paused, because YouTube
    draws its title, buttons and suggestions over the picture after every pause. */
-const SLOW = .25, SAY = 1600;
+const SLOW = .25, TURN = 1700, THINK = 2300, DOTS = '<span class="dots"><s></s><s></s><s></s></span>';
 const secs = k => clip(k).duration || (k[0] === 'k' ? 1 : 4);
-const lead = c => c.over ? 0 : SLOW * (secs(c.line) + .3 + (c.word ? secs('k_' + c.word) * 2.11 + 1.2 + SAY / 1000 : 0));
+const lead = c => c.over ? 0 : SLOW * (secs(c.line) + .3 + (c.word ? secs('k_' + c.word) * 2.11 + secs('kf_' + c.word) + 1.1 + TURN / 1000 : c.ask ? secs('k_' + c.ask) + .9 + THINK / 1000 : 0));
 function talk(c) {
   talking = true;
   vVol(0); vRate(SLOW);
   setTimeout(() => { if (talking && vGetRate() !== SLOW) vPause(); }, 400); // a browser that cannot do slow motion
-  look('talk', c.pose || 'hi'); $('bub').textContent = LINES[c.line];
-  const w = c.word && WORDS[c.word], turn = on => () => { $('bub').innerHTML = `${pic(c.word)}<b lang="ko" class="${w.ko.length > 4 ? 'long' : ''}">${w.ko}</b><span class="${on ? 'say' : ''}">${on ? 'Say it with me!' : w.en + ' · ' + w.zh}</span>`; };
-  script([line(c.line)].concat(w ? [turn(false), ko(c.word), () => wait(400), turn(true), ko(c.word, .9), () => wait(SAY), () => addCard(c.word)] : [], [resume]));
+  look('talk', c.ask ? 'what' : c.pose || 'hi'); $('bub').textContent = LINES[c.line];
+  const k = c.word || c.ask, w = WORDS[k];
+  // the word in a bubble, Tori acting it out; then what the child is to do
+  const bub = (ko, below) => () => { $('pal').innerHTML = pic(ko ? w.do : 'what'); $('bub').innerHTML = `${pic(k)}<b lang="ko" class="${w.ko.length > 4 ? 'long' : ''}">${ko ? blocks(k) : '?'}</b><span>${below}</span>`; };
+  const mean = w && w.en + ' · ' + w.zh;
+  const steps = c.word ? [bub(1, mean), spell('bub', k), bub(1, '<em>Say it with me!</em>'), spell('bub', k, .9), bub(1, '<em>Your turn!</em> ' + DOTS), () => wait(TURN), bub(1, mean), () => play('kf_' + k), () => wait(300)]
+    : c.ask ? [bub(0, DOTS), () => wait(THINK), bub(1, mean), spell('bub', k), () => wait(500)] : [];
+  script([line(c.line)].concat(steps, k ? [() => addCard(k)] : [], [resume]));
 }
 function resume() { talking = false; look(''); vRate(1); vVol(1); vPlay(); }
 function talkOver(c) { // no pause: turn the show down, say one short thing, turn it back up
@@ -183,7 +189,7 @@ function talkOver(c) { // no pause: turn the show down, say one short thing, tur
   script([line(c.line), quiet]);
 }
 function quiet() { vVol(1); if (!talking) look(''); }
-function addCard(k) { const c = $('card_' + k); c.className = 'got'; c.innerHTML = pic(k) + WORDS[k].ko; }
+function addCard(k) { const c = $('card_' + k); if (!c) return; c.className = 'got'; c.innerHTML = pic(k) + WORDS[k].ko; }
 let moved = [0, 0];
 setInterval(() => {
   reveal();
@@ -201,13 +207,21 @@ setInterval(() => { // follow the show's clock
   const c = E().cues.filter(x => due(x.t - lead(x)))[0];
   if (c) { if (c.over) talkOver(c); else talk(c); }
 }, 100);
-function after() { // the words again, then goodbye
+function after() { // point to what you hear, then one pattern that makes sentences; then goodbye
   if (stage === 'after' || stage === 'bye') return;
   stage = 'after'; talking = false; vRate(1); vVol(1); vPause();
-  const ws = E().words, steps = [() => card(ws[0]), line('n_recap')];
-  ws.forEach(k => steps.push(() => card(k), ko(k), lit(true), () => wait(1800), lit(false), ko(k)));
+  const ws = E().words, steps = [() => { show('quiz'); plates(ws.slice(0, 3)); $('says').innerHTML = ''; }, line('n_quiz')];
+  shuffle(ws).forEach(k => steps.push(
+    () => { plates(shuffle([k].concat(shuffle(ws.filter(x => x !== k)).slice(0, 2)))); $('says').innerHTML = DOTS; },
+    () => play('k_' + k), () => wait(600), () => play('k_' + k), () => wait(THINK),
+    () => { [].forEach.call($('plates').children, p => { p.className = 'plate ' + (p.getAttribute('data-k') === k ? 'yes' : 'no'); }); $('says').innerHTML = `<b lang="ko">${blocks(k)}</b>${WORDS[k].en} · ${WORDS[k].zh}`; blip(); },
+    () => wait(500), spell('says', k), () => wait(1100)));
+  const say = (ko, mean) => () => { $('says').innerHTML = `<b lang="ko">${ko}</b>${mean}`; };
+  steps.push(() => { $('plates').innerHTML = `<div class="plate">${pic('hi')}</div>`; $('says').innerHTML = ''; }, line('n_magic'), say(PLEASE, 'please give me · 請給我'), () => play('kp_please'), () => wait(900), () => play('kp_please'), () => wait(900));
+  E().please.forEach((k, n) => steps.push(() => plates([k]), say(`${WORDS[k].ko} <i class="lit">${PLEASE}</i>`, `${WORDS[k].en}, please · 請給我${WORDS[k].zh}`), n ? () => {} : line('n_try'), () => play('kp_' + k), () => wait(700), () => play('kp_' + k), () => wait(1900)));
   steps.push(bye); script(steps);
 }
+const plates = ks => { $('plates').innerHTML = ks.map(k => `<div class="plate" data-k="${k}">${pic(k)}</div>`).join(''); };
 function bye() {
   stage = 'bye'; show('bye'); const next = !!EPISODES[ep + 1];
   $('row').innerHTML = E().words.map(k => `<div lang="ko">${pic(k)}${WORDS[k].ko}</div>`).join('');

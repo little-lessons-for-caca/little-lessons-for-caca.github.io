@@ -18,5 +18,10 @@
   "n_no1": "Hmm, not that one. Listen again!",
   "n_no2": "Good try! Look for the one that's wiggling!",
   "n_ticket": "You did it! All the cookies are ready! Here's your ticket for the next episode!",
-  "n_last": "You did it! All the cookies are ready, and you passed every game!"
+  "n_last": "You did it! All the cookies are ready, and you passed every game!",
+  "n_who": "Who says it right? Listen, then tap your friend!",
+  "n_build": "Let's build the word! Tap the blocks!",
+  "n_give": "Bami wants something! Give Bami the right one!",
+  "n_rev": "Hi hi! Let's bake today's cookies! Do you remember these words?",
+  "n_revdone": "Wow! You remembered! Come back soon for more cookies!"
 }

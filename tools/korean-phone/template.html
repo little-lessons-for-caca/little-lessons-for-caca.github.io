@@ -37,8 +37,8 @@ h1{font-weight:400;font-size:42px;line-height:1;margin:0}
 #play{justify-content:space-evenly;gap:8px}
 #shop{flex:1 1 0;height:0;min-height:0;max-height:480px;touch-action:manipulation}
 #say{cursor:pointer}
-#tray{display:flex;gap:5px;justify-content:center;flex:none;background:#c9773b;border-radius:16px;padding:7px 12px}
-#tray span{width:30px;height:30px;border-radius:50%}
+#tray{display:flex;gap:4px;justify-content:center;flex:none;max-width:100%;background:#c9773b;border-radius:16px;padding:7px 12px}
+#tray span{flex:0 1 30px;min-width:0;aspect-ratio:1;border-radius:50%}
 #tray span:empty{border:3px dashed #ffe3c4}
 #picks{display:flex;gap:16px;justify-content:center;flex:none;padding:10px 0 6px}
 .pick{width:min(27vw,21vh,150px);aspect-ratio:1;background:#fff;border-radius:50%;padding:11px;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--mint),0 8px 0 5px rgba(75,36,49,.14)}
@@ -47,6 +47,35 @@ h1{font-weight:400;font-size:42px;line-height:1;margin:0}
 #cap{flex:none;min-height:52px;text-align:center;text-wrap:balance}
 .mouth{animation:talk .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes talk{to{transform:scale(1.7,1.35)}}
+/* listen to three friends; build a word from its blocks */
+.plate{width:min(52vw,34vh,260px);aspect-ratio:1;margin:auto;padding:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 10px var(--mint)}
+#board{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#slots{display:flex;gap:10px;justify-content:center;font-size:44px;min-height:76px}
+#slots i{min-width:76px;height:76px;padding:0 10px;display:grid;place-items:center;border:4px dashed #8cc9b4;border-radius:18px;color:#a9cfc1}
+#slots i.in{background:#fff;border:4px solid var(--cocoa);color:var(--cocoa)}
+.pick.block{width:auto;min-width:min(24vw,104px);height:min(24vw,104px);aspect-ratio:auto;padding:0 12px;border-radius:24px;font-size:42px;background:var(--butter);box-shadow:0 7px 0 #d99b1f}
+.pick.block.used{visibility:hidden}
+.pick.block.bad{opacity:1;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pick.says{transform:scale(1.14);box-shadow:0 0 0 6px var(--butter),0 0 0 10px var(--cocoa)}
+i{font-style:normal} u{text-decoration:none} .lit{color:var(--berry)}
+/* today's review and the word book */
+#extra{display:flex;gap:14px;width:100%;max-width:380px}
+#extra button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;background:#fff;border-radius:22px;box-shadow:0 5px 0 rgba(75,36,49,.16);font-size:23px}
+#extra svg{width:38px;height:38px;flex:none}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;width:100%;overflow:auto;padding:4px 4px 10px}
+#grid button{background:#fff;border-radius:20px;padding:10px 6px 8px;font-size:19px;white-space:nowrap;box-shadow:0 4px 0 rgba(75,36,49,.14)}
+#grid button span{display:block;height:64px;margin-bottom:4px}
+#grid button[disabled]{opacity:.45;cursor:default}
+#word{text-align:center;gap:12px}
+#word .plate{margin:0 auto;width:min(44vw,26vh,200px)}
+#big{font-size:58px;line-height:1.1;display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+#big button{padding:0 4px}
+#big small{display:block;font:17px/1.6 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#8a5a6a}
+#tip{margin:0;max-width:34ch;font:17px/1.55 system-ui,"PingFang HK","Microsoft JhengHei",sans-serif}
+.two{display:flex;gap:14px}
+.two .big{font-size:22px;padding:10px 26px;min-height:52px}
+.plain{min-height:48px;padding:8px 26px;font-size:20px}
 /* passed */
 #pass{text-align:center}
 #pass .t{max-width:420px;height:min(190px,34vh);animation:in .7s cubic-bezier(.2,1.5,.5,1)}
@@ -64,8 +93,8 @@ details button{min-height:44px;padding:8px 16px;border-radius:12px;background:#d
 @keyframes bob{to{transform:scale(1.02,.97)}}
 @media (orientation:landscape) and (max-height:480px){
  .awning{height:16px} .screen{max-width:none;padding:8px 16px;gap:10px} h1{font-size:30px}
- #list{display:flex;gap:16px;width:100%;justify-content:center}
- #play{display:grid;grid-template:1fr auto/1fr 1fr;align-items:center;justify-items:center;gap:6px 16px} #shop{height:100%;grid-row:1/3} #cap{align-self:end;min-height:0;grid-area:2/2} #picks{grid-area:1/2;align-self:end} #tray{position:absolute;right:16px;top:22px;padding:4px 8px} #tray span{width:22px;height:22px} .pick{width:min(13vw,34vh)}
+ #list{display:flex;gap:16px;width:100%;justify-content:center} #extra button{min-height:48px} #slots i{height:56px;min-width:56px} #slots{font-size:32px;min-height:56px} #board{grid-row:1/3;height:100%} .plate{width:min(30vw,42vh)} .pick.block{width:auto;height:min(13vw,30vh)} #word .plate{display:none} #big{font-size:40px}
+ #play{display:grid;grid-template:1fr auto/1fr 1fr;align-items:center;justify-items:center;gap:6px 16px} #shop{height:100%;grid-row:1/3} #cap{align-self:end;min-height:0;grid-area:2/2} #picks{grid-area:1/2;align-self:end} #tray{position:absolute;right:16px;top:22px;padding:4px 8px} #tray span{flex-basis:22px;width:22px} .pick{width:min(13vw,34vh)}
 }
 #list{display:flex;gap:16px;width:100%;align-items:center}
 @media not all and (orientation:landscape) and (max-height:480px){#list{flex-direction:column}}
@@ -75,26 +104,29 @@ details button{min-height:44px;padding:8px 16px;border-radius:12px;background:#d
 <body>
 <div id="app">
 <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<section class="screen" id="home"><h1>Cookie Shop</h1><div id="list"></div></section>
+<section class="screen" id="home"><h1>Cookie Shop</h1><div id="list"></div><div id="extra"></div></section>
 <section class="screen" id="play" hidden>
   <svg id="shop" viewBox="0 0 500 420" role="img" aria-label="Cookie shop"></svg>
+  <div id="board" hidden></div>
   <div id="tray"></div><div id="picks"></div><div id="cap" role="status"></div>
 </section>
-<section class="screen" id="pass" hidden><h1>You did it!</h1><div id="ticket"></div><p id="ptxt"></p><button class="big" id="home2">OK</button></section>
+<section class="screen" id="book" hidden><h1>My words</h1><div id="grid"></div><button class="big" id="home3">OK</button></section>
+<section class="screen" id="word" hidden><div class="plate" id="wpic"></div><div id="big" lang="ko"></div><div id="mean"></div><div class="two"><button class="big" id="slow">慢</button><button class="big" id="fast">快</button></div><p id="tip"></p><button class="plain" id="back">返回</button></section>
+<section class="screen" id="pass" hidden><h1 id="ptitle">You did it!</h1><div id="ticket"></div><p id="ptxt"></p><button class="big" id="home2">OK</button></section>
 </div>
 <details>
   <summary>給家長</summary>
-  <p><b>玩法：</b>在電視或電腦看完一集，再用手機玩同一集的遊戲。客人說韓文，她聽完選圖。選錯不會輸，那個詞稍後會再出現，直到一次選對。</p>
-  <p><b>過關：</b>集齊所有曲奇就得到下一集的票。第一次請用這部手機掃描電視在片尾顯示的 QR code，之後過關時，只要電視仍開着網頁，就會自動解鎖並播下一集。電視當時沒有開的話，下次兩邊都開着時會補傳。連不上的話，可以在電視選上鎖的那一集，按住「確定」或滑鼠 4 秒解鎖。</p>
-  <p><b>跟着說：</b>網頁不會錄音，也不會評分。</p>
+  <p><b>怎樣算過關：</b>每集有四種題目：聽聲選圖、分辨誰說得對、用音節砌字、聽懂「＿＿ 주세요」（請給我＿＿）。選錯不會輸，但那一題稍後會再出現，直到一次答對才拿到票。</p>
+  <p><b>每日溫習：</b>學過的詞會隔 1 天再出現，記得的話，下次就隔 2、4、7、15、30 天，忘記了就由頭開始。到期時首頁會有「Today」，每次約一分鐘，分開幾天溫習比一次過玩很久有效。</p>
+  <p><b>怎樣幫忙：</b>請她一邊說一邊做動作，也可以讓她教你。不用糾正發音，你慢慢再說一次就可以。網頁不會錄音。</p>
+  <p><b>連接電視：</b>第一次用這部手機掃描電視片尾的 QR code。之後過關時，只要電視仍開着網頁，就會自動播下一集。當時沒有開的話，下次兩邊都開着時會補傳。只會傳送已過關的集數。</p>
   <p><b>詞語的來源：</b>都是該集對白中出現的詞，按 YouTube 自動字幕核對，可能有少許誤差。</p>
-  <p>進度存在這部手機，連接電視時只會把「已過關的集數」直接傳給電視。<br><button id="open">解鎖全部</button><button id="reset">重新開始</button></p>
+  <p>進度只存在這部手機。<br><button id="open">解鎖全部</button><button id="reset">重新開始</button></p>
   <p>私人製作，與 Teenieping 及其製作公司無關。語音：<a href="https://elevenlabs.io">ElevenLabs</a>。</p>
 </details>
-<script src="../korean/shop.js?v=5"></script>
+<script src="../korean/shop.js?v=6"></script>
 <script>
 const LINES = __LINES__;
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* ---- Progress goes to the TV whose QR code was scanned ---- */
 const setPassed = n => { put(PASSED, n); tellTv(); };
 const tag = /tv=(kcs[a-z0-9]{10})/.exec(location.hash);
@@ -115,21 +147,43 @@ setInterval(() => { if (!document.hidden && tries++ < 240) tellTv(); }, 8000);
 document.addEventListener('visibilitychange', () => { tries = 0; if (!document.hidden) tellTv(); });
 tellTv();
 
-function show(id) { ['home', 'play', 'pass'].forEach(s => { $(s).hidden = s !== id; }); }
+/* ---- Spaced review: each word climbs a box when remembered and goes back to the first when missed ---- */
+const BOX = 'korean-cookie-shop-words', DAYS = [1, 2, 4, 7, 15, 30];
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const words = () => { try { return JSON.parse(get(BOX)) || {}; } catch (e) { return {}; } };
+function mark(k, ok) {
+  const w = words(), b = w[k] ? (ok ? Math.min(w[k].b + 1, DAYS.length - 1) : 0) : 0;
+  w[k] = {b, d:today() + DAYS[b]}; put(BOX, JSON.stringify(w));
+}
+const known = () => [].concat(...EPISODES.slice(0, passed()).map(e => e.words));
+const due = () => { const w = words(); return known().filter(k => !w[k] || w[k].d <= today()); };
+
+function show(id) { ['home', 'play', 'book', 'word', 'pass'].forEach(s => { $(s).hidden = s !== id; }); }
 const DONE = '<svg viewBox="0 0 44 44"><path d="M8 24l10 10 18-22" stroke="#2f9e6b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function home() {
   hush(); show('home'); const p = passed();
   $('list').innerHTML = EPISODES.map((e, i) => `<button class="t ${i === p ? 'nudge' : ''}" ${i > p ? 'disabled' : ''} aria-label="Episode ${i + 1}${i > p ? ', locked' : ''}"><span class="n">${i + 1}</span><span class="c">${pic(e.cover)}</span><span class="s">${i > p ? LOCK : i < p ? DONE : 'Play'}</span></button>`).join('');
   [].forEach.call($('list').children, (b, i) => { b.onclick = () => startPlay(i); });
+  $('extra').innerHTML = p ? `${due().length ? `<button id="rev" class="nudge"><svg viewBox="0 0 100 100">${cookie(50, 50, 1)}</svg>Today</button>` : ''}<button id="bk"><svg viewBox="0 0 44 44"><path d="M22 10Q14 4 4 7v28q10-3 18 3 8-6 18-3V7q-10-3-18 3Zv28" fill="#ffd257" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></svg>My words</button>` : '';
+  if ($('rev')) $('rev').onclick = review; if ($('bk')) $('bk').onclick = book;
 }
 
 /* ---- The game ---- */
-let ep, queue, now, goal, baked, misses, locked, good;
-function startPlay(i) {
-  ep = i; const own = EPISODES[i].words, old = [].concat(...EPISODES.slice(0, i).map(e => e.words));
-  const quick = old.length ? shuffle(own).slice(0, 2).concat(shuffle(old).slice(0, 2)) : shuffle(own).slice(0, 3);
-  queue = own.map(k => ({k, story:true})).concat(shuffle(quick).map(k => ({k})));
-  goal = queue.length; baked = 0; good = 0; show('play'); round(true);
+let ep, queue, now, goal, baked, misses, locked, good, met;
+function begin(q) { queue = q; goal = q.length; baked = 0; good = 0; met = {}; show('play'); round(); }
+const buildable = ks => ks.filter(k => WORDS[k].syl.length > 1);
+function startPlay(i) { // understand it, tell it apart, put it together, use it. Old words come back in between
+  ep = i; const own = EPISODES[i].words, old = shuffle([].concat(...EPISODES.slice(0, i).map(e => e.words))), mix = shuffle(own), b = shuffle(buildable(own));
+  const q = own.map(k => ({k, type:'story'}));
+  if (old.length) q.splice(3, 0, {k:old[0], type:'quick'});
+  q.push({k:mix[0], type:'who'}, {k:mix[1], type:'who'}, {k:b[0], type:'build'}, {k:b[1], type:'build'});
+  if (old.length) q.push({k:old[1], type:'quick'});
+  EPISODES[i].please.forEach(k => q.push({k, type:'give'}));
+  begin(q);
+}
+function review() {
+  ep = -1; const types = ['quick', 'who', 'build'];
+  begin(shuffle(due()).slice(0, 6).map((k, i) => ({k, type:types[i % 3] === 'build' && WORDS[k].syl.length < 2 ? 'quick' : types[i % 3]})));
 }
 const say = k => async () => { $('cap').textContent = LINES[k]; await play(k); await wait(150); };
 const sock = `<g transform="translate(262 236) rotate(14)"><path d="M-14-66H16V-16Q18 4 40 8 52 14 44 28 34 36 8 30-14 24-14-4Z" fill="#8fc5e8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-14-50H16M-14-34H16" stroke="#fff" stroke-width="7"/><path d="M-34-50q-9-9 0-18t0-18M38-50q9-9 0-18t0-18" stroke="#78a23c" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
@@ -159,41 +213,98 @@ ${o.out || ''}
   const s = $('say'); if (s) s.onclick = () => { if (!locked) script([ko(now.k)]); };
 }
 function tray() { let h = ''; for (let i = 0; i < goal; i++) h += `<span>${i < baked ? `<svg viewBox="0 0 100 100">${cookie(50, 50, 1)}</svg>` : ''}</span>`; $('tray').innerHTML = h; }
-function round(first) {
+const INTRO = {who:'n_who', build:'n_build', give:'n_give', quick:'n_g_quick'};
+const WHO_SAYS = ['bami', 'bro', 'tori'];
+const plate = k => `<button class="plate" id="again" aria-label="Listen again">${pic(k, 'bami')}</button>`;
+function round() {
   now = queue.shift(); misses = 0; locked = false; tray();
-  const k = now.k, before = now.story ? BEFORE[k] : {};
-  const known = [].concat(...EPISODES.slice(0, ep + 1).map(e => e.words)).filter(x => x !== k);
-  scene(before);
-  $('picks').innerHTML = shuffle([k].concat(shuffle(known).slice(0, 2))).map(o => `<button class="pick" data-k="${o}" aria-label="${WORDS[o].en}">${pic(o, 'bami')}</button>`).join('');
-  [].forEach.call($('picks').children, b => { b.onclick = () => pick(b); });
-  script([...(first ? [say('n_game')] : []), say(now.story ? 'n_g_' + k : 'n_g_quick'), () => scene(Object.assign({}, before, {hide:false, bubble:'spk'})), ko(k), () => wait(500), ko(k)]);
+  const k = now.k, type = now.type, pool = [].concat(...EPISODES.slice(0, Math.max(ep + 1, passed())).map(e => e.words)).filter(x => x !== k);
+  const others = shuffle(type === 'give' ? pool.filter(x => PHRASE[x] || x === 'snow') : pool).slice(0, 2), opts = shuffle([k].concat(others));
+  const first = !met[type]; met[type] = 1;
+  const hello = ep < 0 && goal - queue.length === 1 && !baked ? [say('n_rev')] : ep >= 0 && type === 'story' && first ? [say('n_game')] : [];
+  const scenic = type === 'story' || type === 'quick' || type === 'give';
+  $('shop').style.display = scenic ? '' : 'none'; $('board').hidden = scenic; $('cap').textContent = '';
+  const picks = (ks, draw, label, cls) => {
+    $('picks').innerHTML = ks.map((o, i) => `<button class="pick ${cls || ''}" data-k="${o}" aria-label="${label(o, i)}">${draw(o, i)}</button>`).join('');
+    [].forEach.call($('picks').children, b => { b.onclick = () => pick(b); });
+  };
+  if (scenic) {
+    const before = type === 'story' ? BEFORE[k] : {}, clipName = type === 'give' ? 'kp_' : 'k_';
+    scene(before); picks(opts, o => pic(o, 'bami'), o => WORDS[o].en);
+    now.hear = [() => scene(Object.assign({}, before, {hide:false, bubble:'spk'})), () => play(clipName + k), () => wait(800), () => play(clipName + k)];
+    script([...hello, ...(type === 'story' ? [say('n_g_' + k)] : first ? [say(INTRO[type])] : []), ...now.hear]);
+  } else if (type === 'who') {
+    $('board').innerHTML = plate(k); picks(opts, (o, i) => who(WHO_SAYS[i], 'idle').replace(/^/, '<svg viewBox="0 0 200 200">') + '</svg>', (o, i) => 'Friend ' + (i + 1));
+    now.hear = [].concat(...opts.map((o, i) => [() => { [].forEach.call($('picks').children, (b, j) => b.classList.toggle('says', i === j)); }, () => play('k_' + o), () => wait(450)]), [() => { [].forEach.call($('picks').children, b => b.classList.remove('says')); }]);
+    script([...hello, ...(first ? [say(INTRO.who)] : []), ...now.hear]);
+  } else {
+    now.at = 0; $('board').innerHTML = plate(k) + `<div id="slots" lang="ko">${WORDS[k].syl.map(x => `<i>${x}</i>`).join('')}</div>`;
+    const tiles = shuffle(WORDS[k].syl.map((x, i) => i)); if (tiles.every((x, i) => x === i)) tiles.reverse();
+    picks(tiles, i => WORDS[k].syl[i], i => WORDS[k].syl[i], 'block');
+    now.hear = [() => play('k_' + k)];
+    script([...hello, ...(first ? [say(INTRO.build)] : []), ...now.hear]);
+  }
+  if ($('again')) $('again').onclick = () => { if (!locked) script(now.hear); };
 }
 function pick(b) {
+  if (locked || b.classList.contains('bad') && now.type !== 'build') return;
+  if (now.type === 'build') return put1(b);
   const k = now.k;
-  if (locked || b.classList.contains('bad')) return;
   if (b.dataset.k !== k) {
     b.classList.add('bad'); misses++;
     if (misses > 1) $('picks').querySelector(`[data-k=${k}]`).classList.add('nudge');
-    script([say(misses > 1 ? 'n_no2' : 'n_no1'), ko(k)]); return;
+    script([say(misses > 1 ? 'n_no2' : 'n_no1'), ...now.hear]); return;
   }
-  locked = true; blip(); b.classList.remove('nudge'); b.classList.add('good');
-  if (misses) queue.push({k}); else { baked++; tray(); } // a missed word comes back once the others are done
-  const after = Object.assign({}, AFTER[k], {bubble:WORDS[k].ko});
-  scene(after);
-  const turn = now.story ? [say('n_turn'), ko(k, .9), () => scene(Object.assign({speak:true}, after)), () => wait(2000), () => scene(after)] : [];
-  script([ko(k), say('n_yes' + (1 + good++ % 3)), ...turn, () => wait(400), () => { queue.length ? round() : finish(); }]);
+  b.classList.remove('nudge'); b.classList.add('good'); right();
+}
+function put1(b) { // the blocks of a word, in order
+  const k = now.k, i = +b.dataset.k;
+  if (i !== now.at) { b.classList.remove('bad'); b.offsetWidth; b.classList.add('bad'); misses++; script([() => play(`ks_${k}_${now.at}`)]); return; }
+  b.classList.add('used'); $('slots').children[i].className = 'in'; now.at++; blip(500 + 80 * i);
+  if (now.at < WORDS[k].syl.length) script([() => play(`ks_${k}_${i}`)]); else { locked = true; script([() => play(`ks_${k}_${i}`), () => wait(250), right]); }
+}
+function right() {
+  const k = now.k, type = now.type, ok = misses < (type === 'build' ? 2 : 1); locked = true; blip();
+  if (ep < 0 && !now.again) mark(k, ok);
+  if (ok) { baked++; tray(); } else queue.push({k, type, again:true}); // a missed one comes back once the others are done
+  const yes = say('n_yes' + (1 + good++ % 3)), next = [() => wait(400), () => { queue.length ? round() : finish(); }];
+  if (type === 'who' || type === 'build') return setTimeout(() => script([
+    () => { $('board').innerHTML = plate(k) + `<div id="slots" lang="ko">${WORDS[k].syl.map(x => `<i class="in">${x}</i>`).join('')}</div>`; }, () => play('k_' + k), yes, ...next]), 0);
+  const after = Object.assign({}, AFTER[k], {bubble:type === 'give' ? PHRASE[k] : WORDS[k].ko}); scene(after);
+  const turn = type === 'quick' ? [] : [say('n_turn'), () => play((type === 'give' ? 'kp_' : 'k_') + k), () => scene(Object.assign({speak:true}, after)), () => wait(2200), () => scene(after), ...(type === 'story' ? [() => play('kf_' + k), () => wait(300)] : [])];
+  script([() => play((type === 'give' ? 'kp_' : 'k_') + k), yes, ...turn, ...next]);
 }
 function finish() {
-  setPassed(Math.max(passed(), ep + 1)); const next = EPISODES[ep + 1]; show('pass');
+  show('pass'); $('ticket').style.cssText = 'width:100%;display:flex;justify-content:center';
+  if (ep < 0) {
+    onTold = () => {}; $('ptitle').textContent = 'You remembered!'; $('ptxt').textContent = '';
+    $('ticket').innerHTML = `<svg viewBox="0 0 200 200" style="height:34vh">${who('tori', 'like')}</svg>`; script([say('n_revdone')]); return;
+  }
+  EPISODES[ep].words.forEach(k => { if (!words()[k]) mark(k, true); });
+  setPassed(Math.max(passed(), ep + 1)); const next = EPISODES[ep + 1]; $('ptitle').textContent = 'You did it!';
   $('ticket').innerHTML = `<div class="t"><span class="n">${next ? ep + 2 : '★'}</span><span class="c">${pic(next ? next.cover : 'like')}</span></div>`;
-  $('ticket').style.cssText = 'width:100%;display:flex;justify-content:center';
   const won = () => { $('ptxt').textContent = !next ? 'You passed every game!' : told > ep ? `Episode ${ep + 2} is opening on the TV!` : `Episode ${ep + 2} ticket! Show it to your grown-up.`; };
   onTold = won; won();
   script([say(next ? 'n_ticket' : 'n_last')]);
 }
+/* ---- Word book: every word learned, its blocks, letters and a note for grown-ups ---- */
+const LEAD = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', VOWEL = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', TAIL = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+const letters = x => x.replace(/[^가-힣]/g, '').split('').map(c => { const n = c.charCodeAt(0) - 44032; return [LEAD[n / 588 | 0], VOWEL[(n % 588) / 28 | 0], TAIL[n % 28].trim()].filter(Boolean).join('+'); }).join(' ');
+function book() {
+  hush(); show('book'); const have = known();
+  $('grid').innerHTML = [].concat(...EPISODES.map(e => e.words)).map(k => have.includes(k) ? `<button data-k="${k}" lang="ko"><span>${pic(k)}</span>${WORDS[k].ko}</button>` : '<button disabled aria-label="Not yet"><span></span>?</button>').join('');
+  [].forEach.call($('grid').querySelectorAll('[data-k]'), b => { b.onclick = () => open1(b.dataset.k); });
+}
+function open1(k) {
+  const w = WORDS[k]; show('word'); $('wpic').innerHTML = pic(k); $('mean').textContent = w.en + ' · ' + w.zh; $('tip').textContent = w.tip;
+  $('big').innerHTML = w.syl.map(x => `<button><i>${x}</i><small>${letters(x)}</small></button>`).join('');
+  [].forEach.call($('big').children, (b, i) => { b.onclick = () => script([() => play(w.syl.length > 1 ? `ks_${k}_${i}` : 'k_' + k)]); });
+  $('slow').onclick = () => script([spell('big', k)]); $('fast').onclick = () => script([() => play('kf_' + k)]); script([spell('big', k)]);
+}
+$('home3').onclick = home; $('back').onclick = book;
 $('home2').onclick = home;
 $('open').onclick = () => { setPassed(EPISODES.length - 1); home(); };
-$('reset').onclick = () => { setPassed(0); home(); };
+$('reset').onclick = () => { put(BOX, '{}'); setPassed(0); home(); };
 home();
 </script>
 </body>

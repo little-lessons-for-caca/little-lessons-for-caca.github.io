@@ -43,7 +43,15 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
   Cue times are in `EPISODES` in `korean/shop.js`. The player must never move, resize
   or be covered while Tori talks (the owner rejected a shrinking player).
   When `shop.js` changes, raise the `?v=` number in both templates so browsers fetch the new one.
-- `korean-phone/` is where the child plays. Passing an episode unlocks the next one.
+  How a word is taught on the TV: hear it slowly (its blocks light up), say it together, "Your turn!" with a silent gap,
+  hear it at normal speed, and Tori acts it out. Later a recall cue (`ask`) shows only the picture and waits before
+  telling; some recall words from the episode before. After the episode: a quiz that answers itself, then one
+  reusable phrase (`주세요`). Recall cues must sit in a gap of about 2 seconds without dialogue.
+  Clips: `k_` slow word, `kf_` normal speed, `ks_<word>_<n>` one block, `kp_` the phrase with the word, `n_` Tori.
+- `korean-phone/` is where the child plays. Passing an episode unlocks the next one. Four kinds of round: pick the
+  picture, who says it right, build the word from its blocks, give what was asked for. A missed round comes back until
+  it is right first time. "Today" is spaced review (1, 2, 4, 7, 15, 30 days, kept in localStorage). "My words" is the
+  word book, with letters and a note (`tip`) meant for adults too.
 - Use only original characters, never artwork from the show.
 
 ## Changing a lesson
