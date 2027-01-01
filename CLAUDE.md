@@ -24,6 +24,10 @@ Lessons so far: `day-night/` (why we have day and night), `seasons/` (why Hong K
 has four seasons). The lessons share the same cast (Mimi the cat lives in Hong Kong,
 Sam the bear lives on the far side, the Sun), the same voices and the same look.
 
+`korean/` (Korean Cookie Shop) is separate on purpose: the owner asked for it not to
+follow the other lessons' look, cast or play. It embeds YouTube, so it is the one
+exception to "no external requests". Use only original characters, never artwork from the show.
+
 ## Changing a lesson
 
 1. Edit `tools/<lesson>/template.html` and/or `lines.json`.
