@@ -87,13 +87,13 @@ details button{min-height:44px;padding:8px 16px;border-radius:12px;background:#d
   <p><b>玩法：</b>在電視或電腦看完一集，再用手機玩同一集的遊戲。客人說韓文，她聽完選圖。選錯不會輸，那個詞稍後會再出現，直到一次選對。</p>
   <p><b>過關：</b>集齊所有曲奇就得到下一集的票。電視不會知道手機的進度，所以由你看到票後為她開下一集。</p>
   <p><b>跟着說：</b>網頁不會錄音，也不會評分。</p>
-  <p><b>詞語的來源：</b>按劇情和卡通常用語選出，未有逐句核對對白。</p>
+  <p><b>詞語的來源：</b>都是該集對白中出現的詞，按 YouTube 自動字幕核對，可能有少許誤差。</p>
   <p>進度只存在這部手機。<br><button id="open">解鎖全部</button><button id="reset">重新開始</button></p>
   <p>私人製作，與 Teenieping 及其製作公司無關。韓文語音：<a href="https://elevenlabs.io">ElevenLabs</a>。英文語音：Kokoro。</p>
 </details>
-<script src="../korean/shop.js"></script>
+<script src="../korean/shop.js?v=3"></script>
 <script>
-const LINES = {"n_game": "Welcome to the cookie shop! Bami only speaks Korean. Listen, and find the right picture.", "n_g_hi": "Knock knock! Someone is at the window.", "n_g_cookie": "Bami is hungry. What does Bami want?", "n_g_yum": "Bami takes a big bite!", "n_g_no": "Oh no, Tori! Is that a stinky sock in the cookie dough?", "n_g_like": "Tori made a special heart, just for Bami.", "n_g_thanks": "Tori has a present for Bami!", "n_g_sorry": "Oops! Bami broke the cookies.", "n_g_pretty": "Look! Tori is wearing a big new bow.", "n_g_friend": "Bami brought someone along today.", "n_g_go": "The cookies are all packed. Now what does Bami say?", "n_g_quick": "Listen carefully! What did Bami say?", "n_turn": "Now you say it!", "n_yes1": "Yes! You got it!", "n_yes2": "That's right!", "n_yes3": "Wow, good listening!", "n_no1": "Hmm, not that one. Listen again!", "n_no2": "Good try! Look for the one that's wiggling.", "n_ticket": "You did it! All the cookies are ready. Here's your ticket for the next episode!", "n_last": "You did it! All the cookies are ready, and you passed every game!"};
+const LINES = {"n_game": "Welcome to the cookie shop! Bami only speaks Korean. Listen, and find the right picture.", "n_g_hi": "Knock knock! Someone is at the window.", "n_g_cookie": "Bami is hungry. What does Bami want?", "n_g_snow": "Brr, it's cold today! What can Bami see?", "n_g_what": "Oh no, Tori! Is that a stinky sock in the cookie dough?", "n_g_cat": "Meow! Who is that on the counter?", "n_g_gift": "Tori has something special for Bami!", "n_g_oppa": "Look who came along with Bami today.", "n_g_hurry": "Uh oh! The cookies are getting too hot!", "n_g_bite": "Tori has a yummy snack, and Bami is so hungry.", "n_g_rain": "Drip, drop! Bami is getting wet.", "n_g_quick": "Listen carefully! What did Bami say?", "n_turn": "Now you say it!", "n_yes1": "Yes! You got it!", "n_yes2": "That's right!", "n_yes3": "Wow, good listening!", "n_no1": "Hmm, not that one. Listen again!", "n_no2": "Good try! Look for the one that's wiggling.", "n_ticket": "You did it! All the cookies are ready. Here's your ticket for the next episode!", "n_last": "You did it! All the cookies are ready, and you passed every game!"};
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* ---- Progress: how many episodes are passed, in order ---- */
 const KEY = 'korean-cookie-shop-passed';
@@ -120,26 +120,28 @@ function startPlay(i) {
 }
 const say = k => async () => { $('cap').textContent = LINES[k]; await play(k); await wait(150); };
 const sock = `<g transform="translate(262 236) rotate(14)"><path d="M-14-66H16V-16Q18 4 40 8 52 14 44 28 34 36 8 30-14 24-14-4Z" fill="#8fc5e8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-14-50H16M-14-34H16" stroke="#fff" stroke-width="7"/><path d="M-34-50q-9-9 0-18t0-18M38-50q9-9 0-18t0-18" stroke="#78a23c" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
-const heartCookie = heart(252, 300, 2, '#e3a25c');
-const crumbs = `${cookie(228, 306, .5, 1)}${cookie(286, 312, .42, 1)}<g fill="#e3a25c" stroke="${INK}" stroke-width="3"><circle cx="256" cy="322" r="5"/><circle cx="262" cy="300" r="4"/><circle cx="206" cy="324" r="4"/></g>`;
-const box = `<g stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M212 284h84l-8 50h-68Z" fill="#ff9dbd"/></g>${cookie(238, 276, .4)}${cookie(270, 274, .4)}`;
+const flakes = '<g fill="#fff"><circle cx="50" cy="160" r="7"/><circle cx="96" cy="100" r="8"/><circle cx="150" cy="130" r="7"/><circle cx="196" cy="110" r="8"/><circle cx="200" cy="200" r="7"/><circle cx="40" cy="220" r="8"/><circle cx="126" cy="84" r="6"/></g><path d="M18 322Q120 296 222 322V345H18Z" fill="#fff"/>';
+const drops = `<path d="M18 50H222V345H18Z" fill="#5d84a3" opacity=".55"/>${sky([[50, 110], [90, 80], [140, 100], [190, 90], [206, 160], [40, 180], [206, 240], [36, 250]])}`;
+const catHere = `<g transform="translate(194 236) scale(.52)">${ART.cat()}</g>`;
+const hot = `${cookie(234, 306, .55)}${cookie(276, 306, .55)}<path d="M222 268q-9-9 0-18t0-18M254 262q-9-9 0-18t0-18M286 268q-9-9 0-18t0-18" stroke="#8c7480" stroke-width="6" fill="none" stroke-linecap="round"/>`;
 const BEFORE = {
-  hi:{hide:true}, cookie:{}, yum:{prop:cookie(226, 300, .6, 1)}, no:{tori:'like', prop:sock}, like:{prop:heartCookie},
-  thanks:{prop:gift(252, 306, 1)}, sorry:{bami:'sorry', prop:crumbs}, pretty:{tori:'pretty'}, friend:{pal:true}, go:{prop:box},
+  hi:{hide:true}, cookie:{}, snow:{out:flakes}, what:{tori:'like', prop:sock}, cat:{prop:catHere},
+  gift:{prop:gift(252, 306, 1)}, oppa:{pal:true}, hurry:{prop:hot}, bite:{tori:'bite'}, rain:{out:drops, bami:'sorry'},
 };
 const AFTER = {
-  hi:{bami:'hi', tori:'hi'}, cookie:{bami:'like', prop:cookie(232, 298, .7)}, yum:{bami:'yum', tori:'like'}, no:{bami:'no', prop:sock}, like:{bami:'like', tori:'like', prop:heartCookie},
-  thanks:{bami:'thanks', tori:'like'}, sorry:{bami:'sorry', tori:'hi', prop:crumbs}, pretty:{bami:'like', tori:'pretty'}, friend:{bami:'hi', tori:'hi', pal:true}, go:{bami:'go', tori:'hi'},
+  hi:{bami:'hi', tori:'hi'}, cookie:{bami:'like', prop:cookie(246, 298, .7)}, snow:{bami:'like', tori:'hi', out:flakes}, what:{bami:'what', prop:sock}, cat:{bami:'like', tori:'hi', prop:catHere},
+  gift:{bami:'like', tori:'hi', prop:gift(252, 306, 1)}, oppa:{bami:'like', tori:'hi', pal:true}, hurry:{bami:'hurry', tori:'hurry', prop:hot}, bite:{bami:'bite', tori:'like'}, rain:{bami:'hi', tori:'hi', out:drops, prop:`<path d="M8 150Q16 74 120 72T232 150Q214 136 196 150 178 134 158 150 138 134 120 150 102 134 82 150 62 134 46 150 26 136 8 150Z" fill="#cf1f5b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`},
 };
 function scene(o) {
   const b = o.bubble;
   $('shop').innerHTML = `<defs><clipPath id="win"><path d="M18 340V140Q18 60 120 60T222 140V340Z"/></clipPath></defs>
   <path d="M18 340V140Q18 60 120 60T222 140V340Z" fill="#8fd0f2" stroke="#fff" stroke-width="14"/>
   <g clip-path="url(#win)"><path d="M18 274Q90 226 150 270T240 256V350H18Z" fill="#7cc98c"/><circle cx="60" cy="118" r="18" fill="#ffd257"/>
-  ${o.hide ? '' : o.pal ? `<g transform="translate(14 186) scale(.8)">${who('bami', o.bami || 'idle')}</g><g transform="translate(112 200) scale(.72)">${who('mint', 'hi')}</g>` : `<g transform="translate(22 148) scale(.98)">${who('bami', o.bami || 'idle')}</g>`}</g>
+${o.out || ''}
+  ${o.hide ? '' : o.pal ? `<g transform="translate(82 128) scale(1.08)">${who('bro', 'idle')}</g><g transform="translate(8 218) scale(.66)">${who('bami', o.bami || 'idle')}</g>` : `<g transform="translate(22 148) scale(.98)">${who('bami', o.bami || 'idle')}</g>`}</g>
   <g transform="translate(282 132) scale(1.05)">${who('tori', o.tori || 'idle')}</g>
   <rect x="0" y="334" width="500" height="24" rx="12" fill="#e79a5b"/><path d="M14 358H486V420H14Z" fill="#c9773b"/><path d="M14 392H486" stroke="#b56530" stroke-width="5"/>${o.prop || ''}
-  ${b ? `<g id="say" role="button" tabindex="0" aria-label="Listen again"><path d="M196 52Q196 6 282 6T368 52Q368 98 282 98 262 98 246 94L196 122 212 84Q196 72 196 52Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${b === 'spk' ? `<svg x="255" y="24" width="54" height="54" style="color:#cf1f5b">${SPK}</svg>` : `<text x="282" y="67" text-anchor="middle" font-size="44" fill="${INK}" lang="ko">${b}</text>`}</g>` : ''}
+  ${b ? `<g id="say" role="button" tabindex="0" aria-label="Listen again"><path d="M196 52Q196 6 282 6T368 52Q368 98 282 98 262 98 246 94L196 122 212 84Q196 72 196 52Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${b === 'spk' ? `<svg x="255" y="24" width="54" height="54" style="color:#cf1f5b">${SPK}</svg>` : `<text x="282" y="67" text-anchor="middle" font-size="${b.length > 4 ? 32 : 44}" fill="${INK}" lang="ko">${b}</text>`}</g>` : ''}
   ${o.speak ? `<circle class="mouth" cx="424" cy="52" r="15" fill="#ffd257" stroke="${INK}" stroke-width="6"/>` : ''}`;
   const s = $('say'); if (s) s.onclick = () => { if (!locked) script([ko(now.k)]); };
 }
@@ -149,7 +151,7 @@ function round(first) {
   const k = now.k, before = now.story ? BEFORE[k] : {};
   const known = [].concat(...EPISODES.slice(0, ep + 1).map(e => e.words)).filter(x => x !== k);
   scene(before);
-  $('picks').innerHTML = shuffle([k].concat(shuffle(known).slice(0, 2))).map(o => `<button class="pick" data-k="${o}" aria-label="${WORDS[o].en}">${pic(o, o === 'pretty' ? 'tori' : 'bami')}</button>`).join('');
+  $('picks').innerHTML = shuffle([k].concat(shuffle(known).slice(0, 2))).map(o => `<button class="pick" data-k="${o}" aria-label="${WORDS[o].en}">${pic(o, 'bami')}</button>`).join('');
   [].forEach.call($('picks').children, b => { b.onclick = () => pick(b); });
   script([...(first ? [say('n_game')] : []), say(now.story ? 'n_g_' + k : 'n_g_quick'), () => scene(Object.assign({}, before, {hide:false, bubble:'spk'})), ko(k), () => wait(500), ko(k)]);
 }

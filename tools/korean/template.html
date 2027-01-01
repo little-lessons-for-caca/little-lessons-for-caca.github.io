@@ -35,14 +35,29 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 #mouth i{width:2.4rem;height:2.4rem;border-radius:50%;background:#ffd257;box-shadow:0 0 0 .45rem #4b2431;opacity:0}
 #mouth.on i{opacity:1;animation:talk .45s ease-in-out infinite alternate}
 @keyframes talk{to{transform:scale(2,1.5)}}
-/* show: kept rendered but covered until needed, so the player is ready in time */
-#show{padding:3rem 1.5rem 0}
+/* show: the video with Tori beside it. While Tori talks, the video shrinks and Tori gets the room;
+   nothing ever covers the player. Kept rendered but hidden until needed, so the player is ready in time */
+#show{padding:0;background:#7a2f4d}
 #show.off{visibility:hidden}
-#tv{position:relative;width:83rem;height:46.700rem;border-radius:1.6rem;overflow:hidden;background:#000;flex:none}
+#tv{position:relative;width:86rem;height:48.375rem;overflow:hidden;background:#000;flex:none;border-radius:1.2rem}
 #tv iframe{display:block;width:100%;height:100%;border:0}
-#strip{width:12rem;height:46.700rem;margin-left:1.5rem;display:flex;flex-direction:column;justify-content:space-between;flex:none}
-#strip div{height:8.900rem;background:#fff;border-radius:1.600rem;padding:.6rem 0 .5rem;text-align:center;font-size:2rem;line-height:1}
-#strip svg{height:5.6rem;margin-bottom:.3rem}
+#side{width:11rem;height:48.375rem;margin-left:1rem;position:relative;flex:none}
+#cards{position:absolute;top:0;left:0;right:0}
+#cards div{height:6.9rem;margin-bottom:.45rem;background:#fff;border-radius:1.2rem;padding:.4rem 0;text-align:center;font-size:1.5rem;line-height:1.1}
+#cards svg{height:4.300rem}
+#cards .hit{background:#ffd257;transform:scale(1.08)}
+#pal{position:absolute;bottom:0;left:0;right:0;height:11rem}
+#bub{display:none}
+#show.over #pal{transform:scale(1.15);transform-origin:50% 100%}
+#show.talk #tv{width:56rem;height:31.5rem}
+#show.talk #side{width:36rem;margin-left:3rem}
+#show.talk #cards{display:none}
+#show.talk #pal{height:22rem;left:7rem;right:7rem}
+#show.talk #bub{display:block;position:absolute;left:0;right:0;bottom:24.5rem;background:#fff;border-radius:2.4rem;padding:1.6rem 2rem;text-align:center;font-size:2.3rem;line-height:1.3}
+#bub:after{content:"";position:absolute;left:50%;bottom:-1.8rem;margin-left:-1.6rem;border:1.6rem solid transparent;border-bottom:0;border-top:2rem solid #fff}
+#bub svg{height:10rem;margin-bottom:.6rem}
+#bub b{display:block;font-weight:400;font-size:5.4rem;line-height:1.15}
+#bub .say{color:#cf1f5b}
 #nope{position:absolute;top:0;left:0;right:0;bottom:0;background:#4b2431;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:2.6rem;padding:4rem}
 #nope a{color:#ffd257} #nope small{font-size:1.8rem;margin-top:1rem}
 /* goodbye */
@@ -61,7 +76,7 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 @keyframes beat{to{transform:scale(1.12)}}
 .bob{transform-box:fill-box;transform-origin:50% 100%;animation:bob 1.6s ease-in-out infinite alternate}
 @keyframes bob{to{transform:scale(1.02,.97)}}
-#strip *{animation:none}
+#cards *{animation:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -69,12 +84,12 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <section class="screen" id="home">
   <h1>Korean Cookie Shop</h1><div id="eps"></div>
-  <div id="adult">給家長：選一集後會自動播完，孩子不用操作。想跳過一段，按遙控器或鍵盤的「→」。<br>私人製作，與 Teenieping 製作公司無關。韓文語音：<a href="https://elevenlabs.io" tabindex="-1">elevenlabs.io</a></div>
+  <div id="adult">給家長：選一集後會自動播完，Tori 會在途中停下來講解，孩子不用操作。按「→」可跳過講解或影片。<br>私人製作，與 Teenieping 製作公司無關。韓文語音：<a href="https://elevenlabs.io" tabindex="-1">elevenlabs.io</a></div>
 </section>
-<section class="screen off" id="show"><div id="tv"><div id="yt"></div><div id="nope" hidden></div></div><div id="strip"></div></section>
+<section class="screen off" id="show"><div id="tv"><div id="yt"></div><div id="nope" hidden></div></div><div id="side"><div id="cards"></div><div id="bub"></div><div id="pal"></div></div></section>
 <section class="screen" id="word" hidden><div class="plate" id="wpic"></div><div class="txt"><div class="ko" id="wko" lang="ko"></div><div class="mean" id="wmean"></div><div id="mouth"><i></i></div></div></section>
 <section class="screen" id="bye" hidden><div id="row"></div><div id="phone"><img src="qr.svg" alt="little-lessons-for-caca.github.io/korean-phone"><span>Cookie shop game<br><small>用手機掃描，練習今集的詞</small></span></div></section>
-<script src="shop.js"></script>
+<script src="shop.js?v=3"></script>
 <script>
 const LINES = __LINES__;
 function fit() { document.documentElement.style.fontSize = Math.min(innerWidth, innerHeight * 16 / 9) / 100 + 'px'; }
@@ -88,31 +103,50 @@ const lit = on => () => { $('mouth').className = on ? 'on' : ''; };
 function card(k) { const w = WORDS[k]; show('word'); $('wpic').innerHTML = pic(k); $('wko').textContent = w.ko; $('wmean').textContent = w.en + ' · ' + w.zh; lit(false)(); }
 
 /* ---- One press starts an episode; everything after that runs by itself ---- */
-let ep = 0, stage = 'home';
+let ep = 0, stage = 'home', talking = false, last = 0, vol = 100;
+const E = () => EPISODES[ep];
+const tell = f => function () { try { if (player && player[f]) return player[f].apply(player, arguments); } catch (e) {} };
+const vPlay = tell('playVideo'), vPause = tell('pauseVideo'), vTime = tell('getCurrentTime'), vVol = tell('setVolume'), vGetVol = tell('getVolume');
+function look(mode, pose) { $('show').className = 'screen ' + mode; $('pal').innerHTML = pic(pose || 'idle'); }
 function start(i) {
-  ep = i; const e = EPISODES[i]; stage = 'words';
-  $('strip').innerHTML = e.words.map(k => `<div lang="ko">${pic(k)}${WORDS[k].ko}</div>`).join('');
-  loadVideo(e.video);
-  const steps = [() => card(e.words[0]), line('n_start')];
-  e.words.forEach(k => steps.push(() => card(k), ko(k), line('n_w_' + k), ko(k),
-    line('n_say'), ko(k, .8), lit(true), () => wait(2200), lit(false), ko(k), () => wait(500)));
-  steps.push(line('n_show'), startShow);
-  script(steps);
+  ep = i; stage = 'show'; last = 0; $('cards').innerHTML = '';
+  E().cues.forEach(c => clip(c.line)); E().words.forEach(k => clip('k_' + k));
+  loadVideo(E().video); show('show');
+  talk({line:E().hello, pose:'hi'});
 }
-function startShow() {
-  hush(); stage = 'show'; show('show');
-  if (player && player.playVideo) player.playVideo();
+function talk(c) { // the show waits while Tori explains
+  talking = true; vPause();
+  look('talk', c.pose || 'hi'); $('bub').textContent = LINES[c.line];
+  const w = c.word && WORDS[c.word], turn = on => () => { if (w) $('bub').innerHTML = `${pic(c.word)}<b lang="ko">${w.ko}</b><span class="${on ? 'say' : ''}">${on ? 'Say it with me!' : w.en + ' · ' + w.zh}</span>`; };
+  script([line(c.line)].concat(w ? [turn(false), ko(c.word), turn(true), ko(c.word, .8), () => wait(1300), () => addCard(c.word)] : [], [resume]));
 }
+function resume() { talking = false; look(''); vPlay(); }
+function talkOver(c) { // no pause: turn the show down, say one short thing, turn it back up
+  const v = vGetVol(); vol = v > 20 ? v : vol; vVol(15); look('over', 'hi');
+  script([line(c.line), quiet]);
+}
+function quiet() { vVol(vol); if (!talking) look(''); }
+function addCard(k) { if (!$('card_' + k)) $('cards').insertAdjacentHTML('beforeend', `<div id="card_${k}" lang="ko">${pic(k)}${WORDS[k].ko}</div>`); }
+setInterval(() => { // follow the show's clock
+  if (stage !== 'show' || talking) return;
+  const t = vTime(); if (!t) return;
+  const from = last; last = t;
+  if (t <= from || t - from > 2) return; // moved by hand: say nothing about what was skipped
+  const due = x => x > from && x <= t;
+  E().heard.forEach(h => { const c = $('card_' + h[1]); if (due(h[0]) && c) { c.className = 'hit'; setTimeout(() => { c.className = ''; }, 2500); } });
+  const c = E().cues.filter(x => due(x.t))[0];
+  if (c) { if (c.over) talkOver(c); else { vVol(vol); talk(c); } }
+}, 100);
 function after() { // the words again, then goodbye
   if (stage === 'after' || stage === 'bye') return;
-  stage = 'after'; if (player && player.pauseVideo) player.pauseVideo();
-  const ws = EPISODES[ep].words, steps = [() => card(ws[0]), line('n_after')];
+  stage = 'after'; talking = false; vVol(vol); vPause();
+  const ws = E().words, steps = [() => card(ws[0]), line('n_recap')];
   ws.forEach(k => steps.push(() => card(k), ko(k), lit(true), () => wait(1800), lit(false), ko(k)));
   steps.push(bye); script(steps);
 }
 function bye() {
   stage = 'bye'; show('bye');
-  $('row').innerHTML = EPISODES[ep].words.map(k => `<div lang="ko">${pic(k)}${WORDS[k].ko}</div>`).join('');
+  $('row').innerHTML = E().words.map(k => `<div lang="ko">${pic(k)}${WORDS[k].ko}</div>`).join('');
   script([line('n_bye')]);
 }
 
@@ -136,9 +170,9 @@ function loadVideo(id) {
   api().then(() => {
     player = new YT.Player('yt', {videoId:id, host:'https://www.youtube-nocookie.com', playerVars:{rel:0, playsinline:1, fs:0, hl:'en', origin:location.origin},
       events:{
-        onReady:() => { if (stage === 'show') player.playVideo(); },
+        onReady:() => { if (stage === 'show' && !talking) vPlay(); },
         onError:e => nope(`（YouTube 代碼 ${e.data}）`),
-        onStateChange:e => { if (e.data === 0 && stage === 'show') after(); },
+        onStateChange:e => { if (e.data === 1 && talking) vPause(); if (e.data === 0 && stage === 'show') after(); },
       }});
   }).catch(() => nope('（YouTube 未能載入）'));
 }
@@ -150,7 +184,7 @@ document.addEventListener('keydown', e => {
   if (!right && !left) return;
   e.preventDefault();
   if (stage === 'home') { const t = tiles(), i = t.indexOf(document.activeElement); t[Math.max(0, Math.min(t.length - 1, i + (right ? 1 : -1)))].focus(); }
-  else if (right) { if (stage === 'words') startShow(); else if (stage === 'show') after(); else if (stage === 'after') bye(); }
+  else if (right) { if (stage === 'show' && talking) { hush(); resume(); } else if (stage === 'show') after(); else if (stage === 'after') bye(); }
 });
 $('eps').innerHTML = EPISODES.map((e, i) => `<button class="ep"><span class="c">${pic(e.cover)}</span>Episode ${i + 1}</button>`).join('');
 tiles().forEach((b, i) => { b.onclick = () => start(i); });

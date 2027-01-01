@@ -1,23 +1,65 @@
 /* Shared by korean/ (TV and computer) and korean-phone/ (practice game). Hand-written, edit here.
-   To add an episode: add its words to WORDS, a pose for each in who(), an entry in EPISODES,
-   the clips k_<word>.mp3 (ElevenLabs) and n_w_<word>.mp3, and a scene in tools/korean-phone/template.html.
+   To add an episode:
+   1. Watch it and note when each thing happens. Pick about five words that are clearly SAID in it.
+   2. Add the words to WORDS, with a drawing for each in pic(), and clips korean/a/k_<word>.mp3 (ElevenLabs).
+   3. Add an entry to EPISODES. `heard` is when a word is said. `cues` is what Tori, the tutor, does and when:
+      {t: seconds, line}            pause the show, explain, carry on
+      {t, line, word}               pause, explain and teach the word (best just before it is said)
+      {t, line, over: true}         talk over the show with its sound turned down, for moments without dialogue
+      Put t in a gap between sentences. Lines are in tools/korean/lines.json.
+   4. Add the words' scenes to tools/korean-phone/template.html.
    Smart-TV browsers can be years old: no optional chaining, no replaceAll, no CSS aspect-ratio. */
 const WORDS = {
-  hi:     {ko:'안녕',   en:'hello',      zh:'你好'},
-  cookie: {ko:'쿠키',   en:'cookie',     zh:'曲奇'},
-  yum:    {ko:'맛있어', en:'yummy',      zh:'好吃'},
-  no:     {ko:'안 돼',  en:'no, don’t',  zh:'不可以'},
-  like:   {ko:'좋아',   en:'I like it',  zh:'喜歡'},
-  thanks: {ko:'고마워', en:'thank you',  zh:'多謝'},
-  sorry:  {ko:'미안해', en:'I’m sorry',  zh:'對不起'},
-  pretty: {ko:'예뻐',   en:'pretty',     zh:'好靚'},
-  friend: {ko:'친구',   en:'friend',     zh:'朋友'},
-  go:     {ko:'가자',   en:'let’s go',   zh:'我們走吧'},
+  hi:     {ko:'안녕하세요', en:'hello',          zh:'你好'},
+  cookie: {ko:'쿠키',       en:'cookie',         zh:'曲奇'},
+  snow:   {ko:'눈',         en:'snow',           zh:'雪'},
+  what:   {ko:'뭐야?',      en:'what’s that?',   zh:'甚麼來的？'},
+  cat:    {ko:'고양이',     en:'cat',            zh:'貓'},
+  gift:   {ko:'선물',       en:'present',        zh:'禮物'},
+  oppa:   {ko:'오빠',       en:'big brother',    zh:'哥哥'},
+  hurry:  {ko:'빨리',       en:'hurry up',       zh:'快點'},
+  bite:   {ko:'한 입만',    en:'just one bite',  zh:'一口就好'},
+  rain:   {ko:'비',         en:'rain',           zh:'雨'},
 };
-/* Videos are on the show's own channel, @teeniepingTV. */
+/* Videos are on the show's own channel, @teeniepingTV. Times are for these exact uploads. */
 const EPISODES = [
-  {video:'pglnkdt-RSk', cover:'cookie', words:['hi', 'cookie', 'yum', 'no', 'like']},          // 1화 엉망진창 쿠키 만들기
-  {video:'nFl47Dx1qco', cover:'pretty', words:['thanks', 'sorry', 'pretty', 'friend', 'go']},  // 2화 아잉핑이 너무해!
+  {video:'pglnkdt-RSk', cover:'cookie', words:['hi', 'cookie', 'snow', 'cat', 'what'], hello:'n_hi1', // 1화 엉망진창 쿠키 만들기
+    heard:[[154.9, 'hi'], [158.4, 'hi'], [266.5, 'hi'], [275.2, 'cookie'], [279.9, 'snow'], [301.3, 'what'], [429.2, 'cat'], [646.5, 'what']],
+    cues:[
+      {t:42.6,  line:'n_1a', pose:'what'},
+      {t:81.0,  line:'n_1b', pose:'like'},
+      {t:153.8, line:'n_1c', word:'hi'},
+      {t:211.5, line:'n_1d', over:true},
+      {t:250.5, line:'n_1e', over:true},
+      {t:265.2, line:'n_1f', word:'cookie'},
+      {t:283.6, line:'n_1g', word:'snow'},
+      {t:300.3, line:'n_1h', word:'what'},
+      {t:361.4, line:'n_1i', pose:'yum'},
+      {t:402.8, line:'n_1j', over:true},
+      {t:421.6, line:'n_1k', word:'cat'},
+      {t:476.0, line:'n_1l', pose:'what'},
+      {t:582.0, line:'n_1m', over:true},
+      {t:614.5, line:'n_1n', over:true},
+      {t:645.6, line:'n_1o', word:'what'},
+      {t:674.5, line:'n_1p', pose:'yum'},
+    ]},
+  {video:'nFl47Dx1qco', cover:'gift', words:['gift', 'oppa', 'hurry', 'bite', 'rain'], hello:'n_hi2', // 2화 아잉핑이 너무해!
+    heard:[[39.1, 'gift'], [109.0, 'oppa'], [186.2, 'hurry'], [492.6, 'bite'], [675.6, 'rain']],
+    cues:[
+      {t:36.2,  line:'n_2a', word:'gift'},
+      {t:72.2,  line:'n_2b', pose:'like'},
+      {t:107.4, line:'n_2c', word:'oppa'},
+      {t:150.2, line:'n_2d', over:true},
+      {t:185.8, line:'n_2e', word:'hurry'},
+      {t:248.5, line:'n_2f', over:true},
+      {t:320.4, line:'n_2g', pose:'yum'},
+      {t:429.3, line:'n_2h', pose:'sorry'},
+      {t:490.5, line:'n_2i', word:'bite'},
+      {t:572.9, line:'n_2j', over:true},
+      {t:624.6, line:'n_2k', over:true},
+      {t:636.0, line:'n_2l', pose:'sorry'},
+      {t:674.9, line:'n_2m', word:'rain'},
+    ]},
 ];
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -28,11 +70,9 @@ const arm = (d, c) => `<path d="${d}" stroke="${INK}" stroke-width="27" fill="no
 const heart = (x, y, s, f = '#cf1f5b') => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 9C-26-9-13-28 0-14 13-28 26-9 0 9Z" fill="${f}" stroke="${INK}" stroke-width="${4 / s}" stroke-linejoin="round"/>`;
 const cookie = (x, y, s, bite) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="${bite ? 'M30-34C12-50-22-48-38-26-54 0-44 32-14 43 14 52 46 34 46 4 34 8 28-2 32-10 20-14 22-28 30-34Z' : 'M0-46C28-48 47-26 46 0 47 28 26 47 0 46-27 47-47 27-46 0-47-27-27-46 0-46Z'}" fill="#e3a25c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-30-10Q-24-32-4-34" stroke="#f6c98d" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="${INK}"><circle cx="-14" cy="-12" r="7"/><circle cx="10" cy="-20" r="6"/><circle cx="2" cy="10" r="7"/><circle cx="-24" cy="14" r="5"/><circle cx="20" cy="24" r="6"/></g></g>`;
 const gift = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="5" stroke-linejoin="round"><rect x="-30" y="-18" width="60" height="44" rx="5" fill="#8fc5e8"/><path d="M0-18V26" stroke="#fff" stroke-width="10"/><path d="M0-18C-30-20-30-48-12-44-2-42 0-28 0-18 0-28 2-42 12-44 30-48 30-20 0-18Z" fill="#ffd257"/></g>`;
-const bow = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#ff7fb0" stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M0 0C-20-30-54-30-52-2-54 28-20 26 0 0ZM0 0C20-30 54-30 52-2 54 28 20 26 0 0Z"/><circle r="11" fill="#cf1f5b"/></g>`;
-const star = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-15Q3-3 15 0 3 3 0 15-3 3-15 0-3-3 0-15Z"/>`;
 const WHO = {
   tori: {body:'#ffe3ac', arm:'#ffe3ac', hat:`<path d="M66 46C44 40 48 12 72 18 80-2 120-2 128 18 152 12 156 40 134 46L131 62H69Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M69 62Q100 70 131 62" stroke="${INK}" stroke-width="5" fill="none"/>`},
-  mint: {body:'#8ed8c0', arm:'#8ed8c0', hat:`<path d="M78 48C66 20 72 6 82 8 94 12 94 30 92 46M108 46C106 30 106 12 118 8 128 6 134 20 122 48" fill="#8ed8c0" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`},
+  bro: {body:'#8a5bb0', arm:'#8a5bb0', face:'#f7cfa5', hat:`<path d="M58 52Q62 16 102 16T142 52Z" fill="#4aa8dd" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M54 54Q100 40 172 56" stroke="${INK}" stroke-width="11" fill="none" stroke-linecap="round"/>`},
   bami: {body:'#a9573a', arm:'#a9573a', hat:`<path d="M100 44Q96 24 108 12" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M107 20C120 4 138 8 144 18 132 32 116 32 107 20Z" fill="#5fb878" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`, face:'#f7cfa5'},
 };
 function who(name, pose) {
@@ -47,20 +87,27 @@ function who(name, pose) {
     yum:{face:happy + `<path d="M84 115q16 14 32 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M102 121q1 17 11 15t3-20" fill="#ff7d9c" stroke="${INK}" stroke-width="4"/><g fill="#e3a25c" stroke="${INK}" stroke-width="2.5"><circle cx="76" cy="130" r="4"/><circle cx="127" cy="131" r="4"/><circle cx="86" cy="139" r="3"/></g>`, arms:arm('M46 138Q30 128 51 117', c) + `<g class="beat">${cookie(166, 128, .52, 1)}</g>` + arm('M150 148Q160 156 168 148', c)},
     no:{face:`<g fill="${INK}"><circle cx="79" cy="104" r="8"/><circle cx="121" cy="104" r="8"/></g><path d="M66 87l24 8M134 87l-24 8" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><ellipse cx="100" cy="122" rx="8" ry="6" fill="#cf1f5b" stroke="${INK}" stroke-width="4"/>`, arms:`<g class="beat">${arm('M50 172Q70 168 132 128', c)}${arm('M150 172Q130 168 68 128', c)}</g>`},
     like:{face:happy + laugh, arms:arm('M48 128Q18 104 42 66', c) + arm('M152 128Q182 104 158 66', c) + `<g class="beat">${heart(28, 44, .9)}${heart(172, 44, .9)}</g>`},
-    thanks:{face:happy + smile, arms:`<g class="beat">${gift(100, 158, .9)}</g>` + arm('M48 136Q46 160 66 164', c) + arm('M152 136Q154 160 134 164', c)},
     sorry:{face:`<path d="M66 92l20-7M134 92l-20-7" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><g fill="${INK}"><ellipse cx="79" cy="106" rx="8" ry="9"/><ellipse cx="121" cy="106" rx="8" ry="9"/></g><path d="M91 128q9-9 18 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M134 112q-11 17 0 19 11-2 0-19Z" fill="#6cc3f0" stroke="${INK}" stroke-width="3.5"/>`, arms:arm('M48 138Q62 166 94 156', c) + arm('M152 138Q138 166 106 156', c)},
-    pretty:{face:happy + laugh, arms:arm('M46 140Q28 128 52 122', c) + arm('M154 140Q172 128 148 122', c), top:bow(100, name === 'tori' ? 58 : 46, 1) + `<g class="beat" fill="#ffd257" stroke="${INK}" stroke-width="4" stroke-linejoin="round">${star(20, 70, 1)}${star(182, 62, 1.2)}${star(178, 160, .8)}</g>`},
-    go:{face:open + laugh, arms:arm('M46 132Q26 140 24 122', c) + `<g class="wave"><path d="M172 112V18" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M172 20L222 36 172 54Z" fill="#cf1f5b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${arm('M152 130Q170 128 172 108', c)}</g>`, under:`<path d="M2 120h22M-6 146h28M4 172h22" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`},
+    what:{face:`<g fill="${INK}"><circle cx="79" cy="104" r="9"/><circle cx="121" cy="104" r="9"/></g><g fill="#fff"><circle cx="82" cy="100" r="3"/><circle cx="124" cy="100" r="3"/></g><path d="M68 84q10-8 20-3M134 78l-20 4" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="125" rx="7" ry="8" fill="#cf1f5b" stroke="${INK}" stroke-width="4"/>`, arms:arm('M48 138Q24 136 20 116', c) + arm('M152 138Q176 136 180 116', c), top:`<g class="beat"><path d="M168 42Q166 20 184 20T200 38Q200 50 186 56V66" stroke="${INK}" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M168 42Q166 20 184 20T200 38Q200 50 186 56V66" stroke="#ffd257" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="186" cy="88" r="8" fill="#ffd257" stroke="${INK}" stroke-width="4.5"/></g>`},
+    hurry:{face:open + laugh, arms:arm('M46 132Q24 138 20 116', c) + arm('M152 134Q178 140 182 118', c), under:`<path d="M-10 92h26M-22 122h30M-16 152h30" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><g fill="#6cc3f0" stroke="${INK}" stroke-width="3.5"><path d="M34 46q-15 3-12 14 11 4 12-14ZM22 74q-13 0-12 10 9 5 12-10Z"/></g>`},
+    bite:{face:happy + `<path d="M82 114h36q0 26-18 26t-18-26Z" fill="#cf1f5b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`, arms:arm('M48 138Q24 138 34 158', c) + `<path d="M176 176V112" stroke="#fff" stroke-width="9"/><path d="M171 176V112M181 176V112" stroke="${INK}" stroke-width="3.5"/><g class="beat"><path d="M150 108C130 104 132 80 148 78 148 58 176 52 186 66 208 62 218 86 204 98 202 116 170 120 150 108Z" fill="#ffb0cd" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>` + arm('M152 142Q166 158 176 148', c)},
   }[pose];
   return `${P.under || ''}<g class="bob"><path d="M76 184v8M124 184v8" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M100 44C146 44 166 82 164 124 163 166 138 186 100 186 62 186 37 166 36 124 34 82 54 44 100 44Z" fill="${w.body}" stroke="${INK}" stroke-width="5"/>${w.face ? `<path d="M100 72C136 70 148 92 146 116 144 140 126 150 100 150 74 150 56 140 54 116 52 92 64 70 100 72Z" fill="${w.face}"/>` : ''}${w.hat}<g fill="#ff8fa3" opacity=".75"><ellipse cx="62" cy="119" rx="9" ry="6"/><ellipse cx="138" cy="119" rx="9" ry="6"/></g>${P.face}${P.arms}${P.top || ''}</g>`;
 }
 const SPK = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 10v8h5l7 6V4L8 10Z" fill="currentColor"/><path d="M19 9q4 5 0 10M22.500 5.500q7 8.500 0 17" stroke="currentColor" stroke-width="2.600" fill="none" stroke-linecap="round"/></svg>';
 
+const sky = drops => `<g stroke="#4aa8dd" stroke-width="7" stroke-linecap="round">${drops.map(d => `<path d="M${d[0]} ${d[1]}l-5 15"/>`).join('')}</g>`;
+const ART = {
+  cookie:() => cookie(100, 100, 1.75),
+  gift:() => gift(100, 114, 2.5),
+  snow:() => `<g fill="#6cc3f0"><circle cx="22" cy="40" r="8"/><circle cx="176" cy="30" r="7"/><circle cx="34" cy="106" r="6"/><circle cx="182" cy="92" r="8"/><circle cx="52" cy="12" r="6"/><circle cx="14" cy="164" r="7"/></g><g stroke="${INK}" stroke-width="5" stroke-linejoin="round"><circle cx="100" cy="142" r="50" fill="#fff"/><circle cx="100" cy="70" r="36" fill="#fff"/><path d="M66 92q34 22 68 0l4 14q-38 22-76 0Z" fill="#cf1f5b"/><path d="M100 72l30 7-30 7Z" fill="#ff9d3c"/></g><g fill="${INK}"><circle cx="88" cy="62" r="5"/><circle cx="112" cy="62" r="5"/><circle cx="100" cy="130" r="5"/><circle cx="100" cy="154" r="5"/></g><path d="M52 136L22 116M148 136l30-20" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`,
+  cat:() => `<path d="M150 168q40-4 34-44-3-14 10-16" stroke="${INK}" stroke-width="25" fill="none" stroke-linecap="round"/><path d="M150 168q40-4 34-44-3-14 10-16" stroke="#ffb45e" stroke-width="15" fill="none" stroke-linecap="round"/><g stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M56 190Q44 120 100 118T144 190Z" fill="#ffb45e"/><path d="M42 74L36 18 74 38Q100 30 126 38L164 18 158 74Q166 132 100 132T42 74Z" fill="#ffb45e"/><path d="M84 190q-4-30 16-32 20 2 16 32Z" fill="#fff"/></g><path d="M100 38v18M84 40l3 13M116 40l-3 13" stroke="#d9772b" stroke-width="6" stroke-linecap="round"/><g fill="${INK}"><ellipse cx="76" cy="80" rx="8" ry="10"/><ellipse cx="124" cy="80" rx="8" ry="10"/><path d="M93 94h14l-7 8Z"/></g><g fill="#fff"><circle cx="79" cy="76" r="3"/><circle cx="127" cy="76" r="3"/></g><path d="M86 108q7 8 14-3 7 11 14 3M28 88l26 4M26 106l28-4M172 88l-26 4M174 106l-28-4" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  oppa:n => `<g transform="translate(58 0) scale(.98)">${who('bro', 'idle')}</g><g transform="translate(-16 72) scale(.62)">${who(n, 'like')}</g>`,
+  rain:n => `${sky([[16, 60], [30, 120], [184, 70], [176, 130], [8, 170], [190, 176]])}<g transform="translate(32 74) scale(.62)">${who(n, 'idle')}</g><path d="M136 176V40" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M14 78Q24 10 100 8T186 78Q172 64 157 78 143 62 128 78 114 62 100 78 86 62 72 78 57 62 43 78 28 64 14 78Z" fill="#cf1f5b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`,
+};
 function pic(key, name) {
-  const art = key === 'cookie' ? cookie(100, 100, 1.75)
-    : key === 'friend' ? `<g transform="translate(-14 44) scale(.74)">${who(name || 'tori', 'idle')}</g><g transform="translate(74 44) scale(.74)">${who('mint', 'hi')}</g>${heart(100, 34, .8)}`
-    : who(name || 'tori', key);
-  return `<svg viewBox="${key === 'go' ? '-10 0 236 200' : '0 0 200 200'}" aria-hidden="true">${art}</svg>`;
+  name = name || 'tori';
+  return `<svg viewBox="${key === 'hurry' ? '-22 0 222 200' : '0 0 200 200'}" aria-hidden="true">${ART[key] ? ART[key](name) : who(name, key)}</svg>`;
 }
 
 /* ---- Sound. A new scene bumps `run`, which silences and ends the old one. ---- */
