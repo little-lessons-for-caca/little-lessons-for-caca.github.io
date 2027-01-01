@@ -33,10 +33,9 @@ h1{font-weight:400;font-size:6.4rem;line-height:1;margin:0 0 3.5rem}
 @keyframes no{25%{transform:translateX(-.8rem)}75%{transform:translateX(.8rem)}}
 .ep .bar{position:absolute;left:3rem;right:3rem;bottom:.7rem;height:.7rem;border-radius:1rem;overflow:hidden}
 .ep .bar i{display:block;height:100%;width:0;background:#cf1f5b;border-radius:1rem}
-.ep .bar.go i{width:100%;transition:width 20s linear!important}
-#any{height:4rem;margin-top:2.6rem;font-size:3rem;display:flex;align-items:center;visibility:hidden}
-#any svg{width:4rem;height:4rem;margin-right:1.2rem;color:#cf1f5b}
-#any.on{visibility:visible;animation:beat .7s ease-in-out infinite alternate}
+.ep .bar.go i{width:100%;transition:width 8s linear!important}
+#any{position:fixed;left:50%;bottom:1.6rem;z-index:5;transform:translateX(-50%);display:flex;align-items:center;padding:1rem 2.6rem;background:#ffd257;border-radius:3rem;font-size:2.8rem;white-space:nowrap}
+#any svg{width:3.6rem;height:3.6rem;margin-right:1.2rem;color:#cf1f5b}
 /* Tori says hello while the show gets going behind the scenes, past YouTube's opening title */
 #hello{flex-direction:column}
 #hello .p{width:30rem;height:27rem}
@@ -55,9 +54,9 @@ i.lit{color:#cf1f5b}
 .dots s{display:inline-block;width:.5em;height:.5em;margin:.45em .25em;border-radius:50%;background:#cf1f5b;animation:dot .9s ease-in-out infinite alternate}
 .dots s:nth-child(2){animation-delay:.3s} .dots s:nth-child(3){animation-delay:.6s}
 @keyframes dot{from{opacity:.2}}
-/* show: the video never moves, resizes or gets covered. Tori sits beside it the whole time and talks in
-   a bubble above; words already met collect in the row below. Kept rendered but hidden until needed,
-   so the player is ready in time */
+/* show: the video never moves or resizes. Tori sits beside it and talks in a bubble; words already met collect in the
+   row below. A word lesson pulls down the shop's shutter (#tale) in front of the picture, and the show waits behind it.
+   Kept rendered but hidden until needed, so the player is ready in time */
 #show{padding:0;background:#33264f}
 #night{position:absolute;left:0;top:0;width:100%;height:100%}
 #show.off{visibility:hidden}
@@ -65,6 +64,15 @@ i.lit{color:#cf1f5b}
 #tv{position:absolute;left:0;top:0;width:78rem;height:43.875rem;overflow:hidden;background:#000;border-radius:1.2rem}
 #tv iframe{display:block;width:100%;height:100%;border:0;pointer-events:none} /* no mouse: hovering would bring up YouTube's buttons */
 #tv.stuck iframe{pointer-events:auto} /* unless it does not move: perhaps an advert that has to be skipped */
+#tale{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:3rem;background:#d3f1e6 linear-gradient(#bfe8d9 .3rem,transparent .3rem) 0 0/6.4rem 6.4rem;border-bottom:1.2rem solid #cf1f5b;transform:translateY(-103%);transition:transform .35s ease-in-out}
+#tale.on{transform:none}
+#tale .plate{width:22rem;height:22rem;padding:2.8rem;margin:0 0 2.6rem}
+#tale b{display:block;font-weight:400;font-size:7.6rem;line-height:1.15;white-space:nowrap}
+#tale em{font-style:normal;color:#cf1f5b}
+#tale p{margin:0;max-width:62rem;min-height:3.8rem}
+#keys{position:absolute;right:.5rem;top:4.2rem;width:18rem;display:flex;justify-content:space-between;opacity:.75}
+#keys button{width:5.4rem;height:4.4rem;padding:.6rem;background:rgba(255,255,255,.14);border-radius:1.4rem;color:#fff;outline:0}
+#keys button:hover{background:rgba(255,255,255,.3)}
 #vol{position:absolute;right:.5rem;top:.3rem;width:18rem;height:3.6rem;display:flex;align-items:center;opacity:.75}
 #vol button{width:3.6rem;height:3.6rem;padding:0;background:none;color:#fff;font-size:3.4rem;line-height:3.2rem;outline:0}
 #vol span{width:2.6rem;height:2.6rem;color:#fff;margin-right:.3rem}
@@ -79,10 +87,9 @@ i.lit{color:#cf1f5b}
 #bub{position:absolute;right:0;bottom:20.5rem;width:19rem;background:#fff;border-radius:2rem;padding:1.3rem 1.2rem;text-align:center;font-size:2.05rem;line-height:1.3;opacity:0}
 .talk #bub{opacity:1}
 #bub:after{content:"";position:absolute;left:50%;bottom:-1.6rem;margin-left:-1.4rem;border:1.4rem solid transparent;border-bottom:0;border-top:1.8rem solid #fff}
-#bub svg{height:12rem;margin-bottom:.6rem}
+#bub svg{height:10rem;margin-bottom:.6rem}
 #bub b{display:block;font-weight:400;font-size:4.2rem;line-height:1.2;white-space:nowrap}
 #bub b.long{font-size:3.3rem}
-#bub em{font-style:normal;color:#cf1f5b}
 #nope{position:absolute;top:0;left:0;right:0;bottom:0;background:#4b2431;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:2.6rem;padding:4rem}
 #nope a{color:#ffd257} #nope small{font-size:1.8rem;margin-top:1rem}
 /* goodbye */
@@ -108,23 +115,24 @@ i.lit{color:#cf1f5b}
 <body>
 <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <section class="screen" id="home">
-  <h1>Korean Cookie Shop</h1><div id="eps"></div><div id="any"></div>
-  <div id="adult">給家長：「↑」「↓」音量 · 「→」跳過 · 按住上鎖的一集 4 秒可解鎖<br>私人製作，與 Teenieping 製作公司無關 · 語音：<a href="https://elevenlabs.io" tabindex="-1">elevenlabs.io</a></div>
+  <h1>Korean Cookie Shop</h1><div id="eps"></div>
+  <div id="adult">給家長：「OK」暫停 · 「←」「→」後退／前進 10 秒 · 「↑」「↓」音量 · 按住上鎖的一集 4 秒可解鎖<br>私人製作，與 Teenieping 製作公司無關 · 語音：<a href="https://elevenlabs.io" tabindex="-1">elevenlabs.io</a></div>
 </section>
 <section class="screen off" id="show"><svg id="night" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
   <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset=".6" stop-color="#553463"/><stop offset="1" stop-color="#8a4a69"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".3"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs>
   <path d="M0 0H1600V900H0Z" fill="url(#dusk)"/>
-  <circle cx="1490" cy="96" r="150" fill="url(#glow)"/><path d="M1504 54A46 46 0 1 0 1536 122 38 38 0 0 1 1504 54Z" fill="#f3dfae" opacity=".75"/>
+  <g transform="translate(-30 150)"><circle cx="1490" cy="96" r="150" fill="url(#glow)"/><path d="M1504 54A46 46 0 1 0 1536 122 38 38 0 0 1 1504 54Z" fill="#f3dfae" opacity=".75"/></g>
   <g fill="#fff" opacity=".38"><circle cx="1330" cy="60" r="2.500"/><circle cx="1392" cy="150" r="2"/><circle cx="1352" cy="250" r="2.500"/><circle cx="1570" cy="210" r="2.500"/><circle cx="1440" cy="226" r="2"/><circle cx="1545" cy="330" r="2"/><circle cx="1318" cy="370" r="2"/><circle cx="1400" cy="40" r="1.800"/></g>
   <g fill="#5d3a68"><path d="M1262 900V560l60-54 60 54v340Z"/><path d="M1376 900V620h86v280Z"/><path d="M1366 624q53-52 106 0Z"/><path d="M1456 900V530l74-66 74 66v370Z"/></g>
   <g fill="#f0c27e" opacity=".28"><rect x="1300" y="580" width="18" height="26" rx="9"/><rect x="1332" y="580" width="18" height="26" rx="9"/><rect x="1492" y="556" width="20" height="30" rx="10"/><rect x="1546" y="556" width="20" height="30" rx="10"/><rect x="1410" y="650" width="18" height="26" rx="9"/></g>
   <path d="M0 800Q400 740 800 790T1600 760V900H0Z" fill="#6c3c60"/><path d="M0 850Q500 800 1000 846T1600 826V900H0Z" fill="#7d4565"/>
   <ellipse cx="1444" cy="868" rx="130" ry="17" fill="#3d2547" opacity=".4"/>
-  </svg><div id="stage"><div id="tv"><div id="yt"></div><div id="nope" hidden></div></div><div id="cards"></div><div id="bub"></div><div id="pal"></div><div id="vol"><span id="spk"></span><button id="down" tabindex="-1" aria-label="Quieter">−</button><div><i id="lvl"></i></div><button id="up" tabindex="-1" aria-label="Louder">+</button></div></div></section>
+  </svg><div id="stage"><div id="tv"><div id="yt"></div><div id="tale"></div><div id="nope" hidden></div></div><div id="cards"></div><div id="bub"></div><div id="pal"></div><div id="keys"><button id="back" tabindex="-1" aria-label="Back 10 seconds"></button><button id="hold" tabindex="-1" aria-label="Pause or play"></button><button id="on" tabindex="-1" aria-label="Forward 10 seconds"></button></div><div id="vol"><span id="spk"></span><button id="down" tabindex="-1" aria-label="Quieter">−</button><div><i id="lvl"></i></div><button id="up" tabindex="-1" aria-label="Louder">+</button></div></div></section>
+<div id="any" hidden></div>
 <section class="screen" id="hello" hidden><div id="hi"></div><div class="p" id="hip"></div></section>
 <section class="screen" id="quiz" hidden><div id="plates"></div><div id="says"></div></section>
 <section class="screen" id="bye" hidden><div id="row"></div><div id="phone"><span id="qr"></span><span>Cookie shop game<br><small id="ask"></small></span></div></section>
-<script src="shop.js?v=6"></script>
+<script src="shop.js?v=7"></script>
 <script>
 const LINES = __LINES__;
 function fit() { document.documentElement.style.fontSize = Math.min(innerWidth, innerHeight * 16 / 9) / 100 + 'px'; }
@@ -135,14 +143,18 @@ function show(id) {
 }
 const line = k => async () => { await play(k); await wait(250); };
 /* ---- One press starts an episode; everything after that runs by itself ---- */
-let ep = 0, stage = 'home', talking = false, last = 0;
+let ep = 0, stage = 'home', last = 0;
 const E = () => EPISODES[ep];
 const tell = f => function () { try { if (player && player[f]) return player[f].apply(player, arguments); } catch (e) {} };
-const vPlay = tell('playVideo'), vPause = tell('pauseVideo'), vTime = tell('getCurrentTime'), vSetVol = tell('setVolume'), vLong = tell('getDuration'), vRate = tell('setPlaybackRate'), vGetRate = tell('getPlaybackRate');
+const vPlay = tell('playVideo'), vPause = tell('pauseVideo'), vTime = tell('getCurrentTime'), vSetVol = tell('setVolume'), vLong = tell('getDuration'), vState = tell('getPlayerState'), vRate = tell('setPlaybackRate'), vSeek = tell('seekTo');
 function look(mode, pose) { $('show').className = 'screen ' + mode; $('pal').innerHTML = pic(pose || 'idle'); }
+/* Browsers refuse sound until somebody has pressed something on the page, and a page cannot get round that. So nobody has
+   to press to START: the show then runs silently with Tori's words written out, and the first press of anything adds the sound. */
+let silent = false;
+function setSilent(on) { silent = on; $('any').hidden = !on; $('any').innerHTML = SPK + 'Press any button for sound'; }
 /* Our own volume, for the show and for Tori. duck: how much of it the show gets right now */
 let vol = get('korean-cookie-shop-volume') === undefined ? 100 : +get('korean-cookie-shop-volume'), duck = 1;
-function vVol(d) { duck = d; vSetVol(Math.round(vol * d)); }
+function vVol(d) { duck = d; vSetVol(Math.round(vol * d)); tell(silent || !d ? 'mute' : 'unMute')(); }
 function setVol(v) {
   vol = Math.max(0, Math.min(100, v)); put('korean-cookie-shop-volume', vol); volume = vol / 100; if (current) current.volume = volume;
   vVol(duck); $('lvl').style.width = vol + '%'; $('spk').style.opacity = vol ? 1 : .35;
@@ -152,9 +164,9 @@ $('spk').innerHTML = SPK; $('up').onclick = () => setVol(vol + 10); $('down').on
 /* The show starts silently, in slow motion and out of sight while Tori says hello, because YouTube writes the title
    over the first three seconds and nothing can switch that off. */
 let greeted = false, since = 0;
-function start(i) {
+function start(i, quietly) {
   if (i > passed()) return;
-  clearTimeout(soon); ep = i; stage = 'hello'; last = 0; greeted = false; since = 0; talking = false; moved = [0, 0];
+  setSilent(!!quietly); clearTimeout(soon); drop(); ep = i; stage = 'hello'; last = 0; greeted = false; since = 0; moved = [0, 0];
   $('cards').innerHTML = EPISODES[i].words.map(k => `<div id="card_${k}" lang="ko"></div>`).join('');
   E().cues.forEach(c => { clip(c.line); if (c.ask) clip('k_' + c.ask); }); E().words.forEach(k => { clip('k_' + k); clip('kf_' + k); });
   look(''); show('hello'); $('hi').textContent = LINES[E().hello]; $('hip').innerHTML = pic('hi'); duck = 0;
@@ -165,51 +177,81 @@ function reveal(now) { // the show is on and its title is gone (now: do not wait
   if (stage !== 'hello' || !(now || greeted && since && Date.now() - since > 4200)) return;
   hush(); stage = 'show'; last = vTime() || 0; show('show'); vRate(1); vVol(1); vPlay();
 }
-/* While Tori explains, the show creeps along silently at quarter speed. It is not paused, because YouTube
-   draws its title, buttons and suggestions over the picture after every pause. */
-const SLOW = .25, TURN = 1700, THINK = 2300, DOTS = '<span class="dots"><s></s><s></s><s></s></span>';
-const secs = k => clip(k).duration || (k[0] === 'k' ? 1 : 4);
-const lead = c => c.over ? 0 : SLOW * (secs(c.line) + .3 + (c.word ? secs('k_' + c.word) * 2.11 + secs('kf_' + c.word) + 1.1 + TURN / 1000 : c.ask ? secs('k_' + c.ask) + .9 + THINK / 1000 : 0));
-function talk(c) {
-  talking = true;
-  vVol(0); vRate(SLOW);
-  setTimeout(() => { if (talking && vGetRate() !== SLOW) vPause(); }, 400); // a browser that cannot do slow motion
-  look('talk', c.ask ? 'what' : c.pose || 'hi'); $('bub').textContent = LINES[c.line];
-  const k = c.word || c.ask, w = WORDS[k];
-  // the word in a bubble, Tori acting it out; then what the child is to do
-  const bub = (ko, below) => () => { $('pal').innerHTML = pic(ko ? w.do : 'what'); $('bub').innerHTML = `${pic(k)}<b lang="ko" class="${w.ko.length > 4 ? 'long' : ''}">${ko ? blocks(k) : '?'}</b><span>${below}</span>`; };
-  const mean = w && w.en + ' · ' + w.zh;
-  const steps = c.word ? [bub(1, mean), spell('bub', k), bub(1, '<em>Say it with me!</em>'), spell('bub', k, .9), bub(1, '<em>Your turn!</em> ' + DOTS), () => wait(TURN), bub(1, mean), () => play('kf_' + k), () => wait(300)]
-    : c.ask ? [bub(0, DOTS), () => wait(THINK), bub(1, mean), spell('bub', k), () => wait(500)] : [];
-  script([line(c.line)].concat(steps, k ? [() => addCard(k)] : [], [resume]));
+/* ---- The shutter. YouTube draws its title and buttons over the picture for about 3 seconds after every pause or seek.
+   So whenever the show stops, the shutter is down; before it goes up the show has already been running silently behind
+   it, from RUN seconds earlier, and the shutter opens exactly where the show was left. Nothing is missed or seen twice. */
+const RUN = 3.6, TURN = 1700, THINK = 2300, DOTS = '<span class="dots"><s></s><s></s><s></s></span>';
+let held = false, at = 0, rolling = 0, ran = 0, paused = false, lesson = null, busy = false, soonRoll;
+const tale = html => { $('tale').innerHTML = html; };
+function hold(t) { // shutter down; the show will go on from t
+  if (held) return; held = true; at = t; rolling = 0; vVol(0); $('tale').className = 'on';
+  setTimeout(() => { if (held && !rolling) vPause(); }, 350);
 }
-function resume() { talking = false; look(''); vRate(1); vVol(1); vPlay(); }
-function talkOver(c) { // no pause: turn the show down, say one short thing, turn it back up
-  vVol(.15); look('talk', 'hi'); $('bub').textContent = LINES[c.line];
-  script([line(c.line), quiet]);
+function roll(need) { // need: seconds until the shutter may open
+  if (!held || paused) return; rolling = Date.now(); ran = 0; vVol(0); vSeek(Math.max(0, at - Math.max(RUN, need || 0)), true); vPlay();
 }
-function quiet() { vVol(1); if (!talking) look(''); }
+function lift() {
+  if (!rolling) return; const t = vTime();
+  if (!ran && vState() === 1) ran = Date.now();
+  if (busy) return;
+  if (ran && Date.now() - ran > 3300 && t >= at || Date.now() - rolling > 15000) { drop(); last = Math.max(at, t); vVol(1); look(''); } // 15 s: an advert, perhaps
+}
+function drop() { clearTimeout(soonRoll); held = paused = busy = false; rolling = 0; lesson = null; $('tale').className = ''; keys(); }
+/* A word lesson: the shop's shutter comes down with a big picture on it, and the show waits */
+function teach(c) {
+  const k = c.word, w = WORDS[k]; hold(c.t + .05); lesson = c; busy = true; look('', c.pose || 'hi');
+  const card = (ko, below) => () => tale(`<div class="plate">${pic(k)}</div>${ko ? `<b lang="ko">${blocks(k)}</b>` : ''}<p>${below}</p>`), mean = w.en + ' · ' + w.zh;
+  script([card(0, LINES[c.line]), () => wait(350), line(c.line), () => { $('pal').innerHTML = pic(w.do); }, card(1, mean), spell('tale', k), card(1, '<em>Say it with me!</em>'), spell('tale', k, .9),
+    () => roll(TURN / 1000 + (clip('kf_' + k).duration || 1.5) + .8), card(1, '<em>Your turn!</em> ' + DOTS), () => wait(TURN), card(1, mean), () => play('kf_' + k), () => wait(300), () => { addCard(k); busy = false; }]);
+}
+/* Our own pause, back and forward */
+const clock = t => Math.floor(t / 60) + ':' + ('0' + Math.floor(t % 60)).slice(-2);
+const ICON = {pause:'<path d="M13 7v26M27 7v26" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>', play:'<path d="M11 7l22 13-22 13Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
+  back:'<path d="M20 8L6 20l14 12ZM34 8L20 20l14 12Z" fill="currentColor"/>', on:'<path d="M6 8l14 12L6 32ZM20 8l14 12-14 12Z" fill="currentColor"/>'};
+const icon = k => `<svg viewBox="0 0 40 40" aria-hidden="true">${ICON[k]}</svg>`;
+function keys() { $('hold').innerHTML = icon(paused ? 'play' : 'pause'); }
+$('back').innerHTML = icon('back'); $('on').innerHTML = icon('on');
+const waiting = () => { look('', paused ? 'idle' : 'hi'); tale(`<div class="plate">${paused ? icon('play') : pic('hi')}</div><p>${paused ? clock(at) : DOTS}</p>`); };
+function pause() {
+  if (stage !== 'show') return;
+  if (!paused) { hush(); hold(vTime() || 0); paused = true; busy = false; rolling = 0; clearTimeout(soonRoll); vPause(); waiting(); }
+  else { paused = false; if (lesson) teach(lesson); else { waiting(); roll(); } } // a lesson starts again from its beginning
+  keys();
+}
+function jump(d) {
+  if (stage !== 'show') return;
+  hush(); hold(vTime() || 0); lesson = null; busy = false; rolling = 0; vPause(); at = Math.max(0, at + d);
+  if (vLong() > 60 && at > vLong() - 5) return after();
+  waiting(); $('tale').querySelector('p').textContent = clock(at); clearTimeout(soonRoll); soonRoll = setTimeout(() => roll(), 600); // several presses add up
+}
+$('hold').onclick = pause; $('back').onclick = () => jump(-10); $('on').onclick = () => jump(10); $('tv').onclick = pause;
+/* Without stopping the show, in moments without dialogue: a short remark, or a word to remember */
+function aside(c) {
+  const k = c.ask; vVol(.2); look('talk', k ? 'what' : c.pose || 'hi'); $('bub').textContent = LINES[c.line];
+  const bub = (ko, below) => () => { $('pal').innerHTML = pic(ko ? WORDS[k].do : 'what'); $('bub').innerHTML = `${pic(k)}<b lang="ko" class="${WORDS[k].ko.length > 4 ? 'long' : ''}">${ko ? blocks(k) : '?'}</b><span>${below}</span>`; };
+  script([line(c.line)].concat(k ? [bub(0, DOTS), () => wait(THINK), bub(1, WORDS[k].en + ' · ' + WORDS[k].zh), spell('bub', k), () => wait(500), () => addCard(k)] : [], [() => { vVol(1); look(''); }]));
+}
 function addCard(k) { const c = $('card_' + k); if (!c) return; c.className = 'got'; c.innerHTML = pic(k) + WORDS[k].ko; }
 let moved = [0, 0];
 setInterval(() => {
-  reveal();
+  reveal(); lift();
   const t = vTime(); if (t !== moved[0]) moved = [t, Date.now()];
-  $('tv').className = stage === 'show' && Date.now() - moved[1] > 4000 ? 'stuck' : '';
-}, 300);
+  $('tv').className = stage === 'show' && !held && Date.now() - moved[1] > 4000 ? 'stuck' : '';
+}, 100);
 setInterval(() => { // follow the show's clock
-  if (stage !== 'show' || talking) return;
+  if (stage !== 'show' || held) return;
   const t = vTime(); if (!t) return;
   if (vLong() > 60 && t > vLong() - .7) return after(); // before YouTube's end screen
   const from = last; last = t;
   if (t <= from || t - from > 2) return; // moved by hand: say nothing about what was skipped
   const due = x => x > from && x <= t;
   E().heard.forEach(h => { const c = $('card_' + h[1]); if (due(h[0]) && c.className) { c.className = 'hit'; setTimeout(() => { c.className = 'got'; }, 2500); } });
-  const c = E().cues.filter(x => due(x.t - lead(x)))[0];
-  if (c) { if (c.over) talkOver(c); else talk(c); }
+  const c = E().cues.filter(x => due(x.t))[0];
+  if (c) { if (c.word) teach(c); else aside(c); }
 }, 100);
 function after() { // point to what you hear, then one pattern that makes sentences; then goodbye
   if (stage === 'after' || stage === 'bye') return;
-  stage = 'after'; talking = false; vRate(1); vVol(1); vPause();
+  stage = 'after'; drop(); vVol(1); vPause();
   const ws = E().words, steps = [() => { show('quiz'); plates(ws.slice(0, 3)); $('says').innerHTML = ''; }, line('n_quiz')];
   shuffle(ws).forEach(k => steps.push(
     () => { plates(shuffle([k].concat(shuffle(ws.filter(x => x !== k)).slice(0, 2)))); $('says').innerHTML = DOTS; },
@@ -233,7 +275,7 @@ function onward() { script([line('n_next'), () => wait(1500), () => start(ep + 1
 /* ---- Choosing an episode: starts by itself after a while ---- */
 let soon, pick = 0;
 function home() {
-  stage = 'home'; show('home'); const p = passed(); pick = p < EPISODES.length ? p : 0;
+  stage = 'home'; setSilent(false); show('home'); const p = passed(); pick = p < EPISODES.length ? p : 0;
   $('eps').innerHTML = EPISODES.map((e, i) => `<button class="ep${i > p ? ' locked' : ''}" aria-label="Episode ${i + 1}${i > p ? ', locked' : ''}"><span class="c">${pic(e.cover)}</span>${i > p ? `<span class="lock">${LOCK}</span>` : ''}Episode ${i + 1}<span class="bar"><i></i></span></button>`).join('');
   tiles().forEach((b, i) => {
     let held; const hold = () => { clearTimeout(held); if (i > passed()) held = setTimeout(() => { put(PASSED, i); home(); }, 4000); }, drop = () => clearTimeout(held);
@@ -244,15 +286,18 @@ function home() {
   });
   tiles()[pick].focus(); count();
 }
-function count() { // 20 seconds, shown as a bar filling up
-  clearTimeout(soon); $('any').className = '';
+function count() { // 8 seconds, shown as a bar filling up
+  clearTimeout(soon);
   tiles().forEach((b, i) => { const bar = b.querySelector('.bar'); bar.className = 'bar'; if (i === pick) { bar.offsetWidth; bar.className = 'bar go'; } });
-  soon = setTimeout(() => { // browsers may refuse sound until somebody has pressed something: then any button will do
+  soon = setTimeout(() => {
     const a = clip(EPISODES[pick].hello); a.volume = Math.max(.05, volume); // silent would always be allowed
-    a.play().then(() => { a.pause(); if (stage === 'home') start(pick); }, () => { $('any').innerHTML = SPK + 'Press any button to start'; $('any').className = 'on'; });
-  }, 20000);
+    a.play().then(() => { a.pause(); if (stage === 'home') start(pick); }, () => { if (stage === 'home') start(pick, true); });
+  }, 8000);
 }
-const anyKey = e => { if (stage === 'home' && $('any').className) { e.preventDefault(); e.stopPropagation(); start(pick); } };
+const anyKey = e => { // sound, please. In the first minute begin again, so that the story makes sense
+  if (!silent) return; e.preventDefault(); e.stopPropagation();
+  if (stage === 'hello' || stage === 'show' && (vTime() || 0) < 60) start(ep); else { setSilent(false); vVol(duck); }
+};
 document.addEventListener('keydown', anyKey, true); document.addEventListener('click', anyKey, true);
 
 /* ---- The phone tells us which games are passed ---- */
@@ -313,24 +358,28 @@ function loadVideo(id) {
   player = null; $('tv').removeChild($('tv').firstElementChild);
   const d = document.createElement('div'); d.id = 'yt'; $('tv').insertBefore(d, $('nope'));
   api().then(() => {
-    player = new YT.Player('yt', {videoId:id, host:'https://www.youtube-nocookie.com', playerVars:{rel:0, playsinline:1, fs:0, controls:0, disablekb:1, iv_load_policy:3, hl:'en', origin:location.origin},
+    player = new YT.Player('yt', {videoId:id, host:'https://www.youtube-nocookie.com', playerVars:{mute:silent ? 1 : 0, rel:0, playsinline:1, fs:0, controls:0, disablekb:1, iv_load_policy:3, hl:'en', origin:location.origin},
       events:{
         onReady:() => { vVol(duck); vPlay(); },
         onError:e => nope(`（YouTube 代碼 ${e.data}）`),
-        onStateChange:e => { if (e.data === 1) { tell('unloadModule')('captions'); if (stage === 'hello') { vRate(SLOW); vVol(0); since = since || Date.now(); } } if (e.data === 0 && stage === 'show') after(); },
+        onStateChange:e => { if (e.data === 1) { tell('unloadModule')('captions'); if (stage === 'hello') { vRate(.25); vVol(0); since = since || Date.now(); } } if (e.data === 0 && stage === 'show') after(); },
       }});
   }).catch(() => nope('（YouTube 未能載入）'));
 }
 
 /* ---- Remote control and keyboard ---- */
 const tiles = () => [].slice.call(document.querySelectorAll('.ep'));
+const KEYS = {ArrowLeft:37, ArrowUp:38, ArrowRight:39, ArrowDown:40, Enter:13, ' ':32, MediaPlayPause:179, MediaPlay:415, MediaPause:19, MediaRewind:412, MediaFastForward:417};
 document.addEventListener('keydown', e => {
-  const k = {ArrowLeft:37, ArrowUp:38, ArrowRight:39, ArrowDown:40}[e.key] || e.keyCode, right = k === 39;
-  if (k < 37 || k > 40) return;
-  e.preventDefault();
-  if (k === 38 || k === 40) return setVol(vol + (k === 38 ? 10 : -10));
-  if (stage === 'home') { const t = tiles(), i = t.indexOf(document.activeElement); t[Math.max(0, Math.min(t.length - 1, i + (right ? 1 : -1)))].focus(); }
-  else if (right) { if (stage === 'hello') reveal(true); else if (stage === 'show' && talking) { hush(); resume(); } else if (stage === 'show') after(); else if (stage === 'after') bye(); }
+  const k = KEYS[e.key] || e.keyCode, left = k === 37 || k === 412, right = k === 39 || k === 417;
+  if (k === 38 || k === 40) { e.preventDefault(); return setVol(vol + (k === 38 ? 10 : -10)); }
+  if (left || right) {
+    e.preventDefault();
+    if (stage === 'home') { const t = tiles(), i = t.indexOf(document.activeElement); t[Math.max(0, Math.min(t.length - 1, i + (right ? 1 : -1)))].focus(); }
+    else if (stage === 'show') { if (right && !$('nope').hidden) after(); else jump(right ? 10 : -10); }
+    else if (right && stage === 'hello') reveal(true);
+    else if (right && stage === 'after') bye();
+  } else if ([13, 32, 19, 415, 179, 10252].indexOf(k) >= 0 && stage !== 'home') { e.preventDefault(); if (!e.repeat && !(k === 415 && !paused) && !(k === 19 && paused)) pause(); }
 });
 home();
 </script>

@@ -4,14 +4,13 @@
    2. Add the words to WORDS, with a drawing for each in pic(), and clips in korean/a/ (ElevenLabs): k_<word> slow,
       kf_<word> at normal speed, ks_<word>_<n> one per block, and kp_<word> for the two words in `please`.
    3. Add an entry to EPISODES. `heard` is when a word is said. `cues` is what Tori, the tutor, does and when:
-      {t: seconds, line}            explain while the show creeps along silently in slow motion; t is when it is back to normal
-      {t, line, word}               the same, and teach the word: end just before it is said, or talk in the gap after it
-      {t, line, ask}                ask for a word met before (this episode or an earlier one), leave time to think, then say it.
+      {t: seconds, line, word}      teach a word: a shutter comes down over the picture, the show waits, and goes on exactly
+                                    where it was. t is just before the word is said
+      {t, line}                     a short remark while the show goes on with its sound turned down, starting at t
+      {t, line, ask}                ask for a word met before (this episode or an earlier one), leave time to think, then
+                                    say it. The show goes on; it takes about 8 s, so start it where nobody speaks for that long.
                                     Space these out: the first a minute or more after teaching, later ones further apart
-      {t, line, over: true}         talk over the show with its sound turned down, starting at t, for moments without dialogue
-      A talk uses up a quarter of its length of the show before t (about 1.5 s for a line, 3 to 4 s with a word), so
-      leave that much without dialogue. Slow motion, not pause: YouTube draws its title and buttons over
-      the picture for 3 seconds after every pause or seek, and nothing can switch that off. Lines are in tools/korean/lines.json.
+      Lines are in tools/korean/lines.json.
    4. Add the words' scenes to tools/korean-phone/template.html.
    Smart-TV browsers can be years old: no optional chaining, no replaceAll, no CSS aspect-ratio. */
 const WORDS = { // syl: blocks, as the ks_ clips. do: what Tori acts out with the word. tip: for the word book
@@ -41,43 +40,43 @@ const EPISODES = [
   {video:'pglnkdt-RSk', cover:'cookie', words:['hi', 'cookie', 'snow', 'cat', 'what'], please:['cookie', 'cat'], hello:'n_hi1', // 1화 엉망진창 쿠키 만들기
     heard:[[154.9, 'hi'], [158.4, 'hi'], [266.5, 'hi'], [275.2, 'cookie'], [279.9, 'snow'], [301.3, 'what'], [429.2, 'cat'], [646.5, 'what']],
     cues:[
-      {t:43.6,  line:'n_1a', pose:'what'},
+      {t:42.9,  line:'n_1a', pose:'what'},
       {t:154.6, line:'n_1c', word:'hi'},
-      {t:211.5, line:'n_1d', over:true},
-      {t:247.0, line:'n_r1', ask:'hi'},
+      {t:211.5, line:'n_1d'},
+      {t:245.6, line:'n_r1', ask:'hi'},
       {t:265.4, line:'n_1f', word:'cookie'},
       {t:286.2, line:'n_1g', word:'snow'},
       {t:300.9, line:'n_1h', word:'what'},
-      {t:332.8, line:'n_r2', ask:'cookie'},
-      {t:362.8, line:'n_1i', pose:'yum'},
-      {t:402.8, line:'n_1j', over:true},
+      {t:361.2, line:'n_1i', pose:'yum'},
+      {t:402.8, line:'n_1j'},
       {t:422.2, line:'n_1k', word:'cat'},
-      {t:477.2, line:'n_1l', pose:'what'},
-      {t:512.0, line:'n_r3', ask:'snow'},
-      {t:547.5, line:'n_r1', ask:'cat'},
-      {t:582.0, line:'n_1m', over:true},
-      {t:614.5, line:'n_1n', over:true},
+      {t:449.0, line:'n_r2', ask:'cookie'},
+      {t:475.7, line:'n_1l', pose:'what'},
+      {t:503.5, line:'n_r3', ask:'snow'},
+      {t:557.0, line:'n_r1', ask:'cat'},
+      {t:582.0, line:'n_1m'},
+      {t:614.5, line:'n_1n'},
       {t:646.4, line:'n_1o', word:'what'},
-      {t:676.5, line:'n_1p', pose:'yum'},
+      {t:681.0, line:'n_1p', pose:'yum'},
     ]},
   {video:'nFl47Dx1qco', cover:'gift', words:['gift', 'oppa', 'hurry', 'bite', 'rain'], please:['gift', 'bite'], hello:'n_hi2', // 2화 아잉핑이 너무해!
     heard:[[39.1, 'gift'], [109.0, 'oppa'], [186.2, 'hurry'], [492.6, 'bite'], [675.6, 'rain']],
     cues:[
       {t:36.7,  line:'n_2a', word:'gift'},
-      {t:73.1,  line:'n_2b', pose:'like'},
+      {t:71.9,  line:'n_2b', pose:'like'},
       {t:114.6, line:'n_2c', word:'oppa'},
-      {t:150.2, line:'n_2d', over:true},
+      {t:150.2, line:'n_2d'},
       {t:197.0, line:'n_2e', word:'hurry'},
-      {t:262.5, line:'n_r1', ask:'gift'},
-      {t:321.3, line:'n_2g', pose:'yum'},
-      {t:355.0, line:'n_r2', ask:'cat'},
-      {t:397.8, line:'n_r3', ask:'oppa'},
-      {t:431.6, line:'n_2h', pose:'sorry'},
+      {t:243.0, line:'n_r1', ask:'gift'},
+      {t:319.9, line:'n_2g', pose:'yum'},
+      {t:347.8, line:'n_r2', ask:'cat'},
+      {t:374.0, line:'n_r3', ask:'oppa'},
+      {t:434.8, line:'n_2h', pose:'sorry'},
       {t:491.3, line:'n_2i', word:'bite'},
-      {t:572.9, line:'n_2j', over:true},
-      {t:596.5, line:'n_r2', ask:'hurry'},
-      {t:624.6, line:'n_2k', over:true},
-      {t:638.3, line:'n_2l', pose:'sorry'},
+      {t:572.9, line:'n_2j'},
+      {t:588.0, line:'n_r2', ask:'hurry'},
+      {t:624.6, line:'n_2k'},
+      {t:634.0, line:'n_2l', pose:'sorry'},
       {t:681.0, line:'n_2m', word:'rain'},
     ]},
 ];
@@ -147,7 +146,7 @@ function play(k, rate = 1) {
     a.onended = a.done;
     a.onerror = () => { if (!again) return a.done(); again = false; a.load(); go(); }; // a dropped connection: fetch the clip once more
     t = setTimeout(a.done, a.duration ? a.duration / rate * 1000 + 1500 : 12000); // in case the browser never says it ended
-    const go = () => { a.currentTime = 0; a.volume = volume; a.playbackRate = rate; a.preservesPitch = true; a.play().catch(() => { if (!a.error && again) a.done(); }); };
+    const go = () => { a.currentTime = 0; a.volume = volume; a.playbackRate = rate; a.preservesPitch = true; a.play().catch(e => { if (a.error || !again) return; if (e && e.name === 'NotAllowedError') { clearTimeout(t); t = setTimeout(a.done, (a.duration || 3) / rate * 1000); } else a.done(); }); }; // if sound is not allowed, the time a clip takes is kept
     current = a; go();
   });
 }

@@ -29,24 +29,26 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
 - `korean/` is for a TV or computer. The child must never need to tap, click or answer:
   one press by a grown-up starts an episode and the rest runs by itself. Keep it working
   with a TV remote and old TV browsers. It embeds YouTube (the exception to "no external requests").
-  Teaching happens **inside** the episode, not before it: Tori watches along like a tutor and slows
-  the show right down for a few seconds (never pause or seek: YouTube then draws its buttons over the
-  picture) to explain the story or teach a word just before it is said, then carries on.
-  No YouTube controls may show, only our own volume control: the show starts behind Tori's greeting until YouTube's
-  title is gone, and the mouse cannot reach the player.
-  It starts by itself after 20 seconds. An episode stays locked until the phone game of the one before is passed; the
+  Teaching happens **inside** the episode, not before it: Tori watches along like a tutor. Short remarks and recall
+  questions are spoken beside the running show, with its sound turned down. Only a word lesson stops the show: a shutter
+  comes down over the picture, and the show goes on exactly where it was. (The owner rejected a shrinking player, slow
+  motion, and any visible YouTube button.) YouTube draws its buttons for 3 seconds after every pause or seek, so the
+  shutter stays down until the show has run that long behind it: see "The shutter" in the template. Never pause or seek without it.
+  No YouTube controls may show, only our own (pause, 10 seconds back and forward, volume; OK and the arrows on a remote).
+  The show starts behind Tori's greeting until YouTube's title is gone, and the mouse cannot reach the player.
+  It starts by itself after 8 seconds. Browsers refuse sound before the first press, so it may start silently with Tori's
+  words written out; any press adds the sound. An episode stays locked until the phone game of the one before is passed; the
   phone tells the TV through PeerJS (`korean/peerjs.min.js`, MIT, pairing by the QR code at the end of an episode).
   Voices are ElevenLabs, not `gen_voice.py`: English "Cherry Twinkle" (eleven_v4, tagged [excited, playful, talking to a
   little kid]), Korean "Yooni" (eleven_v4, asked to speak very slowly, then slowed to about 0.7 with rubberband).
-  Keep the Korean slow. A new word talk needs about 3 to 4 seconds without dialogue before its cue.
+  Keep the Korean slow.
   Keep it light: about one short comment a minute. Only teach words that are really said in the episode.
-  Cue times are in `EPISODES` in `korean/shop.js`. The player must never move, resize
-  or be covered while Tori talks (the owner rejected a shrinking player).
+  Cue times are in `EPISODES` in `korean/shop.js`. The player must never move or resize.
   When `shop.js` changes, raise the `?v=` number in both templates so browsers fetch the new one.
   How a word is taught on the TV: hear it slowly (its blocks light up), say it together, "Your turn!" with a silent gap,
   hear it at normal speed, and Tori acts it out. Later a recall cue (`ask`) shows only the picture and waits before
   telling; some recall words from the episode before. After the episode: a quiz that answers itself, then one
-  reusable phrase (`주세요`). Recall cues must sit in a gap of about 2 seconds without dialogue.
+  reusable phrase (`주세요`). Recall cues must start a gap of about 8 seconds without dialogue.
   Clips: `k_` slow word, `kf_` normal speed, `ks_<word>_<n>` one block, `kp_` the phrase with the word, `n_` Tori.
 - `korean-phone/` is where the child plays. Passing an episode unlocks the next one. Four kinds of round: pick the
   picture, who says it right, build the word from its blocks, give what was asked for. A missed round comes back until
