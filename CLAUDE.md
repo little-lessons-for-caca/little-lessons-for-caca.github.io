@@ -64,7 +64,10 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
   it is right first time. Nothing may give the
   answer away: only Korean first, the scene and its English line (`BEFORE`, `AFTER`, `n_g_*`) are acted out after the right
   choice. Difficulty follows each word (`STATS`, `choices()`): two choices after a miss, which is first taught again
-  (`teach()`), four once it was right twice in a row; such a word is also built without its letters shown. "Today" is spaced review (1, 2, 4, 7, 15, 30 days, kept in localStorage). "My words" is the
+  (`teach()`), four once it was right twice in a row; such a word is also built without its letters shown. "Today" is spaced review (1, 2, 4, 7, 15, 30 days, kept in localStorage). After it she picks
+  one present a day (`PRESENTS`) and drags it where she likes in "My shop"; no streaks, on purpose. "Open!" there brings
+  six customers who ask in Korean in ever new combinations (`openShop`, `ask`; clips `say_*`). It does not unlock anything.
+  "My words" is the
   word book, with letters and a note (`tip`) meant for adults too.
 - Use only original characters, never artwork from the show.
 

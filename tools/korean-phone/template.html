@@ -39,6 +39,7 @@ h1{font-weight:400;font-size:42px;line-height:1;margin:0}
 #say{cursor:pointer}
 #tray{display:flex;gap:4px;justify-content:center;flex:none;max-width:100%;background:#c9773b;border-radius:16px;padding:7px 12px}
 #tray span{width:min(30px,5.6vw);height:min(30px,5.6vw);flex:none;border-radius:50%}
+#tray:empty{display:none}
 #tray span:empty{border:3px dashed #ffe3c4}
 #picks{display:flex;gap:16px;justify-content:center;flex:none;padding:10px 0 6px}
 .pick{width:min(27vw,21vh,150px);aspect-ratio:1;background:#fff;border-radius:50%;padding:11px;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--mint),0 8px 0 5px rgba(75,36,49,.14)}
@@ -48,6 +49,15 @@ h1{font-weight:400;font-size:42px;line-height:1;margin:0}
 .pick.bad{opacity:.35}
 .pick.good{box-shadow:0 0 0 6px var(--butter),0 0 0 10px var(--cocoa)}
 #cap{flex:none;min-height:52px;text-align:center;text-wrap:balance}
+/* my shop: drag the presents, serve the customers */
+#leave{position:absolute;left:10px;top:44px;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(75,36,49,.16);padding:11px;z-index:2}
+.free #shop{touch-action:none;max-height:none}
+#shop [data-d]{cursor:grab} #shop [data-d].held{filter:drop-shadow(0 8px 0 rgba(75,36,49,.25))}
+#guest,#cat{cursor:pointer}
+.hop{transform-box:fill-box;transform-origin:50% 100%;animation:hop 1s ease-in-out infinite}
+@keyframes hop{0%,50%,100%{transform:none}65%{transform:translateY(-14px) scale(.97,1.04)}80%{transform:scale(1.04,.96)}}
+.present{width:min(27vw,20vh,140px);aspect-ratio:1;background:#fff;border-radius:28px;padding:10px;box-shadow:0 7px 0 rgba(75,36,49,.16)}
+#pass .row{display:flex;gap:14px;justify-content:center}
 .mouth{animation:talk .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes talk{to{transform:scale(1.7,1.35)}}
 /* listen to three friends; build a word from its blocks */
@@ -64,8 +74,8 @@ h1{font-weight:400;font-size:42px;line-height:1;margin:0}
 .pick.says{transform:scale(1.14);box-shadow:0 0 0 6px var(--butter),0 0 0 10px var(--cocoa)}
 i{font-style:normal} u{text-decoration:none} .lit{color:var(--berry)}
 /* today's review and the word book */
-#extra{display:flex;gap:14px;width:100%;max-width:380px}
-#extra button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;background:#fff;border-radius:22px;box-shadow:0 5px 0 rgba(75,36,49,.16);font-size:23px}
+#extra{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;max-width:380px}
+#extra button{flex:1 1 40%;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;background:#fff;border-radius:22px;box-shadow:0 5px 0 rgba(75,36,49,.16);font-size:23px}
 #extra svg{width:38px;height:38px;flex:none}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;width:100%;overflow:auto;padding:4px 4px 10px}
 #grid button{background:#fff;border-radius:20px;padding:10px 6px 8px;font-size:19px;white-space:nowrap;box-shadow:0 4px 0 rgba(75,36,49,.14)}
@@ -96,7 +106,7 @@ details button{min-height:44px;padding:8px 16px;border-radius:12px;background:#d
 .bob{transform-box:fill-box;transform-origin:50% 100%;animation:bob 1.6s ease-in-out infinite alternate}
 @keyframes bob{to{transform:scale(1.02,.97)}}
 @media (orientation:landscape) and (max-height:480px){
- .awning{height:16px} .screen{max-width:none;padding:8px 16px;gap:10px} h1{font-size:30px}
+ .awning{height:16px} #leave{top:20px} #extra{max-width:none;flex-wrap:nowrap} #extra button{flex:0 1 190px} .screen{max-width:none;padding:8px 16px;gap:10px} h1{font-size:30px}
  #list{display:flex;gap:16px;width:100%;justify-content:center} #extra button{min-height:48px} #slots i{height:56px;min-width:56px} #slots{font-size:32px;min-height:56px} #board{grid-row:1/3;height:100%} .plate{width:min(30vw,42vh)} .pick.block{width:auto;height:min(13vw,30vh)} #word .plate{display:none} #big{font-size:40px}
  #play{display:grid;grid-template:1fr auto/1fr 1fr;align-items:center;justify-items:center;gap:6px 16px} #shop{height:100%;grid-row:1/3} #cap{align-self:end;min-height:0;grid-area:2/2} #picks{grid-area:1/2;align-self:end} #tray{position:absolute;right:16px;top:22px;padding:4px 8px} #tray span{width:min(22px,2.5vw);height:min(22px,2.5vw)} .pick,.n2 .pick:not(.block){width:min(13vw,34vh)} .n4 .pick{width:min(11vw,26vh)} .n4{gap:12px 24px!important} .b4 .pick.block{width:min(10vw,26vh);height:min(10vw,26vh)}
 }
@@ -110,6 +120,7 @@ details button{min-height:44px;padding:8px 16px;border-radius:12px;background:#d
 <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <section class="screen" id="home"><h1>Cookie Shop</h1><div id="list"></div><div id="extra"></div></section>
 <section class="screen" id="play" hidden>
+  <button id="leave" aria-label="Back" hidden><svg viewBox="0 0 30 30"><path d="M19 5L9 15l10 10" stroke="#4b2431" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <svg id="shop" viewBox="0 0 500 420" role="img" aria-label="Cookie shop"></svg>
   <div id="board" hidden></div>
   <div id="tray"></div><div id="picks"></div><div id="cap" role="status"></div>
@@ -123,6 +134,7 @@ details button{min-height:44px;padding:8px 16px;border-radius:12px;background:#d
   <p><b>怎樣算過關：</b>每集有四種題目：聽聲選圖、分辨誰說得對、用音節砌字、聽懂「＿＿ 주세요」（請給我＿＿）。選錯不會輸，但那一題稍後會再出現，直到一次答對才拿到票。</p>
   <p><b>每日溫習：</b>學過的詞會隔 1 天再出現，記得的話，下次就隔 2、4、7、15、30 天，忘記了就由頭開始。到期時首頁會有「Today」，每次約一分鐘，分開幾天溫習比一次過玩很久有效。</p>
   <p><b>難度：</b>每題先只聽韓文，答對後才演出故事，所以不能靠英文或畫面猜。連續答對的詞會有四個選項、砌字時不再顯示答案；剛答錯的詞會先再教一次，然後只給兩個選項。</p>
+  <p><b>My shop：</b>每天溫習完，她可以揀一件小裝飾，拖到店裏喜歡的位置。按「Open!」就有六位客人用韓文點餐、問東西或找貓，每次的組合都不同。想玩多少次都可以，與解鎖下一集無關。</p>
   <p><b>怎樣幫忙：</b>請她一邊說一邊做動作，也可以讓她教你。不用糾正發音，你慢慢再說一次就可以。網頁不會錄音。</p>
   <p><b>連接電視：</b>第一次用這部手機掃描電視片尾的 QR code。之後過關時，只要電視仍開着網頁，就會自動播下一集。當時沒有開的話，下次兩邊都開着時會補傳。只會傳送已過關的集數。</p>
   <p><b>詞語的來源：</b>都是該集對白中出現的詞，按 YouTube 自動字幕核對，可能有少許誤差。</p>
@@ -175,16 +187,16 @@ const shaky = ks => shuffle(ks).sort((a, b) => stat(a).r - stat(b).r); // the le
 function show(id) { ['home', 'play', 'book', 'word', 'pass'].forEach(s => { $(s).hidden = s !== id; }); }
 const DONE = '<svg viewBox="0 0 44 44"><path d="M8 24l10 10 18-22" stroke="#2f9e6b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function home() {
-  hush(); show('home'); const p = passed();
+  hush(); show('home'); free(false); const p = passed();
   $('list').innerHTML = EPISODES.map((e, i) => `<button class="t ${i === p ? 'nudge' : ''}" ${i > p ? 'disabled' : ''} aria-label="Episode ${i + 1}${i > p ? ', locked' : ''}"><span class="n">${i + 1}</span><span class="c">${pic(e.cover)}</span><span class="s">${i > p ? LOCK : i < p ? DONE : 'Play'}</span></button>`).join('');
   [].forEach.call($('list').children, (b, i) => { b.onclick = () => startPlay(i); });
-  $('extra').innerHTML = p ? `${due().length ? `<button id="rev" class="nudge"><svg viewBox="0 0 100 100">${cookie(50, 50, 1)}</svg>Today</button>` : ''}<button id="bk"><svg viewBox="0 0 44 44"><path d="M22 10Q14 4 4 7v28q10-3 18 3 8-6 18-3V7q-10-3-18 3Zv28" fill="#ffd257" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></svg>My words</button>` : '';
-  if ($('rev')) $('rev').onclick = review; if ($('bk')) $('bk').onclick = book;
+  $('extra').innerHTML = p ? `${due().length ? `<button id="rev" class="nudge"><svg viewBox="0 0 100 100">${cookie(50, 50, 1)}</svg>Today</button>` : ''}<button id="bk"><svg viewBox="0 0 44 44"><path d="M22 10Q14 4 4 7v28q10-3 18 3 8-6 18-3V7q-10-3-18 3Zv28" fill="#ffd257" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></svg>My words</button><button id="my"><svg viewBox="0 0 44 44"><path d="M7 20V39H37V20" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M18 39V28h9v11" fill="#8fd0f2" stroke="${INK}" stroke-width="4"/><path d="M7 6H37L41 20H3Z" fill="#cf1f5b" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></svg>My shop</button>` : '';
+  if ($('rev')) $('rev').onclick = review; if ($('bk')) { $('bk').onclick = book; $('my').onclick = myShop; }
 }
 
 /* ---- The game ---- */
 let ep, queue, now, goal, baked, misses, locked, good, met, weak = {};
-function begin(q) { queue = q; goal = q.length; baked = 0; good = 0; met = {}; weak = {}; show('play'); round(); }
+function begin(q) { free(false); queue = q; goal = q.length; baked = 0; good = 0; met = {}; weak = {}; show('play'); round(); }
 const buildable = ks => ks.filter(k => WORDS[k].syl.length > 1);
 function startPlay(i) { // understand it, tell it apart, put it together, use it. Old words come back in between
   ep = i; const own = EPISODES[i].words, old = shaky([].concat(...EPISODES.slice(0, i).map(e => e.words))), mix = shaky(own), b = shaky(buildable(own));
@@ -215,16 +227,18 @@ const AFTER = {
 };
 function scene(o) {
   const b = o.bubble;
+  $('shop').setAttribute('viewBox', o.mine ? '0 -130 500 550' : '0 0 500 420');
   $('shop').innerHTML = `<defs><clipPath id="win"><path d="M18 340V140Q18 60 120 60T222 140V340Z"/></clipPath></defs>
   <path d="M18 340V140Q18 60 120 60T222 140V340Z" fill="#8fd0f2" stroke="#fff" stroke-width="14"/>
   <g clip-path="url(#win)"><path d="M18 274Q90 226 150 270T240 256V350H18Z" fill="#7cc98c"/><circle cx="60" cy="118" r="18" fill="#ffd257"/>
-${o.out || ''}
-  ${o.hide ? '' : o.pal ? `<g transform="translate(82 128) scale(1.08)">${who('bro', 'idle')}</g><g transform="translate(8 218) scale(.66)">${who('bami', o.bami || 'idle')}</g>` : `<g transform="translate(22 148) scale(.98)">${who('bami', o.bami || 'idle')}</g>`}</g>
+${o.out || ''}${o.cat === 0 ? hiding(0) : ''}
+  ${o.hide ? '' : o.pal ? `<g transform="translate(82 128) scale(1.08)">${who('bro', 'idle')}</g><g transform="translate(8 218) scale(.66)">${who('bami', o.bami || 'idle')}</g>` : `<g id="guest" transform="translate(22 148) scale(.98)"><g class="${o.hop ? 'hop' : ''}">${who(o.guest || 'bami', o.bami || 'idle')}</g></g>`}</g>
+  ${o.cat > 0 ? hiding(o.cat) : ''}
   <g transform="translate(282 132) scale(1.05)">${who('tori', o.tori || 'idle')}</g>
-  <rect x="0" y="334" width="500" height="24" rx="12" fill="#e79a5b"/><path d="M14 358H486V420H14Z" fill="#c9773b"/><path d="M14 392H486" stroke="#b56530" stroke-width="5"/>${o.prop || ''}
+  <rect x="0" y="334" width="500" height="24" rx="12" fill="#e79a5b"/><path d="M14 358H486V420H14Z" fill="#c9773b"/><path d="M14 392H486" stroke="#b56530" stroke-width="5"/>${o.prop || ''}${o.mine ? presents() : ''}
   ${b ? `<g id="say" role="button" tabindex="0" aria-label="Listen again"><path d="M196 52Q196 6 282 6T368 52Q368 98 282 98 262 98 246 94L196 122 212 84Q196 72 196 52Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${b === 'spk' ? `<svg x="255" y="24" width="54" height="54" style="color:#cf1f5b">${SPK}</svg>` : `<text x="282" y="67" text-anchor="middle" font-size="${b.length > 4 ? 32 : 44}" fill="${INK}" lang="ko">${b}</text>`}</g>` : ''}
   ${o.speak ? `<circle class="mouth" cx="424" cy="52" r="15" fill="#ffd257" stroke="${INK}" stroke-width="6"/>` : ''}`;
-  const s = $('say'); if (s) s.onclick = () => { if (!locked) script([ko(now.k)]); };
+  const s = $('say'); if (s) s.onclick = () => { if (!locked) script(now.free ? now.hear : [ko(now.k)]); };
 }
 function tray() { let h = ''; for (let i = 0; i < goal; i++) h += `<span>${i < baked ? `<svg viewBox="0 0 100 100">${cookie(50, 50, 1)}</svg>` : ''}</span>`; $('tray').innerHTML = h; }
 const INTRO = {who:'n_who', build:'n_build', give:'n_give', quick:'n_g_quick'};
@@ -271,6 +285,7 @@ function round() {
 }
 function pick(b) {
   if (locked || b.classList.contains('bad') && now.type !== 'build') return;
+  if (now.free) return serve(b);
   if (now.type === 'build') return put1(b);
   const k = now.k;
   if (b.dataset.k !== k) {
@@ -299,10 +314,11 @@ function right() {
   script([() => play((type === 'give' ? 'kp_' : 'k_') + k), yes, ...turn, ...next]);
 }
 function finish() {
+  $('home2').hidden = false;
   show('pass'); $('ticket').style.cssText = 'width:100%;display:flex;justify-content:center';
   if (ep < 0) {
     onTold = () => {}; $('ptitle').textContent = 'You remembered!'; $('ptxt').textContent = '';
-    $('ticket').innerHTML = `<svg viewBox="0 0 200 200" style="height:34vh">${who('tori', 'like')}</svg>`; script([say('n_revdone')]); return;
+    $('ticket').innerHTML = `<svg viewBox="0 0 200 200" style="height:34vh">${who('tori', 'like')}</svg>`; script([say('n_revdone'), () => wait(300), offer]); return;
   }
   EPISODES[ep].words.forEach(k => { if (!words()[k]) mark(k, true); });
   setPassed(Math.max(passed(), ep + 1)); const next = EPISODES[ep + 1]; $('ptitle').textContent = 'You did it!';
@@ -310,6 +326,108 @@ function finish() {
   const won = () => { $('ptxt').textContent = !next ? 'You passed every game!' : told > ep ? `Episode ${ep + 2} is opening on the TV!` : `Episode ${ep + 2} ticket! Show it to your grown-up.`; };
   onTold = won; won();
   script([say(next ? 'n_ticket' : 'n_last')]);
+}
+/* ---- My shop: a present after the day's review, put anywhere; then customers come in and ask in Korean ---- */
+const ROOM = 'korean-cookie-shop-room', O = `stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+const PRESENTS = { // at: where it starts. Drawn around 0,0, about 90 wide
+  flags:{at:[250, -96], svg:`<path d="M-190-14Q0 34 190-14" fill="none" ${O}/>${[-150, -90, -30, 30, 90, 150].map((x, i) => { const y = 10 - x * x / 1500; return `<path d="M${x - 20} ${y - 2}h40l-20 34Z" fill="${['#cf1f5b', '#ffd257', '#8fc5e8'][i % 3]}" ${O}/>`; }).join('')}`},
+  clock:{at:[420, 20], svg:`<circle r="38" fill="#fff" ${O}/><path d="M0-20V0L15 10" fill="none" ${O}/><circle r="4" fill="#cf1f5b"/>`},
+  plant:{at:[462, 292], svg:`<path d="M0 8Q-34-2-30-38-4-34 0-8 4-46 32-44 34-8 0 8Z" fill="#5fb878" ${O}/><path d="M-24 8H24L17 44H-17Z" fill="#e79a5b" ${O}/>`},
+  lamp:{at:[258, 10], svg:`<path d="M0-60V-26" ${O}/><path d="M-38 10Q-34-28 0-28T38 10Z" fill="#ffd257" ${O}/><path d="M-12 12a12 12 0 0 0 24 0Z" fill="#fff" ${O}/>`},
+  frame:{at:[345, -40], svg:`<rect x="-40" y="-34" width="80" height="68" rx="6" fill="#fff" stroke="#e79a5b" stroke-width="11"/><path d="M-28 26L-8-4 6 14 14 4 28 26Z" fill="#7cc98c"/><circle cx="14" cy="-14" r="8" fill="#ffd257"/>`},
+  balloons:{at:[60, -40], svg:`<path d="M-20 6L0 60 22 0" fill="none" ${O}/><ellipse cx="-22" cy="-18" rx="22" ry="27" fill="#8fc5e8" ${O}/><ellipse cx="22" cy="-26" rx="22" ry="27" fill="#ff9db5" ${O}/>`},
+  flowers:{at:[250, 290], svg:`<path d="M-8 6L-20-26M0 6V-36M8 6L20-26" fill="none" stroke="#3f9960" stroke-width="5"/>${[[-20, -28, '#ff9db5'], [0, -42, '#ffd257'], [20, -28, '#fff']].map(f => `<circle cx="${f[0]}" cy="${f[1]}" r="12" fill="${f[2]}" ${O}/>`).join('')}<path d="M-17 4H17L22 40H-22Z" fill="#8fc5e8" ${O}/>`},
+  stars:{at:[150, 20], svg:[[-34, 6, .8], [0, -10, 1.1], [36, 8, .8]].map(t => `<path transform="translate(${t[0]} ${t[1]}) scale(${t[2]})" d="M0-20L6-7 20-6 9 4 13 18 0 10-13 18-9 4-20-6-6-7Z" fill="#ffd257" ${O}/>`).join('')},
+  cake:{at:[120, 386], svg:`<path d="M-36 30V0Q-36-14 0-14T36 0V30Z" fill="#ff9db5" ${O}/><path d="M-36 2q9 16 18 2 9 16 18 2 9 16 18 2 9 16 18 2V-4Q30-14 0-14T-36-4Z" fill="#fff" ${O}/><path d="M0-16V-34" ${O}/><path d="M0-50q10 12 0 16-10-4 0-16Z" fill="#ffd257" ${O}/>`},
+  radio:{at:[250, 386], svg:`<path d="M10-22L30-44" ${O}/><rect x="-42" y="-22" width="84" height="50" rx="12" fill="#8fd0c0" ${O}/><circle cx="-18" cy="3" r="14" fill="#fff" ${O}/><path d="M10-6H30M10 10H30" ${O}/>`},
+  bear:{at:[380, 386], svg:`<circle cx="-22" cy="-24" r="12" fill="#c9773b" ${O}/><circle cx="22" cy="-24" r="12" fill="#c9773b" ${O}/><circle r="33" fill="#e3a25c" ${O}/><circle cx="-12" cy="-5" r="4" fill="${INK}"/><circle cx="12" cy="-5" r="4" fill="${INK}"/><ellipse cy="10" rx="13" ry="10" fill="#ffe3ac"/><path d="M-5 9q5 6 10 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`},
+  moon:{at:[460, -70], svg:`<path d="M12-36A38 38 0 1 0 34 18 32 32 0 0 1 12-36Z" fill="#ffe9a8" ${O}/><path d="M-20 8q5 5 10 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`},
+};
+const room = () => { let r; try { r = JSON.parse(get(ROOM)); } catch (e) {} return r && r.have ? r : {day:0, have:{flags:PRESENTS.flags.at}}; };
+const keep = r => put(ROOM, JSON.stringify(r));
+const presents = () => { const h = room().have; return Object.keys(h).filter(k => PRESENTS[k]).map(k => `<g data-d="${k}" transform="translate(${h[k]})">${PRESENTS[k].svg}</g>`).join(''); };
+function free(on) { $('play').classList.toggle('free', on); $('leave').hidden = !on; if (on) { $('shop').style.display = ''; $('board').hidden = true; } }
+{ // dragging
+  let held, dx, dy; const svg = $('shop'), at = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y]; };
+  svg.addEventListener('pointerdown', e => { const g = e.target.closest('[data-d]'); if (!g) return; held = g.dataset.d; const p = at(e), h = room().have[held]; dx = h[0] - p[0]; dy = h[1] - p[1]; g.classList.add('held'); e.preventDefault(); });
+  addEventListener('pointermove', e => {
+    if (!held) return; const p = at(e), r = room(), x = Math.round(Math.max(30, Math.min(470, p[0] + dx))), y = Math.round(Math.max(-100, Math.min(390, p[1] + dy)));
+    r.have[held] = [x, y]; keep(r); const g = svg.querySelector(`[data-d=${held}]`); if (g) g.setAttribute('transform', `translate(${x} ${y})`);
+  });
+  const drop = () => { if (!held) return; const g = svg.querySelector(`[data-d=${held}]`); if (g) g.classList.remove('held'); held = null; blip(520); };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+}
+function offer() { // one present a day, after the review; she picks it herself
+  const r = room(), left = shuffle(Object.keys(PRESENTS).filter(k => !r.have[k])).slice(0, 3);
+  if (r.day === today() || !left.length) return;
+  $('ptitle').textContent = 'Pick one!'; $('home2').hidden = true;
+  $('ticket').innerHTML = `<div class="row">${left.map(k => `<button class="present" data-k="${k}" aria-label="${k}"><svg viewBox="-56 -66 112 132">${PRESENTS[k].svg}</svg></button>`).join('')}</div>`;
+  [].forEach.call($('ticket').querySelectorAll('button'), b => { b.onclick = () => { r.have[b.dataset.k] = PRESENTS[b.dataset.k].at; r.day = today(); keep(r); blip(880); myShop(true); }; });
+  return say('n_present')();
+}
+function myShop(fresh) { // arrange it, then open it
+  show('play'); free(true); ep = -2; now = {free:1, hear:[]}; locked = true; $('tray').innerHTML = ''; $('cap').textContent = ''; scene({mine:1, tori:'hi'});
+  $('picks').className = ''; $('picks').innerHTML = '<button class="big nudge">Open!</button>'; $('picks').firstChild.onclick = openShop;
+  script(fresh === true ? [say('n_pretty')] : []);
+}
+$('leave').onclick = () => home();
+
+WHO.mint = Object.assign({}, WHO.bami, {body:'#58b39b', arm:'#58b39b', hat:`<path d="M100 44L70 24V50ZM100 44L130 24V50Z" fill="#ffd257" ${O}/>`});
+WHO.sky = Object.assign({}, WHO.bami, {body:'#5b8fd0', arm:'#5b8fd0', hat:`<path d="M100-6L128 50Q100 60 72 50Z" fill="#ff9db5" ${O}/><circle cx="100" cy="-6" r="9" fill="#fff" ${O}/>`});
+WHO.rose = Object.assign({}, WHO.bami, {body:'#e0728f', arm:'#e0728f', hat:`<path d="M62 62Q44 10 74 14 92 18 88 50ZM138 62Q156 10 126 14 108 18 112 50Z" fill="#e0728f" ${O}/>`});
+const SPOTS = [[176, 168, .5], [244, 148, .5], [424, 148, .5]]; // where the cat hides: by the customer, or behind Tori
+const hiding = i => `<g id="cat" role="button" aria-label="Cat" transform="translate(${SPOTS[i][0] - 40} ${SPOTS[i][1]}) scale(${SPOTS[i][2]})"><rect width="200" height="200" fill="transparent"/>${ART.cat()}</g>`;
+let guests, asks, look;
+function openShop() {
+  ep = -2; goal = 6; baked = 0; met = {};
+  const have = known(), goods = have.filter(k => PHRASE[k]), has = k => have.includes(k), some = ['order', 'two'];
+  if (has('what')) some.push('show'); if (has('cat')) some.push('find'); if (has('snow')) some.push('snow'); if (has('rain')) some.push('rain'); if (has('hurry')) some.push('rush');
+  asks = ['order'].concat(shuffle(some.slice(1).concat('order'))); while (asks.length < goal) asks.push('two');
+  asks = asks.slice(0, goal).map(a => ({a, goods})); guests = shuffle(['bami', 'bro', 'mint', 'sky', 'rose']); guests.push(guests[0]); visit();
+}
+function visit() {
+  const v = asks[baked], first = !met.visit; met.visit = 1; misses = 0; locked = true; tray(); $('picks').innerHTML = ''; $('picks').className = 'n2'; $('cap').textContent = '';
+  look = {mine:1, guest:guests[baked]}; now = {free:1, ask:v.a, need:[], got:[], hear:[]};
+  const hop = () => { scene(Object.assign({}, look, {bami:'hi', hop:1, bubble:WORDS.hi.ko})); $('guest').onclick = () => { $('guest').onclick = null; blip(); scene(Object.assign({}, look, {bami:'hi', tori:'hi', bubble:WORDS.hi.ko})); script([() => play('k_hi'), () => wait(300), () => ask(v)]); }; };
+  script(baked % 3 ? [() => scene(Object.assign({}, look, {bami:'hi', bubble:WORDS.hi.ko})), () => play('kf_hi'), () => wait(300), () => ask(v)]
+    : [...(first ? [() => scene(Object.assign({hide:1}, look)), say('n_shop')] : []), hop, () => play('kf_hi'), ...(first ? [say('n_knock')] : []), () => wait(7000), () => $('guest').onclick && $('guest').onclick()]);
+}
+function ask(v) {
+  const a = v.a, two = shuffle(v.goods).slice(0, 2), hear = c => () => play(c);
+  now.need = a === 'order' || a === 'rush' ? [two[0]] : a === 'two' ? two : a === 'snow' || a === 'rain' ? [a] : [];
+  const clips = {order:['kp_' + two[0]], rush:['kf_hurry', 'kp_' + two[0]], two:['k_' + two[0], 'kp_' + two[1]], show:['say_what'], find:['say_cat'], snow:['say_snow'], rain:['say_rain']}[a];
+  const pose = {rush:'hurry', show:'what', find:'what', rain:'sorry'}[a] || 'idle', cat = a === 'find' ? {cat:Math.random() * 3 | 0} : {};
+  Object.assign(look, {bami:pose, bubble:'spk'}, cat); scene(look);
+  const goods = v.goods.length < 3 ? v.goods.concat('snow') : v.goods, sky = [a].concat(shuffle(known().filter(k => k !== a && k !== 'hi')).slice(0, 2));
+  const row = a === 'find' ? [] : shuffle(a === 'snow' || a === 'rain' ? sky : goods).slice(0, 4);
+  $('picks').className = 'n' + row.length;
+  $('picks').innerHTML = row.map(k => `<button class="pick" data-k="${k}" aria-label="${WORDS[k].en}">${pic(k, 'bami')}</button>`).join('');
+  [].forEach.call($('picks').children, b => { b.onclick = () => pick(b); });
+  if (a === 'find') $('cat').onclick = () => { if (locked) return; locked = true; look.bubble = WORDS.cat.ko; blip(); thanks(['k_cat']); };
+  now.hear = [].concat(...clips.map(c => [hear(c), () => wait(200)])); locked = false;
+  script([...now.hear, ...(a === 'show' && !met.show ? [say('n_show')] : []), () => { met.show = met.show || a === 'show'; }, () => wait(6000), ...now.hear, () => { if (a === 'find') $('cat').lastElementChild.classList.add('hop'); }]);
+}
+function serve(b) {
+  const k = b.dataset.k, a = now.ask;
+  if (a !== 'show' && !now.need.includes(k)) {
+    b.classList.add('bad'); misses++; scene(Object.assign({}, look, {bami:'what'}));
+    if (misses > 1) now.need.forEach(x => { if (!now.got.includes(x)) $('picks').querySelector(`[data-k=${x}]`).classList.add('nudge'); });
+    script([...now.hear, () => scene(look)]); return;
+  }
+  if (now.got.includes(k)) return;
+  b.classList.remove('nudge'); b.classList.add('good'); now.got.push(k); blip(600 + 120 * now.got.length);
+  if (a === 'snow' || a === 'rain') look.out = a === 'snow' ? flakes : drops;
+  else if (k === 'cookie' || k === 'bite' || k === 'gift' || k === 'cat') look.prop = (look.prop || '') + `<svg x="${10 + 90 * (now.got.length - 1)}" y="262" width="82" height="82" viewBox="0 0 200 200">${k === 'bite' ? cookie(100, 100, 1.75, true) : ART[k]('bami')}</svg>`;
+  scene(look);
+  if (a !== 'show' && now.got.length < now.need.length) return script([() => play('k_' + k)]);
+  locked = true; now.need.forEach(x => note(x, !misses)); look.bubble = WORDS[k].ko; thanks(['k_' + k]);
+}
+function thanks(clips) {
+  Object.assign(look, {bami:'like', tori:'hi'}); scene(look); baked++; tray();
+  script([...clips.map(c => () => play(c)), () => wait(250), () => { look.bubble = '감사합니다'; scene(look); }, () => play('k_thanks'), () => wait(500), () => {
+    if (baked < goal) return visit();
+    free(false); show('pass'); $('ptitle').textContent = 'You did it!'; $('ptxt').textContent = '감사합니다!'; $('ticket').innerHTML = `<svg viewBox="0 0 200 200" style="height:34vh">${who('tori', 'like')}</svg>`; return say('n_yes1')();
+  }]);
 }
 /* ---- Word book: every word learned, its blocks, letters and a note for grown-ups ---- */
 const LEAD = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', VOWEL = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', TAIL = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
@@ -328,7 +446,7 @@ function open1(k) {
 $('home3').onclick = home; $('back').onclick = book;
 $('home2').onclick = home;
 $('open').onclick = () => { setPassed(EPISODES.length - 1); home(); };
-$('reset').onclick = () => { put(BOX, '{}'); put(STATS, '{}'); setPassed(0); home(); };
+$('reset').onclick = () => { put(BOX, '{}'); put(STATS, '{}'); put(ROOM, '{}'); setPassed(0); home(); };
 home();
 </script>
 </body>
