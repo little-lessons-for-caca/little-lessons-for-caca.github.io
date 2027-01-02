@@ -56,7 +56,7 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
   Clips: `k_` slow word, `kf_` normal speed, `ks_<word>_<n>` one block, `kp_` the phrase with the word, `n_` Tori.
 - `korean-mic/` is the same page with a microphone: a word lesson only ends when the child has said the word. It is built
   from `tools/korean/` by `build.py korean` (`window.MIC`); never edit it. The browser does the listening (Web Speech API,
-  on the device if it can); `close()` and `ALSO` in the template judge kindly. After adding words, check that each new word
+  on the device if it can); `close()` and `ALSO` in `korean/listen.js` (shared with the phone) judge kindly. After adding words, check that each new word
   is accepted and the other words are not. A grown-up can go past a word with the right arrow. Headless Chromium's small build crashes on
   `SpeechRecognition.available()`; test with the full one (`channel: 'chromium'`).
 - `korean-phone/` is where the child plays. Passing an episode unlocks the next one. Four kinds of round: pick the
@@ -67,7 +67,10 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
   (`teach()`), four once it was right twice in a row; such a word is also built without its letters shown. "Today" is spaced review (1, 2, 4, 7, 15, 30 days, kept in localStorage). After it she picks
   one present a day (`PRESENTS`) and drags it where she likes in "My shop"; no streaks, on purpose. "Open!" there brings
   six customers who ask in Korean in ever new combinations (`openShop`, `ask`; clips `say_*`). It does not unlock anything.
-  "My words" is the
+  In story and give rounds
+  she says the word (`speak()`): a grown-up allows the microphone once (`ask`), two tries, then she taps the bubble and
+  says it along, so nobody gets stuck; the same happens without a microphone. 「家長」 on the home screen (`report()`) lists
+  remembered and shaky words and one sentence for today (`SAY`). "My words" is the
   word book, with letters and a note (`tip`) meant for adults too.
 - Use only original characters, never artwork from the show.
 

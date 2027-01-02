@@ -157,6 +157,7 @@ i.lit{color:#cf1f5b}
 <section class="screen" id="bye" hidden><div id="row"></div><div id="phone"><span id="qr"></span><span>Cookie shop game<br><small id="ask"></small></span></div></section>
 <script>window.MIC = 0; window.CLIPS = '../korean/a/';</script>
 <script src="../korean/shop.js?v=8"></script>
+<script src="../korean/listen.js?v=1"></script>
 <script>
 const LINES = {"n_hi1": "Hi hi! I'm Tori! Let's watch together! I'll help you with the story!", "n_hi2": "Hi hi! It's Tori again! Let's watch the next story together!", "n_1a": "Uh oh, Romi is late! She has to take the bread out on her bike!", "n_1c": "Ooh, someone's at the door! It's Maya! Listen, she says a polite hello!", "n_1d": "Who is this? It's Kikiping! Kikiping loves to play tricks!", "n_1f": "They're making a video about baking! Can you hear this word?", "n_1g": "Ooh, the flour is falling down, just like snow! Snow is...", "n_1h": "Uh oh, now Maya wants to play tricks! Something strange is coming! What's that?", "n_1i": "Cream all over Ian's face! Romi thinks a magic friend is hiding here!", "n_1j": "Wow! Romi is turning into a princess!", "n_1k": "Ian doesn't know it's Romi! She says she's looking for a cat!", "n_1l": "Ian was so angry. But look! Now Kikiping's magic got Ian too!", "n_1m": "The princess has a plan to catch Kikiping!", "n_1n": "Hooray! They caught Kikiping!", "n_1o": "Uh oh, the boss is back, and what a mess! What do you think she'll say?", "n_1p": "She tried the messy cookie, and she likes it! Phew!", "n_2a": "Ooh, Romi has two tickets for a concert! Someone gave them to her! They were a present!", "n_2b": "Yay! Ian said yes! They're going to the concert together!", "n_2c": "Romi is talking about Ian! This is what a girl calls a big brother, or an older boy!", "n_2d": "Who's that with the big bow? It's Aingping! Watch the magic!", "n_2e": "The magic makes people act super cute! Her friend said, hurry up!", "n_2g": "Oh my! Even the strict teacher is acting cute now!", "n_2h": "Oh no! The princess is stuck in the little wooden house, and Ian is waiting for her!", "n_2i": "Yum, cotton candy! The boy wants to taste it! He says, just one bite!", "n_2j": "Wow, a giant cotton candy! It's a trap for Aingping!", "n_2k": "They did it! They caught Aingping!", "n_2l": "Oh dear. Romi is late for the concert. She's all wet, and she feels so sad.", "n_2m": "Good news! The concert is tomorrow now, because of the rain!", "n_bye": "Great listening! Now play the cookie shop game on the phone! Win the ticket, and the next episode will open!", "n_next": "Hooray! You won the ticket! Here comes the next episode!", "n_bye2": "Great listening! Now play the cookie shop game on the phone! Bye bye!", "n_r1": "Psst! Do you remember this one? Say it!", "n_r2": "Ooh, I know this one! Do you? Say it!", "n_r3": "Quick, quick! What's this in Korean?", "n_quiz": "Quiz time! Listen, and point to the right picture!", "n_magic": "Now, magic words! When you want something in Korean, just say this!", "n_try": "Let's try it! Say it with me!", "n_say": "Your turn! Say it to open the shop!", "n_loud": "I can't hear you! Say it nice and loud!", "n_close": "So close! Listen, and say it one more time!", "n_got1": "Yay! You said it! Let's keep watching!", "n_got2": "Wow! Perfect Korean! Here we go!"};
 function fit() { document.documentElement.style.fontSize = Math.min(innerWidth, innerHeight * 16 / 9) / 100 + 'px'; }
@@ -267,47 +268,17 @@ const secs = k => clip(k).duration || (k[0] === 'k' ? 1.5 : 4);
 
 /* ---- Microphone version (korean-mic/): the shutter only goes up when the word has been said ----
    The browser does the listening (Web Speech API): on the device where it can, otherwise the browser's maker does it on
-   its servers. This page records nothing. Small children's Korean is judged kindly: see `close`. */
-const MIC = window.MIC, Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-const MIKE = '<span class="mic"><svg viewBox="0 0 40 40"><rect x="14" y="3" width="12" height="21" rx="6" fill="currentColor"/><path d="M8 18a12 12 0 0 0 24 0M20 30v7M13 37h14" stroke="currentColor" stroke-width="3.500" fill="none" stroke-linecap="round"/></svg></span>';
-const TROUBLE = {'not-allowed':'請按網址列旁邊的圖示，允許使用咪高風', 'service-not-allowed':'這個瀏覽器不准辨認語音，請改用 Chrome', 'audio-capture':'找不到咪高風，請檢查有沒有接好', 'network':'辨認語音要上網，請檢查網絡', 'language-not-supported':'這個瀏覽器聽不懂韓文，請改用 Chrome'};
-let local = false, granted = false, cheers = 0;
+   its servers. This page records nothing. Small children's Korean is judged kindly: see ../korean/listen.js. */
+const MIC = window.MIC;
+let granted = false, cheers = 0;
 const note = t => { $('note').hidden = !t; $('note').innerHTML = t || ''; };
 function micReady(i, quietly) { // asks for the microphone once, before the episode, not in the middle of it
   if (granted) return true;
   if (!Rec || !navigator.mediaDevices) { clearTimeout(soon); note('這個瀏覽器不能辨認語音。請用電腦或手機的 Chrome 開啟，或者看<a href="../korean/">不用咪高風的版本</a>。'); return false; }
   clearTimeout(soon); note('請按「允許」，讓 Tori 聽到小朋友說韓文。');
   navigator.mediaDevices.getUserMedia({audio:true}).then(s => { s.getTracks().forEach(t => t.stop()); granted = true; note(''); if (stage === 'home') start(i, quietly); }, () => note(TROUBLE['not-allowed'] + '，然後重新整理這一頁。'));
-  const o = {langs:['ko-KR'], processLocally:true};
-  if (Rec.available) Rec.available(o).then(a => a === 'available' ? true : a === 'unavailable' ? false : Rec.install(o)).then(ok => { local = !!ok; }).catch(() => {});
+  listenHere();
   return false;
-}
-/* Korean as plain sounds: what small children (and the listening computer) mix up counts as the same */
-const same = (from, to) => { const m = {}; from.split('').forEach((c, i) => { m[c] = to[i]; }); return c => m[c] || c; };
-const LEADS = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', VOWELS = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', TAILS = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
-const s1 = same('ㄲㅋㄸㅌㅃㅍㅆㅉㅊ', 'ㄱㄱㄷㄷㅂㅂㅅㅈㅈ'), s2 = same('ㅐㅒㅖㅑㅕㅛㅠㅝㅗㅙㅚ', 'ㅔㅔㅔㅏㅓㅓㅜㅓㅓㅞㅞ'), s3 = same('ㄲㅋㅌㅅㅆㅈㅊㅍ', 'ㄱㄱㄷㄷㄷㄷㄷㅂ');
-const sounds = t => t.replace(/[^가-힣]/g, '').split('').map(c => { const n = c.charCodeAt(0) - 44032, l = LEADS[n / 588 | 0], e = TAILS[n % 28]; return (l === 'ㅇ' ? '-' : s1(l)) + s2(VOWELS[(n % 588) / 28 | 0]) + (e === ' ' ? '' : s3(e)); }).join('');
-function close(word, said) { // 0 to 1: how much of the word's sounds are somewhere in what was said
-  const a = sounds(word), b = sounds(said); if (!b) return 0;
-  let row = new Array(b.length + 1).fill(0);
-  for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
-  return 1 - Math.min.apply(null, row) / a.length;
-}
-const ALSO = {rain:/^(b|be|bee|p|pea|pee)$/i, cookie:/cookie|^(투키|두키|쿡)/i, hi:/안녕/, cat:/고양/, snow:/^(는|누|운|문|누운|noon)$/i, what:/^(무야|뭐|모|머|뭐요|뭐예요)[?]?$/, oppa:/^(옵바|업빠)/};
-// a short word has to be all there, a longer one two thirds; a little less after three tries
-const matches = (k, said, tries) => close(WORDS[k].ko, said) >= (sounds(WORDS[k].ko).length < 5 ? 1 : tries < 3 ? .66 : .6) || !!ALSO[k] && ALSO[k].test(said.trim());
-function hear(k, tries, ms) { // listen once. ok: the word was said. any: something was said. bad: why it cannot listen
-  const me = run;
-  return new Promise(res => {
-    const r = new Rec(), out = {ok:false, any:false, said:''}; let t, w;
-    const end = () => { clearTimeout(t); clearInterval(w); r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch (e) {} res(out); };
-    r.lang = 'ko-KR'; r.interimResults = true; r.maxAlternatives = 8;
-    if (local) { r.processLocally = true; try { r.phrases = [new SpeechRecognitionPhrase(WORDS[k].ko.replace('?', ''), 3)]; } catch (e) {} }
-    r.onresult = e => { for (let i = 0; i < e.results.length; i++) for (let j = 0; j < e.results[i].length; j++) { const said = e.results[i][j].transcript; if (!said.trim()) continue; out.any = true; if (!j) out.said = said; if (matches(k, said, tries)) { out.ok = true; out.said = said; return end(); } } };
-    r.onerror = e => { if (local && e.error !== 'no-speech' && e.error !== 'aborted') local = false; else if (TROUBLE[e.error]) out.bad = e.error; };
-    r.onend = end; t = setTimeout(end, ms || 9000); w = setInterval(() => { if (run !== me) end(); }, 100);
-    try { r.start(); } catch (e) { end(); }
-  });
 }
 const cheering = () => secs('n_got' + (1 + cheers % 2)) + .4;
 async function cheer() { await play('n_got' + (1 + cheers++ % 2)); }

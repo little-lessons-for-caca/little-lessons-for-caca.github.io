@@ -10,7 +10,7 @@
       {t, line, ask}                ask for a word met before (this episode or an earlier one), leave time to think, then say it.
                                     Space these out: the first a minute or more after teaching, later ones further apart
       Lines are in tools/korean/lines.json.
-   4. Add the words' scenes to tools/korean-phone/template.html.
+   4. Add the words' scenes (BEFORE, AFTER) and a sentence (SAY, clip say_<word>) to tools/korean-phone/template.html.
    Smart-TV browsers can be years old: no optional chaining, no replaceAll, no CSS aspect-ratio. */
 const WORDS = { // syl: blocks, as the ks_ clips. do: what Tori acts out with the word. tip: for the word book
   hi:     {ko:'안녕하세요', en:'hello',          zh:'你好',       syl:['안녕', '하세요'],  do:'hi',    tip:'對大人或初次見面的人說。朋友之間說「안녕」就可以。'},
