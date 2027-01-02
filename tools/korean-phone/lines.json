@@ -23,5 +23,14 @@
   "n_build": "Let's build the word! Tap the blocks!",
   "n_give": "Bami wants something! Give Bami the right one!",
   "n_rev": "Hi hi! Let's bake today's cookies! Do you remember these words?",
-  "n_revdone": "Wow! You remembered! Come back soon for more cookies!"
+  "n_revdone": "Wow! You remembered! Come back soon for more cookies!",
+  "n_teach": "Let's look and listen one more time!",
+  "n_shop": "Your shop is open! Listen, and give them what they want!",
+  "n_knock": "Someone's here! Tap to say hello!",
+  "n_show": "They want to know what you have! Show them anything you like!",
+  "n_present": "You worked so hard! Pick a present for your shop!",
+  "n_pretty": "Ooh, so pretty! You can move it anywhere you like!",
+  "n_yousay": "Now you say it! Bami is listening!",
+  "n_almost": "Ooh, almost! Say it with me!",
+  "n_tapword": "Let's say it together! Tap the word!"
 }

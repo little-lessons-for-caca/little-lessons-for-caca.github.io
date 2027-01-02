@@ -42,6 +42,9 @@ h1{font-weight:400;font-size:42px;line-height:1;margin:0}
 #tray span:empty{border:3px dashed #ffe3c4}
 #picks{display:flex;gap:16px;justify-content:center;flex:none;padding:10px 0 6px}
 .pick{width:min(27vw,21vh,150px);aspect-ratio:1;background:#fff;border-radius:50%;padding:11px;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--mint),0 8px 0 5px rgba(75,36,49,.14)}
+.n4{display:grid!important;grid-template-columns:auto auto;gap:18px 26px!important} .n4 .pick{width:min(27vw,15vh,130px);padding:9px}
+.b4{gap:9px!important} .b4 .pick.block{min-width:0;width:min(20vw,104px);height:min(20vw,104px);padding:0}
+.n2{gap:28px!important} .n2 .pick:not(.block){width:min(34vw,23vh,170px)}
 .pick.bad{opacity:.35}
 .pick.good{box-shadow:0 0 0 6px var(--butter),0 0 0 10px var(--cocoa)}
 #cap{flex:none;min-height:52px;text-align:center;text-wrap:balance}
@@ -50,6 +53,7 @@ h1{font-weight:400;font-size:42px;line-height:1;margin:0}
 /* listen to three friends; build a word from its blocks */
 .plate{width:min(52vw,34vh,260px);aspect-ratio:1;margin:auto;padding:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 10px var(--mint)}
 #board{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#again1{font-size:52px;min-height:70px}
 #slots{display:flex;gap:10px;justify-content:center;font-size:44px;min-height:76px}
 #slots i{min-width:76px;height:76px;padding:0 10px;display:grid;place-items:center;border:4px dashed #8cc9b4;border-radius:18px;color:#a9cfc1}
 #slots i.in{background:#fff;border:4px solid var(--cocoa);color:var(--cocoa)}
@@ -94,7 +98,7 @@ details button{min-height:44px;padding:8px 16px;border-radius:12px;background:#d
 @media (orientation:landscape) and (max-height:480px){
  .awning{height:16px} .screen{max-width:none;padding:8px 16px;gap:10px} h1{font-size:30px}
  #list{display:flex;gap:16px;width:100%;justify-content:center} #extra button{min-height:48px} #slots i{height:56px;min-width:56px} #slots{font-size:32px;min-height:56px} #board{grid-row:1/3;height:100%} .plate{width:min(30vw,42vh)} .pick.block{width:auto;height:min(13vw,30vh)} #word .plate{display:none} #big{font-size:40px}
- #play{display:grid;grid-template:1fr auto/1fr 1fr;align-items:center;justify-items:center;gap:6px 16px} #shop{height:100%;grid-row:1/3} #cap{align-self:end;min-height:0;grid-area:2/2} #picks{grid-area:1/2;align-self:end} #tray{position:absolute;right:16px;top:22px;padding:4px 8px} #tray span{width:min(22px,2.5vw);height:min(22px,2.5vw)} .pick{width:min(13vw,34vh)}
+ #play{display:grid;grid-template:1fr auto/1fr 1fr;align-items:center;justify-items:center;gap:6px 16px} #shop{height:100%;grid-row:1/3} #cap{align-self:end;min-height:0;grid-area:2/2} #picks{grid-area:1/2;align-self:end} #tray{position:absolute;right:16px;top:22px;padding:4px 8px} #tray span{width:min(22px,2.5vw);height:min(22px,2.5vw)} .pick,.n2 .pick:not(.block){width:min(13vw,34vh)} .n4 .pick{width:min(11vw,26vh)} .n4{gap:12px 24px!important} .b4 .pick.block{width:min(10vw,26vh);height:min(10vw,26vh)}
 }
 #list{display:flex;gap:16px;width:100%;align-items:center}
 @media not all and (orientation:landscape) and (max-height:480px){#list{flex-direction:column}}
@@ -118,6 +122,7 @@ details button{min-height:44px;padding:8px 16px;border-radius:12px;background:#d
   <summary>給家長</summary>
   <p><b>怎樣算過關：</b>每集有四種題目：聽聲選圖、分辨誰說得對、用音節砌字、聽懂「＿＿ 주세요」（請給我＿＿）。選錯不會輸，但那一題稍後會再出現，直到一次答對才拿到票。</p>
   <p><b>每日溫習：</b>學過的詞會隔 1 天再出現，記得的話，下次就隔 2、4、7、15、30 天，忘記了就由頭開始。到期時首頁會有「Today」，每次約一分鐘，分開幾天溫習比一次過玩很久有效。</p>
+  <p><b>難度：</b>每題先只聽韓文，答對後才演出故事，所以不能靠英文或畫面猜。連續答對的詞會有四個選項、砌字時不再顯示答案；剛答錯的詞會先再教一次，然後只給兩個選項。</p>
   <p><b>怎樣幫忙：</b>請她一邊說一邊做動作，也可以讓她教你。不用糾正發音，你慢慢再說一次就可以。網頁不會錄音。</p>
   <p><b>連接電視：</b>第一次用這部手機掃描電視片尾的 QR code。之後過關時，只要電視仍開着網頁，就會自動播下一集。當時沒有開的話，下次兩邊都開着時會補傳。只會傳送已過關的集數。</p>
   <p><b>詞語的來源：</b>都是該集對白中出現的詞，按 YouTube 自動字幕核對，可能有少許誤差。</p>
@@ -126,7 +131,7 @@ details button{min-height:44px;padding:8px 16px;border-radius:12px;background:#d
 </details>
 <script src="../korean/shop.js?v=8"></script>
 <script>
-const LINES = {"n_game": "Welcome to the cookie shop! Bami only speaks Korean! Listen, and find the right picture!", "n_g_hi": "Knock knock! Someone is at the window!", "n_g_cookie": "Bami is hungry! What does Bami want?", "n_g_snow": "Brr, it's cold today! What can Bami see?", "n_g_what": "Oh no, Tori! Is that a stinky sock in the cookie dough?", "n_g_cat": "Meow! Who is that on the counter?", "n_g_gift": "Tori has something special for Bami!", "n_g_oppa": "Look who came along with Bami today!", "n_g_hurry": "Uh oh! The cookies are getting too hot!", "n_g_bite": "Tori has a yummy snack, and Bami is so hungry!", "n_g_rain": "Drip, drop! Bami is getting wet!", "n_g_quick": "Listen carefully! What did Bami say?", "n_turn": "Now you say it!", "n_yes1": "Yes! You got it!", "n_yes2": "That's right!", "n_yes3": "Wow, good listening!", "n_no1": "Hmm, not that one. Listen again!", "n_no2": "Good try! Look for the one that's wiggling!", "n_ticket": "You did it! All the cookies are ready! Here's your ticket for the next episode!", "n_last": "You did it! All the cookies are ready, and you passed every game!", "n_who": "Who says it right? Listen, then tap your friend!", "n_build": "Let's build the word! Tap the blocks!", "n_give": "Bami wants something! Give Bami the right one!", "n_rev": "Hi hi! Let's bake today's cookies! Do you remember these words?", "n_revdone": "Wow! You remembered! Come back soon for more cookies!"};
+const LINES = {"n_game": "Welcome to the cookie shop! Bami only speaks Korean! Listen, and find the right picture!", "n_g_hi": "Knock knock! Someone is at the window!", "n_g_cookie": "Bami is hungry! What does Bami want?", "n_g_snow": "Brr, it's cold today! What can Bami see?", "n_g_what": "Oh no, Tori! Is that a stinky sock in the cookie dough?", "n_g_cat": "Meow! Who is that on the counter?", "n_g_gift": "Tori has something special for Bami!", "n_g_oppa": "Look who came along with Bami today!", "n_g_hurry": "Uh oh! The cookies are getting too hot!", "n_g_bite": "Tori has a yummy snack, and Bami is so hungry!", "n_g_rain": "Drip, drop! Bami is getting wet!", "n_g_quick": "Listen carefully! What did Bami say?", "n_turn": "Now you say it!", "n_yes1": "Yes! You got it!", "n_yes2": "That's right!", "n_yes3": "Wow, good listening!", "n_no1": "Hmm, not that one. Listen again!", "n_no2": "Good try! Look for the one that's wiggling!", "n_ticket": "You did it! All the cookies are ready! Here's your ticket for the next episode!", "n_last": "You did it! All the cookies are ready, and you passed every game!", "n_who": "Who says it right? Listen, then tap your friend!", "n_build": "Let's build the word! Tap the blocks!", "n_give": "Bami wants something! Give Bami the right one!", "n_rev": "Hi hi! Let's bake today's cookies! Do you remember these words?", "n_revdone": "Wow! You remembered! Come back soon for more cookies!", "n_teach": "Let's look and listen one more time!", "n_shop": "Your shop is open! Listen, and give them what they want!", "n_knock": "Someone's here! Tap to say hello!", "n_show": "They want to know what you have! Show them anything you like!", "n_present": "You worked so hard! Pick a present for your shop!", "n_pretty": "Ooh, so pretty! You can move it anywhere you like!", "n_yousay": "Now you say it! Bami is listening!", "n_almost": "Ooh, almost! Say it with me!", "n_tapword": "Let's say it together! Tap the word!"};
 /* ---- Progress goes to the TV whose QR code was scanned ---- */
 const setPassed = n => { put(PASSED, n); tellTv(); };
 const tag = /tv=(kcs[a-z0-9]{10})/.exec(location.hash);
@@ -158,6 +163,15 @@ function mark(k, ok) {
 const known = () => [].concat(...EPISODES.slice(0, passed()).map(e => e.words));
 const due = () => { const w = words(); return known().filter(k => !w[k] || w[k].d <= today()); };
 
+/* ---- How well each word goes, in any game: r = right first time in a row, c = all of those, x = misses ---- */
+const STATS = 'korean-cookie-shop-stats';
+const stats = () => { try { return JSON.parse(get(STATS)) || {}; } catch (e) { return {}; } };
+const stat = k => stats()[k] || {r:0, c:0, x:0};
+function note(k, ok) { const a = stats(), w = stat(k); a[k] = ok ? {r:w.r + 1, c:w.c + 1, x:w.x} : {r:0, c:w.c, x:w.x + 1}; put(STATS, JSON.stringify(a)); }
+/* Choices on the screen: two for a word that was just missed, four for one that is going well */
+const choices = k => weak[k] ? 2 : stat(k).r > 1 ? 4 : 3;
+const shaky = ks => shuffle(ks).sort((a, b) => stat(a).r - stat(b).r); // the least sure ones first
+
 function show(id) { ['home', 'play', 'book', 'word', 'pass'].forEach(s => { $(s).hidden = s !== id; }); }
 const DONE = '<svg viewBox="0 0 44 44"><path d="M8 24l10 10 18-22" stroke="#2f9e6b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function home() {
@@ -169,11 +183,11 @@ function home() {
 }
 
 /* ---- The game ---- */
-let ep, queue, now, goal, baked, misses, locked, good, met;
-function begin(q) { queue = q; goal = q.length; baked = 0; good = 0; met = {}; show('play'); round(); }
+let ep, queue, now, goal, baked, misses, locked, good, met, weak = {};
+function begin(q) { queue = q; goal = q.length; baked = 0; good = 0; met = {}; weak = {}; show('play'); round(); }
 const buildable = ks => ks.filter(k => WORDS[k].syl.length > 1);
 function startPlay(i) { // understand it, tell it apart, put it together, use it. Old words come back in between
-  ep = i; const own = EPISODES[i].words, old = shuffle([].concat(...EPISODES.slice(0, i).map(e => e.words))), mix = shuffle(own), b = shuffle(buildable(own));
+  ep = i; const own = EPISODES[i].words, old = shaky([].concat(...EPISODES.slice(0, i).map(e => e.words))), mix = shaky(own), b = shaky(buildable(own));
   const q = own.map(k => ({k, type:'story'}));
   if (old.length) q.splice(3, 0, {k:old[0], type:'quick'});
   q.push({k:mix[0], type:'who'}, {k:mix[1], type:'who'}, {k:b[0], type:'build'}, {k:b[1], type:'build'});
@@ -183,7 +197,7 @@ function startPlay(i) { // understand it, tell it apart, put it together, use it
 }
 function review() {
   ep = -1; const types = ['quick', 'who', 'build'];
-  begin(shuffle(due()).slice(0, 6).map((k, i) => ({k, type:types[i % 3] === 'build' && WORDS[k].syl.length < 2 ? 'quick' : types[i % 3]})));
+  begin(shaky(due()).slice(0, 6).map((k, i) => ({k, type:types[i % 3] === 'build' && WORDS[k].syl.length < 2 ? 'quick' : types[i % 3]})));
 }
 const say = k => async () => { $('cap').textContent = LINES[k]; await play(k); await wait(150); };
 const sock = `<g transform="translate(262 236) rotate(14)"><path d="M-14-66H16V-16Q18 4 40 8 52 14 44 28 34 36 8 30-14 24-14-4Z" fill="#8fc5e8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-14-50H16M-14-34H16" stroke="#fff" stroke-width="7"/><path d="M-34-50q-9-9 0-18t0-18M38-50q9-9 0-18t0-18" stroke="#78a23c" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
@@ -216,31 +230,40 @@ function tray() { let h = ''; for (let i = 0; i < goal; i++) h += `<span>${i < b
 const INTRO = {who:'n_who', build:'n_build', give:'n_give', quick:'n_g_quick'};
 const WHO_SAYS = ['bami', 'bro', 'tori'];
 const plate = k => `<button class="plate" id="again" aria-label="Listen again">${pic(k, 'bami')}</button>`;
+function teach(k) { // a missed word comes back: first see it, hear it and its blocks
+  locked = true; $('shop').style.display = 'none'; $('board').hidden = false; $('picks').innerHTML = '';
+  $('board').innerHTML = `<div class="plate">${pic(k, 'bami')}</div><div id="again1" lang="ko">${blocks(k)}</div>`;
+  script([say('n_teach'), spell('again1', k), () => wait(500), spell('again1', k), () => wait(500), round]);
+}
 function round() {
+  if (queue[0].again && !queue[0].taught) { queue[0].taught = 1; tray(); return teach(queue[0].k); }
   now = queue.shift(); misses = 0; locked = false; tray();
   const k = now.k, type = now.type, pool = [].concat(...EPISODES.slice(0, Math.max(ep + 1, passed())).map(e => e.words)).filter(x => x !== k);
-  const others = shuffle(type === 'give' ? pool.filter(x => PHRASE[x] || x === 'snow') : pool).slice(0, 2), opts = shuffle([k].concat(others));
+  const others = shuffle(type === 'give' ? pool.filter(x => PHRASE[x] || x === 'snow') : pool).slice(0, Math.min(type === 'who' ? 2 : 3, choices(k) - 1)), opts = shuffle([k].concat(others));
   const first = !met[type]; met[type] = 1;
   const hello = ep < 0 && goal - queue.length === 1 && !baked ? [say('n_rev')] : ep >= 0 && type === 'story' && first ? [say('n_game')] : [];
   const scenic = type === 'story' || type === 'quick' || type === 'give';
   $('shop').style.display = scenic ? '' : 'none'; $('board').hidden = scenic; $('cap').textContent = '';
   const picks = (ks, draw, label, cls) => {
+    $('picks').className = (cls ? 'b' : 'n') + ks.length;
     $('picks').innerHTML = ks.map((o, i) => `<button class="pick ${cls || ''}" data-k="${o}" aria-label="${label(o, i)}">${draw(o, i)}</button>`).join('');
     [].forEach.call($('picks').children, b => { b.onclick = () => pick(b); });
   };
   if (scenic) {
-    const before = type === 'story' ? BEFORE[k] : {}, clipName = type === 'give' ? 'kp_' : 'k_';
-    scene(before); picks(opts, o => pic(o, 'bami'), o => WORDS[o].en);
-    now.hear = [() => scene(Object.assign({}, before, {hide:false, bubble:'spk'})), () => play(clipName + k), () => wait(800), () => play(clipName + k)];
-    script([...hello, ...(type === 'story' ? [say('n_g_' + k)] : first ? [say(INTRO[type])] : []), ...now.hear]);
+    const clipName = type === 'give' ? 'kp_' : 'k_';
+    scene({}); picks(opts, o => pic(o, 'bami'), o => WORDS[o].en);
+    now.hear = [() => scene({bubble:'spk'}), () => play(clipName + k), () => wait(800), () => play(clipName + k)];
+    script([...hello, ...(first && type !== 'story' ? [say(INTRO[type])] : []), ...now.hear]);
   } else if (type === 'who') {
     $('board').innerHTML = plate(k); picks(opts, (o, i) => who(WHO_SAYS[i], 'idle').replace(/^/, '<svg viewBox="0 0 200 200">') + '</svg>', (o, i) => 'Friend ' + (i + 1));
     now.hear = [].concat(...opts.map((o, i) => [() => { [].forEach.call($('picks').children, (b, j) => b.classList.toggle('says', i === j)); }, () => play('k_' + o), () => wait(450)]), [() => { [].forEach.call($('picks').children, b => b.classList.remove('says')); }]);
     script([...hello, ...(first ? [say(INTRO.who)] : []), ...now.hear]);
   } else {
-    now.at = 0; $('board').innerHTML = plate(k) + `<div id="slots" lang="ko">${WORDS[k].syl.map(x => `<i>${x}</i>`).join('')}</div>`;
+    const hard = choices(k) > 3, extra = hard && shuffle(buildable(pool).map(x => WORDS[x].syl[0])).filter(x => !WORDS[k].syl.includes(x) && x.length < 2)[0];
+    now.at = 0; $('board').innerHTML = plate(k) + `<div id="slots" lang="ko">${WORDS[k].syl.map(x => `<i>${hard ? '' : x}</i>`).join('')}</div>`;
     const tiles = shuffle(WORDS[k].syl.map((x, i) => i)); if (tiles.every((x, i) => x === i)) tiles.reverse();
-    picks(tiles, i => WORDS[k].syl[i], i => WORDS[k].syl[i], 'block');
+    if (extra) tiles.splice(Math.random() * (tiles.length + 1) | 0, 0, 99);
+    picks(tiles, i => WORDS[k].syl[i] || extra, i => WORDS[k].syl[i] || extra, 'block');
     now.hear = [() => play('k_' + k)];
     script([...hello, ...(first ? [say(INTRO.build)] : []), ...now.hear]);
   }
@@ -253,7 +276,7 @@ function pick(b) {
   if (b.dataset.k !== k) {
     b.classList.add('bad'); misses++;
     if (misses > 1) $('picks').querySelector(`[data-k=${k}]`).classList.add('nudge');
-    script([say(misses > 1 ? 'n_no2' : 'n_no1'), ...now.hear]); return;
+    weak[k] = 1; script([say(misses > 1 ? 'n_no2' : 'n_no1'), ...now.hear]); return;
   }
   b.classList.remove('nudge'); b.classList.add('good'); right();
 }
@@ -266,12 +289,13 @@ function put1(b) { // the blocks of a word, in order
 function right() {
   const k = now.k, type = now.type, ok = misses < (type === 'build' ? 2 : 1); locked = true; blip();
   if (ep < 0 && !now.again) mark(k, ok);
+  note(k, ok); if (ok) delete weak[k]; else weak[k] = 1;
   if (ok) { baked++; tray(); } else queue.push({k, type, again:true}); // a missed one comes back once the others are done
   const yes = say('n_yes' + (1 + good++ % 3)), next = [() => wait(400), () => { queue.length ? round() : finish(); }];
   if (type === 'who' || type === 'build') return setTimeout(() => script([
     () => { $('board').innerHTML = plate(k) + `<div id="slots" lang="ko">${WORDS[k].syl.map(x => `<i class="in">${x}</i>`).join('')}</div>`; }, () => play('k_' + k), yes, ...next]), 0);
   const after = Object.assign({}, AFTER[k], {bubble:type === 'give' ? PHRASE[k] : WORDS[k].ko}); scene(after);
-  const turn = type === 'quick' ? [] : [say('n_turn'), () => play((type === 'give' ? 'kp_' : 'k_') + k), () => scene(Object.assign({speak:true}, after)), () => wait(2200), () => scene(after), ...(type === 'story' ? [() => play('kf_' + k), () => wait(300)] : [])];
+  const turn = type === 'quick' ? [] : [...(type === 'story' ? [() => scene(BEFORE[k]), say('n_g_' + k), () => wait(300), () => scene(after)] : []), say('n_turn'), () => play((type === 'give' ? 'kp_' : 'k_') + k), () => scene(Object.assign({speak:true}, after)), () => wait(2200), () => scene(after), ...(type === 'story' ? [() => play('kf_' + k), () => wait(300)] : [])];
   script([() => play((type === 'give' ? 'kp_' : 'k_') + k), yes, ...turn, ...next]);
 }
 function finish() {
@@ -304,7 +328,7 @@ function open1(k) {
 $('home3').onclick = home; $('back').onclick = book;
 $('home2').onclick = home;
 $('open').onclick = () => { setPassed(EPISODES.length - 1); home(); };
-$('reset').onclick = () => { put(BOX, '{}'); setPassed(0); home(); };
+$('reset').onclick = () => { put(BOX, '{}'); put(STATS, '{}'); setPassed(0); home(); };
 home();
 </script>
 </body>

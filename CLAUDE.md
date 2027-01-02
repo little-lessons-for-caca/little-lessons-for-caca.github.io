@@ -61,7 +61,10 @@ follow the other lessons' look, cast or play. Shared code is in `korean/shop.js`
   `SpeechRecognition.available()`; test with the full one (`channel: 'chromium'`).
 - `korean-phone/` is where the child plays. Passing an episode unlocks the next one. Four kinds of round: pick the
   picture, who says it right, build the word from its blocks, give what was asked for. A missed round comes back until
-  it is right first time. "Today" is spaced review (1, 2, 4, 7, 15, 30 days, kept in localStorage). "My words" is the
+  it is right first time. Nothing may give the
+  answer away: only Korean first, the scene and its English line (`BEFORE`, `AFTER`, `n_g_*`) are acted out after the right
+  choice. Difficulty follows each word (`STATS`, `choices()`): two choices after a miss, which is first taught again
+  (`teach()`), four once it was right twice in a row; such a word is also built without its letters shown. "Today" is spaced review (1, 2, 4, 7, 15, 30 days, kept in localStorage). "My words" is the
   word book, with letters and a note (`tip`) meant for adults too.
 - Use only original characters, never artwork from the show.
 
